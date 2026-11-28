@@ -76,7 +76,7 @@ class MomPageController extends Controller
     public function store(Request $request, Meeting $meeting)
     {
         $account = $request->user();
-        $project = $this->projects->forMember($meeting->project_id, $account);
+        $project = $this->projects->forActiveMember($meeting->project_id, $account);
         Gate::authorize('create', Mom::class);
 
         $mom = $this->writer->create($meeting, $project, $account, $this->validated($request));

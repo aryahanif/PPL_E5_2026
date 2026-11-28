@@ -295,7 +295,8 @@ class ActionItemPagesTest extends TestCase
 
         $this->get($this->url())->assertOk()
             ->assertSee('/action-items/'.self::TW_ITEM.'/status', false)
-            ->assertSee('Simpan');
+            ->assertSee('<input type="hidden" name="status" value="DONE">', false)
+            ->assertSee('Ubah ke DONE');
     }
 
     public function test_pic_moves_overdue_item_forward_and_history_is_written(): void
