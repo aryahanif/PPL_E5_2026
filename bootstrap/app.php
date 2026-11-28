@@ -103,9 +103,22 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->render(function (Throwable $e, Request $request) use ($isApi, $webError) {
-            if ($isApi($request)
-                || $e instanceof AuthenticationException
+        $exceptions->render(function (Throwable $e, Request $request) use ($isApi, $error, $webError) {
+            if ($isApi($request)) {
+                if ($e instanceof ApiException
+                    || $e instanceof AuthenticationException
+                    || $e instanceof ValidationException
+                    || $e instanceof AuthorizationException
+                    || $e instanceof ModelNotFoundException
+                    || $e instanceof HttpExceptionInterface
+                    || $e instanceof HttpResponseException) {
+                    return null;
+                }
+
+                return $error(500, 'INTERNAL_ERROR', 'Terjadi kesalahan pada server');
+            }
+
+            if ($e instanceof AuthenticationException
                 || $e instanceof ValidationException
                 || $e instanceof HttpResponseException) {
                 return null;
