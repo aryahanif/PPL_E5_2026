@@ -125,12 +125,42 @@ class ChangeRequestDecisionTest extends TestCase
         $this->decide(self::RECORDED, $body)->assertStatus(409)->assertJsonPath('code', 'INVALID_STATUS_TRANSITION');
     }
 
+    private function historyCount(): int
+    {
+        return StatusHistory::where('entity_type', ChangeRequest::HISTORY_TYPE)
+            ->where('entity_id', self::ANALYZED)->count();
+    }
+
     public function test_decided_cr_cannot_be_decided_again(): void
     {
         $this->makeAnalyzed(ChangeRequestStatus::APPROVED);
+        $historyBefore = $this->historyCount();
 
         $this->decide(self::ANALYZED, ['decision' => 'REJECTED', 'decisionNote' => 'x'])
             ->assertStatus(409)->assertJsonPath('code', 'INVALID_STATUS_TRANSITION');
         $this->assertSame('APPROVED', ChangeRequest::find(self::ANALYZED)->status->value);
+        $this->assertSame($historyBefore, $this->historyCount(), 'a rejected decision adds no history');
+    }
+
+    /** TC-09 (BR-03 batas): the second decision on a really decided CR changes and records nothing. */
+    public function test_second_decision_changes_nothing_and_adds_no_history(): void
+    {
+        $this->makeAnalyzed();
+        $this->decide(self::ANALYZED, ['decision' => 'APPROVED', 'decisionNote' => 'Disetujui'])->assertOk();
+
+        $first = ChangeRequest::find(self::ANALYZED);
+        $historyAfterFirst = $this->historyCount();
+        $this->assertGreaterThan(0, $historyAfterFirst);
+
+        $this->decide(self::ANALYZED, ['decision' => 'REJECTED', 'decisionNote' => 'Berubah pikiran'], '019a0000-f101-7000-8000-000000000042')
+            ->assertStatus(409)
+            ->assertJsonPath('code', 'INVALID_STATUS_TRANSITION');
+
+        $after = ChangeRequest::find(self::ANALYZED);
+        $this->assertSame('APPROVED', $after->status->value);
+        $this->assertSame('Disetujui', $after->decision_note);
+        $this->assertSame($first->decided_by, $after->decided_by);
+        $this->assertTrue($first->decided_at->equalTo($after->decided_at));
+        $this->assertSame($historyAfterFirst, $this->historyCount());
     }
 }

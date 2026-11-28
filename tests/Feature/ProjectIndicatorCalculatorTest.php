@@ -113,6 +113,22 @@ class ProjectIndicatorCalculatorTest extends TestCase
         $this->assertSame(5.0, $this->calculator()->forProject('X')->tolerance);
     }
 
+    /** BR-04 batas with the real fixture numbers: project 016 on 2026-09-20 is exactly 20 points behind (60 vs 40). */
+    public function test_exact_tolerance_boundary_with_fixture_numbers(): void
+    {
+        $project = '019a0000-d101-7000-8000-000000000016';
+        $on = CarbonImmutable::parse('2026-09-20');
+
+        config(['e5.indicator.tolerance' => 20.0]);
+        $reading = $this->calculator()->forProject($project, $on);
+        $this->assertSame(60.0, $reading->targetProgress);
+        $this->assertSame(40.0, $reading->actualProgress);
+        $this->assertSame(ProjectIndicator::ON_TRACK, $reading->indicator, 'exactly at target minus tolerance');
+
+        config(['e5.indicator.tolerance' => 19.9]);
+        $this->assertSame(ProjectIndicator::DELAYED, $this->calculator()->forProject($project, $on)->indicator, 'just below it');
+    }
+
     public function test_ahead_of_target_is_on_track(): void
     {
         $this->stub(10.0, 90.0);
