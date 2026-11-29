@@ -17,7 +17,10 @@ class MomStatusService
         'REVISION' => ['IN_REVIEW'],
     ];
 
-    public function __construct(private StatusHistoryRecorder $history) {}
+    public function __construct(
+        private StatusHistoryRecorder $history,
+        private AuditRecorder $audit,
+    ) {}
 
     public function change(Mom $mom, MomStatus $to, Account $by, ?string $note = null): Mom
     {
@@ -40,6 +43,18 @@ class MomStatusService
 
             $mom->update($changes);
             $this->history->record($mom, $from, $to, $by, $note);
+
+            if ($to === MomStatus::FINAL) {
+                $this->audit->record(
+                    'MOM_FINALIZED',
+                    $mom,
+                    $mom->meeting->project_id,
+                    $by,
+                    ['status' => $from->value],
+                    ['status' => $to->value],
+                    $note ?: null,
+                );
+            }
 
             return $mom;
         });

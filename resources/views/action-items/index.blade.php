@@ -92,7 +92,7 @@
                     @foreach ($items as $item)
                         @php $meeting = $item->mom->meeting; @endphp
                         <tr>
-                            <td><strong>{{ $item->description }}</strong></td>
+                            <td><a href="/action-items/{{ $item->id }}"><strong>{{ $item->description }}</strong></a></td>
                             <td><span class="sub">{{ $projectNames[$meeting->project_id] ?? $meeting->project_id }}</span></td>
                             <td>
                                 <a href="/moms/{{ $item->mom_id }}">{{ $meeting->title }}</a>
@@ -105,22 +105,20 @@
                                 @if ($item->isOverdue()) <x-status-badge value="OVERDUE" /> @endif
                             </td>
                             <td>
-                                <div class="actions" style="flex-wrap:nowrap; align-items:center">
-                                    @can('updateStatus', $item)
-                                        @if ($next[$item->id])
-                                            <form method="POST" action="/action-items/{{ $item->id }}/status" class="actions" style="flex-wrap:nowrap">
-                                                @method('PATCH')
-                                                @csrf
-                                                <select name="status" aria-label="Status baru">
-                                                    <option disabled>{{ $item->status->value }}</option>
-                                                    <option value="{{ $next[$item->id] }}" selected>{{ $next[$item->id] }}</option>
-                                                </select>
-                                                <button type="submit" class="primary">Simpan</button>
-                                            </form>
-                                        @endif
-                                    @endcan
-                                    <a href="/action-items/{{ $item->id }}"><x-icon name="clock" size="14" /> Riwayat</a>
-                                </div>
+                                @can('updateStatus', $item)
+                                    @if ($next[$item->id])
+                                        <form method="POST" action="/action-items/{{ $item->id }}/status" class="actions">
+                                            @method('PATCH')
+                                            @csrf
+                                            <input type="hidden" name="status" value="{{ $next[$item->id] }}">
+                                            <button type="submit" class="primary sm"><x-icon name="arrow-right" size="14" /> Ubah ke {{ $next[$item->id] }}</button>
+                                        </form>
+                                    @else
+                                        <span class="muted">—</span>
+                                    @endif
+                                @else
+                                    <span class="muted">—</span>
+                                @endcan
                             </td>
                         </tr>
                     @endforeach

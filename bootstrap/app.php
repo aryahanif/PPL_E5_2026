@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -88,5 +89,26 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($isApi($request) && $e->getStatusCode() === 405) {
                 return $error(405, 'METHOD_NOT_ALLOWED', 'Metode HTTP tidak didukung');
             }
+        });
+
+        // Penangkap terakhir: error tak terduga di API dijawab 500 INTERNAL_ERROR
+        // tanpa detail internal (pesan, file, trace). Error yang sudah punya
+        // handler sendiri (400/401/403/404/405/409) dilewati agar tidak berubah.
+        $exceptions->render(function (Throwable $e, Request $request) use ($isApi, $error) {
+            if (! $isApi($request)) {
+                return null;
+            }
+
+            if ($e instanceof ApiException
+                || $e instanceof AuthenticationException
+                || $e instanceof ValidationException
+                || $e instanceof AuthorizationException
+                || $e instanceof ModelNotFoundException
+                || $e instanceof HttpExceptionInterface
+                || $e instanceof HttpResponseException) {
+                return null;
+            }
+
+            return $error(500, 'INTERNAL_ERROR', 'Terjadi kesalahan pada server');
         });
     })->create();
