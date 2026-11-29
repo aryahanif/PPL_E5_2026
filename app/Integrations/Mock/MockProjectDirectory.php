@@ -21,6 +21,7 @@ class MockProjectDirectory implements ProjectDirectory
                 $row['name'],
                 $row['active'],
                 $row['memberAccountIds'],
+                $row['status'],
             );
         }
     }
