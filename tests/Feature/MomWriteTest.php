@@ -2,7 +2,9 @@
 
 namespace Tests\Feature;
 
+use App\Enums\MeetingStatus;
 use App\Models\ActionItem;
+use App\Models\Meeting;
 use App\Models\MeetingParticipant;
 use App\Models\Mom;
 use App\Models\StatusHistory;
@@ -149,6 +151,24 @@ class MomWriteTest extends TestCase
     public function test_second_mom_for_a_meeting_is_409(): void
     {
         $this->create($this->body(), self::DONE_WITH_MOM)->assertStatus(409)->assertJsonPath('code', 'MOM_ALREADY_EXISTS');
+    }
+
+    public function test_mom_in_inactive_project_is_409(): void
+    {
+        $meeting = Meeting::create([
+            'project_id' => '019a0000-d101-7000-8000-000000000015',
+            'title' => 'Rapat proyek nonaktif',
+            'scheduled_at' => now()->subDays(2),
+            'location' => 'Ruang Rapat 2',
+            'status' => MeetingStatus::DONE,
+            'created_by' => '019a0000-f101-7000-8000-000000000007',
+        ]);
+
+        $this->create($this->body(['attendance' => [], 'actionItems' => []]), $meeting->id, '019a0000-f101-7000-8000-000000000092')
+            ->assertStatus(409)
+            ->assertExactJson(['code' => 'PROJECT_INACTIVE', 'message' => 'Proyek 019a0000-d101-7000-8000-000000000015 tidak aktif']);
+
+        $this->assertSame(0, Mom::where('meeting_id', $meeting->id)->count());
     }
 
     public function test_update_replaces_content_and_syncs_action_items(): void
