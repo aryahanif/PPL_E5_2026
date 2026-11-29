@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
+use Illuminate\Http\Exceptions\HttpResponseException;
 use Illuminate\Http\Request;
 use Illuminate\Support\Str;
 use Illuminate\Validation\ValidationException;
@@ -33,11 +34,23 @@ return Application::configure(basePath: dirname(__DIR__))
             $status,
         );
 
+        $webError = function (Request $request, int $status, string $message) {
+            $requestId = $request->attributes->get('requestId')
+                ?? $request->header('X-Request-ID')
+                ?? (string) Str::uuid();
+
+            return response()->view("errors.{$status}", [
+                'status' => $status,
+                'message' => $message,
+                'requestId' => $requestId,
+            ], $status, ['X-Request-ID' => $requestId]);
+        };
+
         // Every API error uses { code, message } (PRD §8).
-        $exceptions->render(function (ApiException $e, Request $request) use ($isApi, $error) {
+        $exceptions->render(function (ApiException $e, Request $request) use ($isApi, $error, $webError) {
             return $isApi($request)
                 ? $error($e->status, $e->errorCode, $e->getMessage())
-                : response($e->getMessage(), $e->status);
+                : $webError($request, $e->status, $e->getMessage());
         });
 
         $exceptions->render(function (AuthenticationException $e, Request $request) use ($isApi, $error) {
@@ -85,5 +98,38 @@ return Application::configure(basePath: dirname(__DIR__))
             if ($isApi($request) && $e->getStatusCode() === 405) {
                 return $error(405, 'METHOD_NOT_ALLOWED', 'Metode HTTP tidak didukung');
             }
+        });
+
+        $exceptions->render(function (Throwable $e, Request $request) use ($isApi, $webError) {
+            if ($isApi($request)
+                || $e instanceof AuthenticationException
+                || $e instanceof ValidationException
+                || $e instanceof HttpResponseException) {
+                return null;
+            }
+
+            $status = match (true) {
+                $e instanceof AccessDeniedHttpException,
+                $e instanceof AuthorizationException => 403,
+                $e instanceof ModelNotFoundException => 404,
+                $e instanceof HttpExceptionInterface => $e->getStatusCode(),
+                default => 500,
+            };
+
+            if (! in_array($status, [400, 403, 404, 409, 500], true)) {
+                return null;
+            }
+
+            $message = match ($status) {
+                400 => 'Permintaan tidak valid.',
+                403 => $e->getMessage() !== 'This action is unauthorized.'
+                    ? $e->getMessage()
+                    : 'Anda tidak memiliki akses ke halaman ini.',
+                404 => 'Halaman yang Anda cari tidak ditemukan.',
+                409 => 'Permintaan tidak dapat diproses saat ini.',
+                default => 'Terjadi kesalahan pada server. Silakan coba lagi.',
+            };
+
+            return $webError($request, $status, $message);
         });
     })->create();

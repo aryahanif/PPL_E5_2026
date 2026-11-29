@@ -2,12 +2,21 @@
 
 return [
 
+    'version' => env('APP_VERSION', 'dev'),
+
     /*
     | How E-5 talks to other groups' services (PRD §9).
     | mock: read fixtures from database/mocks (default until the real APIs exist)
     | live: call the real F-1 / D-1 APIs (not implemented yet)
     */
     'integration_mode' => env('INTEGRATION_MODE', 'mock'),
+
+    'modes' => [
+        'D-1' => env('INTEGRATION_MODE', 'mock'),
+        'F-1' => env('INTEGRATION_MODE', 'mock'),
+        'E-3' => 'mock',
+        'E-4' => 'mock',
+    ],
 
     // Data is stored in UTC; pages show and "overdue" is calculated in this timezone.
     'display_timezone' => env('DISPLAY_TIMEZONE', 'Asia/Jakarta'),

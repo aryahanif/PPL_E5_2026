@@ -60,6 +60,7 @@
         .bell { position:relative; display:grid; place-items:center; width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:#fff; color:var(--muted); }
         .bell::after { content:""; position:absolute; top:7px; right:8px; width:7px; height:7px; border-radius:50%; background:#ef4444; border:2px solid #fff; }
         .content { padding:28px; max-width:1200px; width:100%; margin:0 auto; }
+        .app-footer { display:flex; justify-content:space-between; gap:8px 20px; flex-wrap:wrap; padding:14px 28px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
         #nav-toggle, .nav-open { display:none; }
 
         @media (max-width:900px) {
@@ -69,6 +70,7 @@
             .nav-open { display:grid; place-items:center; width:36px; height:36px; border-radius:10px; border:1px solid var(--line); background:#fff; cursor:pointer; }
             .topbar { padding:0 16px; } .search { display:none; }
             .content { padding:20px 16px; }
+            .app-footer { padding:14px 16px; }
         }
 
         /* ---------- Page building blocks ---------- */
@@ -296,6 +298,14 @@
             <main class="content">
                 @yield('content')
             </main>
+            <footer class="app-footer">
+                <strong>E5 {{ config('e5.version') }}</strong>
+                <span>Mode:
+                    @foreach (config('e5.modes') as $dependency => $mode)
+                        {{ $dependency }} {{ $mode }}{{ ! $loop->last ? ' · ' : '' }}
+                    @endforeach
+                </span>
+            </footer>
         </div>
     </div>
 
@@ -305,6 +315,14 @@
 @else
     <main class="guest">
         @yield('content')
+        <footer class="app-footer">
+            <strong>E5 {{ config('e5.version') }}</strong>
+            <span>Mode:
+                @foreach (config('e5.modes') as $dependency => $mode)
+                    {{ $dependency }} {{ $mode }}{{ ! $loop->last ? ' · ' : '' }}
+                @endforeach
+            </span>
+        </footer>
     </main>
 @endauth
 </body>
