@@ -22,6 +22,7 @@ class ChangeRequestStatusService
 
     public function __construct(
         private StatusHistoryRecorder $history,
+        private AuditRecorder $audit,
         private BaselineDirectory $baselines,
         private TaskDirectory $tasks,
     ) {}
@@ -59,6 +60,8 @@ class ChangeRequestStatusService
         }
 
         return DB::transaction(function () use ($changeRequest, $from, $to, $note, $by) {
+            $noteBefore = $changeRequest->decision_note;
+
             $changeRequest->update([
                 'status' => $to,
                 'decision_note' => $note,
@@ -67,6 +70,15 @@ class ChangeRequestStatusService
             ]);
 
             $this->history->record($changeRequest, $from, $to, $by, $note);
+            $this->audit->record(
+                'CHANGE_REQUEST_DECIDED',
+                $changeRequest,
+                $changeRequest->project_id,
+                $by,
+                ['status' => $from->value, 'decisionNote' => $noteBefore],
+                ['status' => $to->value, 'decisionNote' => $note],
+                $note,
+            );
 
             return $changeRequest->load('affectedTasks');
         });
