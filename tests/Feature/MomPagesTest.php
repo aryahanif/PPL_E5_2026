@@ -2,8 +2,10 @@
 
 namespace Tests\Feature;
 
+use App\Enums\MeetingStatus;
 use App\Enums\MomStatus;
 use App\Models\ActionItem;
+use App\Models\Meeting;
 use App\Models\MeetingParticipant;
 use App\Models\Mom;
 use App\Models\StatusHistory;
@@ -146,6 +148,23 @@ class MomPagesTest extends TestCase
 
         $this->get('/meetings/'.self::SCHEDULED.'/mom/create')->assertStatus(409);
         $this->post('/meetings/'.self::SCHEDULED.'/mom', $this->form())->assertStatus(409);
+    }
+
+    public function test_saving_mom_in_inactive_project_is_409(): void
+    {
+        $meeting = Meeting::create([
+            'project_id' => '019a0000-d101-7000-8000-000000000015',
+            'title' => 'Rapat proyek nonaktif',
+            'scheduled_at' => now()->subDays(2),
+            'location' => 'Ruang Rapat 2',
+            'status' => MeetingStatus::DONE,
+            'created_by' => '019a0000-f101-7000-8000-000000000007',
+        ]);
+        $this->login('019a0000-f101-7000-8000-000000000092');
+
+        $this->post('/meetings/'.$meeting->id.'/mom', $this->form(['attendance' => [], 'actionItems' => []]))->assertStatus(409);
+
+        $this->assertSame(0, Mom::where('meeting_id', $meeting->id)->count());
     }
 
     public function test_editor_for_meeting_with_mom_redirects_to_view(): void

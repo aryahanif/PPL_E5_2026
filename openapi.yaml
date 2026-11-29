@@ -222,6 +222,7 @@ paths:
       summary: Write the MoM for a finished meeting (TW only)
       x-api-id: API-K05-02
       description: |
+        The meeting's project must be active, otherwise 409 `PROJECT_INACTIVE`.
         The meeting must be `DONE` and must not already have a MoM. The MoM starts
         as `DRAFT`. Action items are saved with the MoM but only appear in
         action-item lists once the MoM is `FINAL`.
