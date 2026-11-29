@@ -217,10 +217,11 @@ The role check (who may make this transition) stays in the Policy and runs befor
 
 ## 8. Pages (Blade): look and feel
 
-A modern SaaS dashboard look (Linear / Vercel style) built on the screens in
-`Rancangan_Antarmuka_E5_v0.2.pdf`: a dark navy sidebar, a sticky top bar with breadcrumb,
-a slate page background, white cards, a gradient hero per project, KPI tiles, avatars and
-coloured status pills. Plain Blade and CSS only. Copy `meetings/index`, `meetings/create`
+A calm, high-contrast dashboard built on the screens in `Rancangan_Antarmuka_E5_v0.2.pdf`:
+a white page, a deep navy sidebar, a sticky top bar with breadcrumb, white cards with thin
+borders, a plain project header, KPI tiles, avatars and soft status pills. Flat colours,
+**one accent colour (navy), no gradients**, text contrast at least WCAG AA (4.5:1).
+Plain Blade and CSS only. Copy `meetings/index`, `meetings/create`
 and `meetings/show`.
 
 The layout draws the sidebar, top bar and success toast; a page only fills `content`.
@@ -261,7 +262,8 @@ Shared Blade components in `resources/views/components`:
   `onclick` such as a `confirm()` is fine). The styles live in the `<style>` block of
   `resources/views/layouts/app.blade.php`; the only external asset is the Inter font.
 - A page inside a project opens with a `.hero` (project tag, `h1`, description, main
-  action) and, for lists, a `.kpis` row of `.kpi` tiles and `.tabs` for status filters.
+  action on the right; a plain white header with a line below) and, for lists, a `.kpis`
+  row of `.kpi` tiles and `.tabs` for status filters.
 - Use the loop variable `$item`, not `$project`, when looping over projects: the layout
   reads `$project` to show the current project in the sidebar.
 - Page title: short Indonesian noun (`Rapat`, `MoM`, `Action item`). It also shows in the
@@ -278,6 +280,13 @@ Shared Blade components in `resources/views/components`:
   sits in a `.field` with its `<label>`; required labels end with `<span class="req">*</span>`.
   Use `.cols` for two fields side by side. Buttons go in `.card-foot`: secondary `<button>`
   first, main action `<button class="primary">` last. Labels in Indonesian.
+- Buttons: one size (36px high, 8px radius) and four looks: default (secondary, outline),
+  `.primary` (solid navy, at most one per form or page head, placed last / on the right),
+  `.danger` (red outline) and `.link` (text only). Something that only navigates is a link:
+  `<a class="btn" href="…">Batal</a>`, not `<button onclick="location.href=…">`.
+  Gaps between buttons are 8px (`.actions`, `.card-foot`, `.hero-side`).
+- Links are navy and underline on hover. Every link and button shows a 2px navy outline on
+  keyboard focus (`:focus-visible`); never remove it. Don't colour a link like body text.
 - Show buttons only to roles allowed by the Policy (`@can('create', App\Models\Meeting::class)`),
   and still authorize on the server.
 - Validation errors: a summary in `<div class="alert danger">` at the top of the form, and
@@ -289,20 +298,23 @@ Shared Blade components in `resources/views/components`:
 
 | Token | Value | Use |
 |---|---|---|
-| `--ink` | `#0f172a` | body text |
-| `--muted` | `#64748b` | secondary text, table headers |
-| `--line` | `#e2e8f0` | borders |
-| `--bg` / `--surface` | `#f1f5f9` / `#ffffff` | page background / cards |
-| `--accent` / `--accent-strong` / `--accent-soft` / `--accent-ring` | `#4f46e5` / `#4338ca` / `#eef2ff` / `#c7d2fe` | links, primary button, focus ring, steps |
-| `--nav` / `--nav-2` / `--nav-ink` | `#0f172a` / `#1e293b` / `#cbd5e1` | sidebar |
-| `--info` / `--info-soft` | `#1d4ed8` / `#dbeafe` | SCHEDULED, IN_REVIEW, IN_PROGRESS |
-| `--success` / `--success-soft` | `#15803d` / `#dcfce7` | ACTIVE, DONE, FINAL |
-| `--danger` / `--danger-soft` | `#b91c1c` / `#fee2e2` | INACTIVE, CANCELLED, OVERDUE, errors, `*` |
-| `--warning` / `--warning-soft` | `#b45309` / `#fef3c7` | DRAFT, REVISION, PENDING_ANALYSIS |
-| `--radius`, `--shadow`, `--shadow-lg` | `14px`, soft shadows | cards, hero, toast |
+| `--ink` | `#0f172a` | body text (17.9:1 on white) |
+| `--muted` | `#475569` | secondary text, table headers (7.6:1) |
+| `--line` / `--line-strong` | `#e2e8f0` / `#64748b` | card and table borders (decoration) / input and secondary-button borders (4.8:1) |
+| `--bg` / `--surface` / `--surface-2` / `--chip` | `#ffffff` / `#ffffff` / `#f8fafc` / `#f1f5f9` | page / cards / table head, form foot / chips, counts, tabs |
+| `--accent` / `--accent-strong` / `--accent-soft` / `--accent-ring` | `#1e3a8a` / `#1e40af` / `#eff6ff` / `#bfdbfe` | links, primary button (10.4:1) / hover / soft fills / input focus ring |
+| `--ink-2` | `#334155` | text on chips and neutral badges |
+| `--nav` / `--nav-2` / `--nav-active` | `#172554` / `#1e3a8a` / `#1e40af` | sidebar (deep navy) / hover / active item |
+| `--nav-ink` / `--nav-soft` | `#dbeafe` / `#93c5fd` | menu text (12.0:1) / labels and role (8.2:1) |
+| `--info` / `--info-soft` | `#1e3a8a` / `#eff6ff` | SCHEDULED, IN_REVIEW, IN_PROGRESS |
+| `--success` / `--success-soft` | `#15803d` / `#f0fdf4` | ACTIVE, DONE, FINAL, CLOSED |
+| `--danger` / `--danger-soft` | `#b91c1c` / `#fef2f2` | INACTIVE, CANCELLED, OVERDUE, errors, `*` |
+| `--warning` / `--warning-soft` | `#b45309` / `#fffbeb` | OPEN, DRAFT, REVISION, PENDING_ANALYSIS |
+| `--radius`, `--shadow`, `--shadow-lg` | `14px`, soft shadows | cards, toast |
 
-The project hero uses an indigo-to-violet gradient (`#4338ca` → `#9333ea`); avatars use the
-six colours in `components/avatar.blade.php`.
+No gradients anywhere. Status badges are a soft background with dark text of the same hue
+(at least 4.5:1). Avatars use the six muted pairs (soft background, dark initials) in
+`components/avatar.blade.php`.
 
 Available classes: layout `.page-head`, `.back`, `.hero`, `.split` (2/3 + 1/3), `.cols`,
 `.grid`, `.stack`; cards `.card`, `.card-head`, `.card-title`, `.card-foot`, `.step`, `.count`;
@@ -310,8 +322,8 @@ data `.kpis`, `.kpi`, `.kpi-icon` + `.tone-accent|info|success|danger|warning`, 
 `.table-card`, `.date-chip`, `.sub`, `.stack-avatars`, `dl.kv`, `.people`, `.timeline`,
 `.stepper`, `.badge`, `.role`, `.mono`, `.muted`; feedback `.alert` (+ `.success|danger|info`),
 `.toast`, `.empty`; forms `.field`, `.input` (input with icon), `.hint`, `.invalid`,
-`.field-error`, `.req`, `.choices`, `.choice` (+ `.tick`), `.actions`, `button.primary`,
-`button.danger`. If a page truly needs a new class, add it to the layout's `<style>` block
+`.field-error`, `.req`, `.choices`, `.choice` (+ `.tick`), `.actions`; buttons `button`,
+`.btn` (a link that looks like a button) + `.primary|danger|link`. If a page truly needs a new class, add it to the layout's `<style>` block
 using these tokens, in its own PR.
 
 ---
