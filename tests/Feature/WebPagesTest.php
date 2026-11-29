@@ -6,13 +6,16 @@ use App\Contracts\ProjectDirectory;
 use App\Data\Project;
 use App\Exceptions\ApiException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
+use Tests\Support\LiveIntegration;
 use Tests\TestCase;
 
 /** Blade screens 1-3: dev login, projects, meetings list. */
 class WebPagesTest extends TestCase
 {
+    use LiveIntegration;
     use RefreshDatabase;
 
     protected $seed = true;
@@ -32,6 +35,8 @@ class WebPagesTest extends TestCase
             ->assertSee('Proyek Contoh Sistem Informasi')
             ->assertSee('E5 '.config('e5.version'))
             ->assertSee('D-1 mock')
+            ->assertSee('D-1 (mock)')
+            ->assertSee('REGISTERED')
             ->assertSee('F-1 mock')
             ->assertSee('E-3 mock')
             ->assertSee('E-4 mock')
@@ -45,6 +50,27 @@ class WebPagesTest extends TestCase
     public function test_dev_login_rejects_unknown_account(): void
     {
         $this->post('/dev-login', ['accountId' => 'acc-unknown'])->assertStatus(422);
+    }
+
+    public function test_live_d1_name_and_status_are_displayed_as_returned(): void
+    {
+        $projectId = '01924b1e-7f32-7a81-9b12-45e8a1234567';
+        $projectName = 'Proyek dari respons D-1';
+        $this->useLiveProjects([$projectId => ['019a0000-f101-7000-8000-000000000007']]);
+
+        $project = $this->d1Project($projectId);
+        $project['projectName'] = $projectName;
+        $this->fakeHttp(['d1.test/api/v1/projects*' => Http::response([
+            'data' => [$project],
+            'meta' => ['total' => 1, 'page' => 1, 'limit' => 100, 'totalPages' => 1],
+        ])]);
+
+        $this->post('/dev-login', ['accountId' => '019a0000-f101-7000-8000-000000000007']);
+
+        $this->get('/projects')->assertOk()
+            ->assertSee($projectName)
+            ->assertSee('D-1 (live)')
+            ->assertSee('REGISTERED');
     }
 
     public function test_meetings_page_for_non_member_is_403(): void
@@ -127,7 +153,7 @@ class WebPagesTest extends TestCase
 
             public function activeForAccount(string $accountId): array
             {
-                return [new Project('019a0000-d101-7000-8000-000000000014', 'Proyek Tunggal', true, ['019a0000-f101-7000-8000-000000000091'])];
+                return [new Project('019a0000-d101-7000-8000-000000000014', 'Proyek Tunggal', true, ['019a0000-f101-7000-8000-000000000091'], 'REGISTERED')];
             }
         });
 
