@@ -10,7 +10,7 @@ class AuditEventPolicy
 {
     public function viewAny(Account $account): Response
     {
-        return ($account->is(Role::PM) || $account->is(Role::TL))
+        return $account->is(Role::PM) || $account->is(Role::TL)
             ? Response::allow()
             : Response::deny('Hanya PM atau TL yang dapat melihat jejak audit');
     }
