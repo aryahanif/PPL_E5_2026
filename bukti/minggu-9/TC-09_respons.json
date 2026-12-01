@@ -1,0 +1,70 @@
+{
+  "kasus": "TC-09",
+  "langkah": "TC-09 aksi: keputusan kedua pada CR APPROVED (batas)",
+  "versi": {
+    "sha": "58d76058d2faf0c57818a56e8ec2f10020943c96",
+    "tag": "dev",
+    "X-E5-Version": "minggu-9-f7a0bc6"
+  },
+  "sesi": {
+    "mulai": "2026-12-01T16:59:11.629Z",
+    "selesai": "2026-12-01T16:59:15.639Z"
+  },
+  "waktuRespons_ms": 35,
+  "request": {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:8000/api/v1/change-requests/019a0001-6666-7666-8666-000000000001/decision",
+    "headers": {
+      "Authorization": "Bearer ***disamarkan***",
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "X-Request-Id": "0932c4bc-3c6e-4c63-98b1-c0b2b5cb8ca5",
+      "User-Agent": "PostmanRuntime/7.39.1",
+      "Cache-Control": "no-cache",
+      "Postman-Token": "682ffd27-1ab7-4759-bbb6-110bca0f3cfc",
+      "Host": "127.0.0.1:8000",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Connection": "keep-alive",
+      "Content-Length": "65"
+    },
+    "body": {
+      "decision": "REJECTED",
+      "decisionNote": "Berubah pikiran"
+    }
+  },
+  "response": {
+    "status": 409,
+    "reason": "Conflict",
+    "headers": {
+      "X-Request-Id": "0932c4bc-3c6e-4c63-98b1-c0b2b5cb8ca5",
+      "X-E5-Version": "minggu-9-f7a0bc6",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "code": "INVALID_STATUS_TRANSITION",
+      "message": "Status APPROVED tidak dapat diubah ke REJECTED"
+    }
+  },
+  "asersi": [
+    {
+      "nama": "Status HTTP 409",
+      "lulus": true
+    },
+    {
+      "nama": "X-Request-Id respons sama dengan yang dikirim",
+      "lulus": true
+    },
+    {
+      "nama": "X-E5-Version tercatat",
+      "lulus": true
+    },
+    {
+      "nama": "code INVALID_STATUS_TRANSITION",
+      "lulus": true
+    },
+    {
+      "nama": "pesan tepat",
+      "lulus": true
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+﻿
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AuditEventTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90mcr decision writes one complete audit event[39m[90m                                                                                               [39m [90m5.62s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mclient request id is stored exactly[39m[90m                                                                                                       [39m [90m0.02s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mmom finalization writes one mom finalized event[39m[90m                                                                                           [39m [90m0.11s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mrejected requests write no event[39m[90m                                                                                                          [39m [90m0.03s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90msecond decision is 409 and writes no second event[39m[90m                                                                                         [39m [90m0.02s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90maudit event cannot be updated or deleted[39m[90m                                                                                                  [39m [90m0.02s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90moccurred at is stored in utc[39m[90m                                                                                                              [39m [90m0.02s[39m  
+
+  [30;42;1m PASS [39;49;22m[39m Tests\Feature\AuditResilienceTest[39m
+  [32;1mΓ£ô[39;22m[90m [39m[90munexpected api error is 500 without internal details[39m[90m                                                                                      [39m [90m0.11s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90munexpected web error is not json internal error[39m[90m                                                                                           [39m [90m0.11s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mexisting errors keep their codes[39m[90m                                                                                                          [39m [90m0.02s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mresubmitted decision is 409 without duplicate history[39m[90m                                                                                     [39m [90m0.15s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mfailed audit write rolls back decision[39m[90m                                                                                                    [39m [90m0.66s[39m  
+  [32;1mΓ£ô[39;22m[90m [39m[90mfailed history write rolls back decision[39m[90m                                                                                                  [39m [90m0.02s[39m  
+
+  [90mTests:[39m    [32;1m13 passed[39;22m[90m (93 assertions)[39m
+  [90mDuration:[39m [39m59.83s[39m
+
