@@ -12,6 +12,6 @@ class AuditEventPolicy
     {
         return $account->is(Role::PM) || $account->is(Role::TL)
             ? Response::allow()
-            : Response::deny('Jejak audit hanya dapat diakses oleh PM atau TL');
+            : Response::deny('Hanya PM atau TL yang dapat melihat jejak audit');
     }
 }
