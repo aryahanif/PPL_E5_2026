@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Api\ActionItemController;
-use App\Http\Controllers\Api\AuditEventController;
 use App\Http\Controllers\Api\ChangeLogController;
 use App\Http\Controllers\Api\ContextController;
 use App\Http\Controllers\Api\ControlDataController;
@@ -53,7 +52,4 @@ Route::middleware('auth:api')->group(function () {
 
     // API-K05-09 for D-3 (stub in slice 1)
     Route::get('/projects/{projectId}/control-data', [ControlDataController::class, 'show']);
-
-    // Audit events (m9-be-05), read-only
-    Route::get('/projects/{projectId}/audit-events', [AuditEventController::class, 'index']);
 });

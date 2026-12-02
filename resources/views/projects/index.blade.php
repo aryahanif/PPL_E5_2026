@@ -28,13 +28,9 @@
                 <div class="card">
                     <div class="card-head">
                         <span class="kpi-icon tone-accent"><x-icon name="folder" size="20" /></span>
-                        <div class="actions">
-                            <x-status-badge value="ACTIVE" />
-                            <x-status-badge :value="$item->d1Status" />
-                        </div>
+                        <x-status-badge value="ACTIVE" />
                     </div>
                     <span class="muted mono">{{ $item->projectId }}</span>
-                    <div class="sub" style="margin:2px 0 8px">Sumber data: D-1 ({{ config('e5.modes.d1') }})</div>
                     <h2 style="font-size:17px; margin:2px 0 14px">{{ $item->name }}</h2>
 
                     <div class="card-head" style="margin-bottom:14px">
@@ -66,7 +62,6 @@
                                 @endif
                             </span>
                         </div>
-                        <div class="sub" style="font-size:12px">Target E-3 dan progres E-4: mock</div>
                     @endif
 
                     <div class="card-foot" style="justify-content:space-between">

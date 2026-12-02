@@ -39,10 +39,6 @@
                 </form>
             @endcan
         @endif
-
-        @can('viewAny', App\Models\AuditEvent::class)
-            <a class="badge" href="/projects/{{ $project->projectId }}/audit?entityType=MOM&amp;entityId={{ $mom->id }}"><x-icon name="clock" size="16" /> Lihat jejak audit</a>
-        @endcan
     </div>
 
     @if ($status === App\Enums\MomStatus::REVISION && $mom->review_note)

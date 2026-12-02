@@ -37,23 +37,11 @@ return Application::configure(basePath: dirname(__DIR__))
             $status,
         );
 
-        $webError = function (Request $request, int $status, string $message) {
-            $requestId = $request->attributes->get('requestId')
-                ?? $request->header('X-Request-ID')
-                ?? (string) Str::uuid();
-
-            return response()->view("errors.{$status}", [
-                'status' => $status,
-                'message' => $message,
-                'requestId' => $requestId,
-            ], $status, ['X-Request-ID' => $requestId]);
-        };
-
         // Every API error uses { code, message } (PRD §8).
-        $exceptions->render(function (ApiException $e, Request $request) use ($isApi, $error, $webError) {
+        $exceptions->render(function (ApiException $e, Request $request) use ($isApi, $error) {
             return $isApi($request)
                 ? $error($e->status, $e->errorCode, $e->getMessage())
-                : $webError($request, $e->status, $e->getMessage());
+                : response($e->getMessage(), $e->status);
         });
 
         $exceptions->render(function (AuthenticationException $e, Request $request) use ($isApi, $error) {
@@ -103,49 +91,24 @@ return Application::configure(basePath: dirname(__DIR__))
             }
         });
 
-        $exceptions->render(function (Throwable $e, Request $request) use ($isApi, $error, $webError) {
-            if ($isApi($request)) {
-                if ($e instanceof ApiException
-                    || $e instanceof AuthenticationException
-                    || $e instanceof ValidationException
-                    || $e instanceof AuthorizationException
-                    || $e instanceof ModelNotFoundException
-                    || $e instanceof HttpExceptionInterface
-                    || $e instanceof HttpResponseException) {
-                    return null;
-                }
-
-                return $error(500, 'INTERNAL_ERROR', 'Terjadi kesalahan pada server');
+        // Penangkap terakhir: error tak terduga di API dijawab 500 INTERNAL_ERROR
+        // tanpa detail internal (pesan, file, trace). Error yang sudah punya
+        // handler sendiri (400/401/403/404/405/409) dilewati agar tidak berubah.
+        $exceptions->render(function (Throwable $e, Request $request) use ($isApi, $error) {
+            if (! $isApi($request)) {
+                return null;
             }
 
-            if ($e instanceof AuthenticationException
+            if ($e instanceof ApiException
+                || $e instanceof AuthenticationException
                 || $e instanceof ValidationException
+                || $e instanceof AuthorizationException
+                || $e instanceof ModelNotFoundException
+                || $e instanceof HttpExceptionInterface
                 || $e instanceof HttpResponseException) {
                 return null;
             }
 
-            $status = match (true) {
-                $e instanceof AccessDeniedHttpException,
-                $e instanceof AuthorizationException => 403,
-                $e instanceof ModelNotFoundException => 404,
-                $e instanceof HttpExceptionInterface => $e->getStatusCode(),
-                default => 500,
-            };
-
-            if (! in_array($status, [400, 403, 404, 409, 500], true)) {
-                return null;
-            }
-
-            $message = match ($status) {
-                400 => 'Permintaan tidak valid.',
-                403 => $e->getMessage() !== 'This action is unauthorized.'
-                    ? $e->getMessage()
-                    : 'Anda tidak memiliki akses ke halaman ini.',
-                404 => 'Halaman yang Anda cari tidak ditemukan.',
-                409 => 'Permintaan tidak dapat diproses saat ini.',
-                default => 'Terjadi kesalahan pada server. Silakan coba lagi.',
-            };
-
-            return $webError($request, $status, $message);
+            return $error(500, 'INTERNAL_ERROR', 'Terjadi kesalahan pada server');
         });
     })->create();

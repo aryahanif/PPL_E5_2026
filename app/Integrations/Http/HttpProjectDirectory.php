@@ -119,14 +119,17 @@ class HttpProjectDirectory implements ProjectDirectory
     /** @param array<string, mixed> $row */
     private function toProject(array $row): Project
     {
-        $status = (string) $row['status'];
+        $projectId = (string) $row['projectId'];
+
+        $active = is_bool($row['active'] ?? null)
+            ? $row['active']
+            : in_array($row['status'] ?? null, $this->activeStatuses, true);
 
         return new Project(
-            (string) $row['projectId'],
-            (string) ($row['projectName'] ?? $row['projectId']),
-            in_array($status, $this->activeStatuses, true),
-            $this->members->memberAccountIds((string) $row['projectId']),
-            $status,
+            $projectId,
+            (string) ($row['projectName'] ?? $projectId),
+            $active,
+            $this->memberIds($row, $projectId),
         );
     }
 

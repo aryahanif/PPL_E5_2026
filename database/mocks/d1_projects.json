@@ -3,21 +3,18 @@
     "projectId": "019a0000-d101-7000-8000-000000000014",
     "name": "Proyek Contoh Sistem Informasi",
     "active": true,
-    "status": "REGISTERED",
     "memberAccountIds": ["019a0000-f101-7000-8000-000000000007", "019a0000-f101-7000-8000-000000000042", "019a0000-f101-7000-8000-000000000091"]
   },
   {
     "projectId": "019a0000-d101-7000-8000-000000000015",
     "name": "Proyek Contoh Nonaktif",
     "active": false,
-    "status": "DRAFT",
     "memberAccountIds": ["019a0000-f101-7000-8000-000000000007", "019a0000-f101-7000-8000-000000000092"]
   },
   {
     "projectId": "019a0000-d101-7000-8000-000000000016",
     "name": "Proyek Contoh Terlambat",
     "active": true,
-    "status": "REGISTERED",
     "memberAccountIds": ["019a0000-f101-7000-8000-000000000007", "019a0000-f101-7000-8000-000000000042", "019a0000-f101-7000-8000-000000000091"]
   }
 ]

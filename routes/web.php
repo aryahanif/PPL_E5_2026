@@ -1,7 +1,6 @@
 <?php
 
 use App\Http\Controllers\Web\ActionItemPageController;
-use App\Http\Controllers\Web\AuditPageController;
 use App\Http\Controllers\Web\ChangeRequestPageController;
 use App\Http\Controllers\Web\DevLoginController;
 use App\Http\Controllers\Web\MeetingPageController;
@@ -18,7 +17,6 @@ Route::middleware('auth:web')->group(function () {
     Route::redirect('/', '/projects');
     Route::get('/projects', [ProjectPageController::class, 'index']);
     Route::get('/projects/{projectId}/meetings', [ProjectPageController::class, 'meetings']);
-    Route::get('/projects/{projectId}/audit', [AuditPageController::class, 'index']);
 
     // US-1 (PM): schedule a meeting, meeting detail, mark done/cancelled
     Route::get('/projects/{projectId}/meetings/create', [MeetingPageController::class, 'create']);
