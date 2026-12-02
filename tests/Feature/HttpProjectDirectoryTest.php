@@ -51,6 +51,7 @@ class HttpProjectDirectoryTest extends TestCase
         $this->assertSame(self::A, $project->projectId);
         $this->assertSame('Proyek '.self::A, $project->name);
         $this->assertTrue($project->active);
+        $this->assertSame('REGISTERED', $project->d1Status);
         $this->assertTrue($project->hasMember('acc-tw'));
         $this->assertFalse($project->hasMember('acc-tl'));
     }
