@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: E-5 Pengawasan, Rapat, Risiko, dan Perubahan
-  version: 0.4.0
+  version: 0.5.0
   summary: Weekly meetings, MoM, action items, and the risk/change data feed for D-3.
   description: |
     API of module E-5 (class 5-E) in the PT Anaheim Nimbus Universal ERP project.
@@ -48,6 +48,8 @@ tags:
     description: API-K05-08 — ON_TRACK / DELAYED indicator, calculated from E-3 targets and E-4 progress.
   - name: D-3 data feed
     description: API-K05-09 — data consumed by group D-3 for the Monthly Report.
+  - name: Audit events
+    description: Read-only audit trail of project activities, accessible by PM and TL.
 
 paths:
   /me:
@@ -58,12 +60,21 @@ paths:
       responses:
         "200":
           description: The account behind the token.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/Account"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /projects:
     get:
@@ -74,6 +85,11 @@ paths:
       responses:
         "200":
           description: Active projects, possibly empty.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -82,6 +98,10 @@ paths:
                   $ref: "#/components/schemas/Project"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /projects/{projectId}/meetings:
     parameters:
@@ -101,6 +121,11 @@ paths:
       responses:
         "200":
           description: Meetings ordered by `scheduledAt`, newest first. Empty array if none.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -113,6 +138,11 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
+
     post:
       tags: [Meetings]
       operationId: createMeeting
@@ -143,6 +173,11 @@ paths:
       responses:
         "201":
           description: Meeting created.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -157,6 +192,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /meetings/{meetingId}:
     parameters:
@@ -169,6 +208,11 @@ paths:
       responses:
         "200":
           description: The meeting.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -179,7 +223,10 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
-
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
   /meetings/{meetingId}/status:
     parameters:
       - $ref: "#/components/parameters/MeetingId"
@@ -198,6 +245,11 @@ paths:
       responses:
         "200":
           description: Updated meeting.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -212,6 +264,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /meetings/{meetingId}/mom:
     parameters:
@@ -235,6 +291,11 @@ paths:
       responses:
         "201":
           description: MoM created.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -249,6 +310,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /moms/{momId}:
     parameters:
@@ -261,6 +326,11 @@ paths:
       responses:
         "200":
           description: The MoM.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -271,6 +341,10 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
     put:
       tags: [MoM]
       operationId: updateMom
@@ -288,6 +362,11 @@ paths:
       responses:
         "200":
           description: Updated MoM.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -302,6 +381,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /moms/{momId}/status:
     parameters:
@@ -342,6 +425,11 @@ paths:
       responses:
         "200":
           description: Updated MoM.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -356,6 +444,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /action-items:
     get:
@@ -397,6 +489,11 @@ paths:
       responses:
         "200":
           description: Action items, possibly empty.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -407,6 +504,10 @@ paths:
           $ref: "#/components/responses/BadRequest"
         "401":
           $ref: "#/components/responses/Unauthorized"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /action-items/{actionItemId}/status:
     parameters:
@@ -428,6 +529,11 @@ paths:
       responses:
         "200":
           description: Updated action item.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -442,6 +548,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /projects/{projectId}/risk-issues:
     parameters:
@@ -471,6 +581,11 @@ paths:
       responses:
         "200":
           description: Risks and issues ordered by `createdAt`, newest first. Empty array if none.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -485,6 +600,10 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
     post:
       tags: [Risks and issues]
       operationId: createRiskIssue
@@ -511,6 +630,11 @@ paths:
       responses:
         "201":
           description: Risk or issue created.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -525,6 +649,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /change-requests:
     post:
@@ -550,6 +678,11 @@ paths:
       responses:
         "201":
           description: Change request recorded.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -564,6 +697,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /change-requests/{changeRequestId}/analysis:
     parameters:
@@ -586,6 +723,11 @@ paths:
       responses:
         "200":
           description: Analyzed change request.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -600,6 +742,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /change-requests/{changeRequestId}/decision:
     parameters:
@@ -627,6 +773,11 @@ paths:
       responses:
         "200":
           description: Decided change request.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -641,7 +792,10 @@ paths:
           $ref: "#/components/responses/NotFound"
         "409":
           $ref: "#/components/responses/Conflict"
-
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
   /projects/{projectId}/change-log:
     parameters:
       - $ref: "#/components/parameters/ProjectId"
@@ -664,6 +818,11 @@ paths:
       responses:
         "200":
           description: Change log entries ordered by `createdAt`, newest first. Empty array if none.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -678,6 +837,10 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /risk-issues/{riskIssueId}:
     parameters:
@@ -724,6 +887,11 @@ paths:
       responses:
         "200":
           description: Updated risk or issue.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -736,6 +904,11 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           description: The risk/issue ID does not exist.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -745,6 +918,11 @@ paths:
                 message: Data tidak ditemukan
         "409":
           description: The status transition is not allowed.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -752,6 +930,10 @@ paths:
               example:
                 code: INVALID_STATUS_TRANSITION
                 message: Status CLOSED tidak dapat diubah ke IN_PROGRESS
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /projects/{projectId}/indicator:
     parameters:
@@ -775,6 +957,11 @@ paths:
       responses:
         "200":
           description: The indicator and the numbers it was calculated from.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -793,6 +980,11 @@ paths:
           $ref: "#/components/responses/Unauthorized"
         "403":
           description: Not a member of the project, or the role is not PM.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -802,6 +994,11 @@ paths:
                 message: Indikator proyek hanya dapat diakses oleh PM
         "404":
           description: Project not registered in D-1.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -809,6 +1006,10 @@ paths:
               example:
                 code: PROJECT_NOT_FOUND
                 message: Proyek 019a0000-d101-7000-8000-000000000999 tidak ditemukan
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
 
   /projects/{projectId}/control-data:
     parameters:
@@ -875,6 +1076,11 @@ paths:
       responses:
         "200":
           description: Raw data for the period.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -884,6 +1090,11 @@ paths:
                   $ref: "#/components/examples/ControlDataSuccess"
         "400":
           description: Invalid or reversed period.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -897,6 +1108,11 @@ paths:
           $ref: "#/components/responses/Forbidden"
         "404":
           description: Project not registered in D-1.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
           content:
             application/json:
               schema:
@@ -904,6 +1120,140 @@ paths:
               example:
                 code: PROJECT_NOT_FOUND
                 message: Proyek 019a0000-d101-7000-8000-000000000999 tidak ditemukan
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
+
+  /projects/{projectId}/audit-events:
+    parameters:
+      - $ref: "#/components/parameters/ProjectId"
+    get:
+      tags: [Audit events]
+      operationId: listAuditEvents
+      summary: List audit events of a project
+      description: |
+        Read-only audit trail for a project.
+
+        Access:
+        - Only PM and TL who are members of the project may read.
+        - TW and non-members receive 403 FORBIDDEN.
+        - Unknown projects return 404 PROJECT_NOT_FOUND.
+        - Inactive projects may still be read.
+
+        Filtering:
+        - entityType and entityId are optional.
+        - periodStart and periodEnd use YYYY-MM-DD in WIB (UTC+7).
+        - The date range is inclusive.
+        - A reversed period returns 400 INVALID_PERIOD.
+
+        Response:
+        - Events are ordered by occurredAt, oldest first.
+        - Timestamps use ISO 8601 UTC with Z.
+        - Field names use camelCase.
+        - Results have no data wrapper.
+        - An empty result returns HTTP 200 with [].
+
+        Audit events are immutable. PATCH and DELETE are not
+        supported and return 405 METHOD_NOT_ALLOWED.
+      parameters:
+        - name: entityType
+          in: query
+          required: false
+          description: Filter by audited entity type.
+          schema:
+            type: string
+          example: MOM
+        - name: entityId
+          in: query
+          required: false
+          description: Filter by audited entity ID.
+          schema:
+            type: string
+            format: uuid
+        - name: periodStart
+          in: query
+          required: false
+          description: Start date, inclusive (00:00 WIB).
+          schema:
+            type: string
+            format: date
+          example: "2026-11-01"
+        - name: periodEnd
+          in: query
+          required: false
+          description: End date, inclusive (23:59 WIB).
+          schema:
+            type: string
+            format: date
+          example: "2026-11-30"
+      responses:
+        "200":
+          description: Audit events ordered by occurredAt, oldest first.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/AuditEvent"
+              examples:
+                auditEvents:
+                  summary: Example of MoM finalization and change request decision audit events
+                  externalValue: ./examples/audit-events.json
+        "400":
+          description: Invalid or reversed audit period.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: INVALID_PERIOD
+                message: Periode audit tidak valid atau periodEnd lebih awal dari periodStart
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          description: Only PM and TL members of the project may read audit events.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: FORBIDDEN
+                message: Hanya PM atau TL yang dapat melihat jejak audit
+        "404":
+          description: Project not registered in D-1.
+          headers:
+            X-Request-Id:
+              $ref: "#/components/headers/X-Request-Id"
+            X-E5-Version:
+              $ref: "#/components/headers/X-E5-Version"
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+              example:
+                code: PROJECT_NOT_FOUND
+                message: Proyek tidak ditemukan
+        "500":
+          $ref: "#/components/responses/InternalServerError"
+        "503":
+          $ref: "#/components/responses/UpstreamUnavailable"
+
 
 components:
   securitySchemes:
@@ -962,9 +1312,27 @@ components:
         format: uuid
       example: 9c765e11-6b55-42be-9a26-4dc6d4fac511
 
+  headers:
+    X-Request-Id:
+      description: UUID untuk menghubungkan request, respons, log, dan audit.
+      schema:
+        type: string
+        format: uuid
+
+    X-E5-Version:
+      description: Versi aplikasi E-5 dari konfigurasi APP_VERSION.
+      schema:
+        type: string
+      example: dev
+
   responses:
     BadRequest:
       description: A field is missing or invalid.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/X-Request-Id"
+        X-E5-Version:
+          $ref: "#/components/headers/X-E5-Version"
       content:
         application/json:
           schema:
@@ -974,6 +1342,11 @@ components:
             message: "Kolom wajib kosong: meetingDate, decision"
     Unauthorized:
       description: Token missing or invalid.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/X-Request-Id"
+        X-E5-Version:
+          $ref: "#/components/headers/X-E5-Version"
       content:
         application/json:
           schema:
@@ -983,6 +1356,11 @@ components:
             message: Token tidak ada atau tidak sah
     Forbidden:
       description: Valid token, but the role or ownership does not allow this action.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/X-Request-Id"
+        X-E5-Version:
+          $ref: "#/components/headers/X-E5-Version"
       content:
         application/json:
           schema:
@@ -992,6 +1370,11 @@ components:
             message: Hanya TW yang dapat menulis MoM
     NotFound:
       description: The ID does not exist.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/X-Request-Id"
+        X-E5-Version:
+          $ref: "#/components/headers/X-E5-Version"
       content:
         application/json:
           schema:
@@ -1001,6 +1384,11 @@ components:
             message: Rapat tidak ditemukan
     Conflict:
       description: The action is not allowed in the current status.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/X-Request-Id"
+        X-E5-Version:
+          $ref: "#/components/headers/X-E5-Version"
       content:
         application/json:
           schema:
@@ -1008,6 +1396,36 @@ components:
           example:
             code: MOM_NOT_EDITABLE
             message: MoM berstatus FINAL tidak dapat diubah
+
+    InternalServerError:
+      description: Terjadi kesalahan internal server.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/X-Request-Id"
+        X-E5-Version:
+          $ref: "#/components/headers/X-E5-Version"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: INTERNAL_ERROR
+            message: Terjadi kesalahan internal server
+
+    UpstreamUnavailable:
+      description: Layanan F-1 atau D-1 tidak tersedia pada mode live.
+      headers:
+        X-Request-Id:
+          $ref: "#/components/headers/X-Request-Id"
+        X-E5-Version:
+          $ref: "#/components/headers/X-E5-Version"
+      content:
+        application/json:
+          schema:
+            $ref: "#/components/schemas/Error"
+          example:
+            code: UPSTREAM_UNAVAILABLE
+            message: Layanan dependensi tidak tersedia
 
   schemas:
     Error:
@@ -1028,6 +1446,70 @@ components:
           type: string
           description: Human-readable message in Indonesian.
           example: Proyek tidak ditemukan
+    AuditEvent:
+      type: object
+      description: Catatan audit yang bersifat append-only dan hanya dapat dibaca.
+      required:
+        - eventId
+        - occurredAt
+        - actorAccountId
+        - actorRole
+        - action
+        - entityType
+        - entityId
+        - projectId
+        - before
+        - after
+        - result
+        - reason
+        - requestId
+        - appVersion
+      properties:
+        eventId:
+          type: string
+          format: uuid
+          description: ID unik catatan audit.
+        occurredAt:
+          type: string
+          format: date-time
+          description: Waktu kejadian dalam ISO 8601 UTC.
+          example: "2026-11-29T10:00:00Z"
+        actorAccountId:
+          type: string
+          description: ID akun pelaku dari F-1.
+        actorRole:
+          $ref: "#/components/schemas/Role"
+        action:
+          type: string
+          example: MOM_FINALIZED
+        entityType:
+          type: string
+          example: MOM
+        entityId:
+          type: string
+          format: uuid
+        projectId:
+          type: string
+          description: ID proyek dari D-1.
+        before:
+          type: [object, "null"]
+          description: Data sebelum perubahan.
+        after:
+          type: [object, "null"]
+          description: Data setelah perubahan.
+        result:
+          type: string
+          example: SUCCESS
+        reason:
+          type: [string, "null"]
+        requestId:
+          type: [string, "null"]
+          format: uuid
+          description: Request ID untuk korelasi dengan log.
+        appVersion:
+          type: [string, "null"]
+          description: Versi aplikasi ketika audit dicatat.
+
 
     Role:
       type: string
