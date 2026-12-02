@@ -23,6 +23,7 @@ trait LiveIntegration
             'acc-tl' => ['accountId' => 'acc-tl', 'employeeId' => 'emp-2', 'name' => 'Toni TL', 'roleCode' => 'TL', 'position' => null, 'status' => 'active'],
             'acc-tw' => ['accountId' => 'acc-tw', 'employeeId' => 'emp-3', 'name' => 'Tia TW', 'roleCode' => 'TW', 'position' => null, 'status' => 'active'],
             'acc-staff' => ['accountId' => 'acc-staff', 'employeeId' => 'emp-4', 'name' => 'Dwi Staf', 'roleCode' => 'EMPLOYEE', 'position' => 'Staf Operasional', 'status' => 'active'],
+            'acc-cfo' => ['accountId' => 'acc-cfo', 'employeeId' => 'emp-7', 'name' => 'Cici CFO', 'roleCode' => 'CFO', 'position' => null, 'status' => 'active'],
             'acc-locked' => ['accountId' => 'acc-locked', 'employeeId' => 'emp-5', 'name' => 'Ami Terkunci', 'roleCode' => 'TW', 'position' => null, 'status' => 'locked'],
             'acc-off' => ['accountId' => 'acc-off', 'employeeId' => 'emp-6', 'name' => 'Ica Nonaktif', 'roleCode' => 'PM', 'position' => null, 'status' => 'inactive'],
         ];
@@ -68,21 +69,22 @@ trait LiveIntegration
 
     protected function fakeF1(?array $accounts = null): void
     {
-        $accounts ??= $this->f1Accounts();
+        $this->fakeHttp(['f1.test/identity/accounts/*' => $this->f1Stub($accounts ?? $this->f1Accounts())]);
+    }
 
-        $this->fakeHttp([
-            'f1.test/identity/accounts/*' => function (Request $request) use ($accounts) {
-                if (! $request->hasHeader('Authorization')) {
-                    return Http::response(['code' => 'INVALID_TOKEN', 'message' => 'Token tidak ada.'], 401);
-                }
+    protected function f1Stub(array $accounts): \Closure
+    {
+        return function (Request $request) use ($accounts) {
+            if (! $request->hasHeader('Authorization')) {
+                return Http::response(['code' => 'INVALID_TOKEN', 'message' => 'Token tidak ada.'], 401);
+            }
 
-                $id = basename(parse_url($request->url(), PHP_URL_PATH));
+            $id = basename(parse_url($request->url(), PHP_URL_PATH));
 
-                return isset($accounts[$id])
-                    ? Http::response($accounts[$id])
-                    : Http::response(['code' => 'ACCOUNT_NOT_FOUND', 'message' => 'accountId tidak ditemukan.'], 404);
-            },
-        ]);
+            return isset($accounts[$id])
+                ? Http::response($accounts[$id])
+                : Http::response(['code' => 'ACCOUNT_NOT_FOUND', 'message' => 'accountId tidak ditemukan.'], 404);
+        };
     }
 
     protected function resetAdapters(): void
@@ -105,29 +107,89 @@ trait LiveIntegration
         return "{$signingInput}.{$signature}";
     }
 
-    /** What D-1 returns for one project (D-1 repo: prisma Project + auditLogs, with the real field names). */
-    protected function d1Project(string $projectId, string $status = 'REGISTERED', string $code = '202601'): array
+    /** D-1 v0.3.0 GET /projects/{id}: the canonical serializer (has `active`; no indicativeValue/auditLogs). */
+    protected function d1Project(string $projectId, string $status = 'REGISTERED', string $code = '202601', array $extra = []): array
     {
-        return [
+        return $extra + [
             'projectId' => $projectId,
             'canonicalCode' => $code,
             'projectName' => "Proyek {$projectId}",
             'clientId' => 'CL-001',
             'clientName' => 'PT Cakra Infrastruktur',
-            'amEmployeeId' => 'SDM-0012',
-            'amName' => 'Andi Maulana',
-            'pmEmployeeId' => 'SDM-0004',
-            'pmName' => 'Budi Santoso',
+            'amEmployeeId' => '01929b4a-6e2a-7b3f-8c71-0ab4e3d9f2a1',
+            'amName' => 'Fikri Lazuardi Fadilla (AM)',
+            'pmEmployeeId' => '01929b4a-5f10-7a22-9d44-3c8f1b2e7a01',
+            'pmName' => 'Haekal Khadafy',
             'startDate' => '2026-03-01',
             'targetEndDate' => '2026-08-31',
-            'indicativeValue' => 950000000,
-            'status' => $status,
-            'poReceived' => true,
             'documentsComplete' => true,
-            'rejectionNotes' => null,
-            'createdAt' => '2026-02-15T08:30:00.000Z',
-            'updatedAt' => '2026-02-18T10:00:00.000Z',
-            'auditLogs' => [],
+            'poReceived' => true,
+            'status' => $status,
+            'active' => $status === 'REGISTERED',
+            'createdAt' => '2026-02-15T15:30:00+07:00',
+            'updatedAt' => '2026-02-18T17:00:00+07:00',
         ];
+    }
+
+    /** D-1 v0.3.0 GET /projects row: the raw database row. No `active`, and it leaks value and audit logs. */
+    protected function d1ListRow(string $projectId, string $status = 'REGISTERED'): array
+    {
+        $row = $this->d1Project($projectId, $status);
+        unset($row['active']);
+
+        return $row + ['indicativeValue' => 950000000, 'rejectionNotes' => null, 'auditLogs' => [['logId' => 'x', 'action' => 'CREATED']]];
+    }
+
+    /**
+     * Fake D-1 like the real one: the list needs no token, the detail does (401 without a Bearer) and
+     * answers 400 for a non-UUID id and 404 for an unknown one.
+     *
+     * @param  array<string, array>  $projects  projectId => detail answer (see d1Project)
+     */
+    protected function fakeD1(array $projects, ?int $forcePageSize = null): void
+    {
+        $this->fakeHttp(['d1.test/*' => $this->d1Stub($projects, $forcePageSize)]);
+    }
+
+    /** Both services in one fake (a later Http::fake would not override an earlier one). */
+    protected function fakeServices(?array $accounts = null, array $projects = []): void
+    {
+        $this->fakeHttp([
+            'f1.test/identity/accounts/*' => $this->f1Stub($accounts ?? $this->f1Accounts()),
+            'd1.test/*' => $this->d1Stub($projects),
+        ]);
+    }
+
+    protected function d1Stub(array $projects, ?int $forcePageSize = null): \Closure
+    {
+        return function (Request $request) use ($projects, $forcePageSize) {
+            $path = parse_url($request->url(), PHP_URL_PATH);
+
+            if ($path === '/api/v1/projects') {
+                $status = $request['status'] ?? null;
+                $rows = array_values(array_filter($projects, fn ($p) => ! $status || $status === 'ALL' || $p['status'] === $status));
+                $page = max(1, (int) ($request['page'] ?? 1));
+                $limit = $forcePageSize ?? max(1, (int) ($request['limit'] ?? 100));
+
+                return Http::response([
+                    'data' => array_map(fn ($p) => $this->d1ListRow($p['projectId'], $p['status']), array_slice($rows, ($page - 1) * $limit, $limit)),
+                    'meta' => ['total' => count($rows), 'page' => $page, 'limit' => $limit, 'totalPages' => max(1, (int) ceil(count($rows) / $limit))],
+                ]);
+            }
+
+            if (! $request->hasHeader('Authorization')) {
+                return Http::response(['code' => 'UNAUTHORIZED', 'message' => 'Akses ditolak', 'details' => []], 401);
+            }
+
+            $id = basename($path);
+
+            if (! preg_match('/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i', $id)) {
+                return Http::response(['code' => 'INVALID_PROJECT_ID_FORMAT', 'message' => 'Format projectId tidak valid', 'details' => []], 400);
+            }
+
+            return isset($projects[$id])
+                ? Http::response($projects[$id])
+                : Http::response(['code' => 'PROJECT_NOT_FOUND', 'message' => 'x', 'details' => ['requestedProjectId' => $id]], 404);
+        };
     }
 }

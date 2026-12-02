@@ -103,6 +103,18 @@ class HttpIdentityProviderTest extends TestCase
         $this->assertNull($this->provider()->find('acc-staff'));
     }
 
+    public function test_the_f1_v050_role_codes_map_as_expected_by_default(): void
+    {
+        $this->useLiveIdentity();
+        $this->asCaller();
+
+        $this->assertSame(Role::PM, $this->provider()->find('acc-pm')->role);
+        $this->assertSame(Role::TL, $this->provider()->find('acc-tl')->role);
+        $this->assertSame(Role::TW, $this->provider()->find('acc-tw')->role);
+        $this->assertNull($this->provider()->find('acc-cfo'), 'CFO is an F-1 role E-5 does not use');
+        $this->assertNull($this->provider()->find('acc-staff'), 'EMPLOYEE is an F-1 role E-5 does not use');
+    }
+
     public function test_role_map_translates_f1_roles(): void
     {
         $this->useLiveIdentity(roleMap: ['PM' => 'PM', 'EMPLOYEE' => 'TW']);

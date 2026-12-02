@@ -1,0 +1,89 @@
+{
+  "kasus": "TC-04",
+  "langkah": "TC-04 sesudah",
+  "versi": {
+    "sha": "58d76058d2faf0c57818a56e8ec2f10020943c96",
+    "tag": "dev",
+    "X-E5-Version": "minggu-9-f7a0bc6"
+  },
+  "sesi": {
+    "mulai": "2026-12-01T16:59:11.629Z",
+    "selesai": "2026-12-01T16:59:15.639Z"
+  },
+  "waktuRespons_ms": 34,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/action-items?projectId=019a0000-d101-7000-8000-000000000014",
+    "headers": {
+      "Authorization": "Bearer ***disamarkan***",
+      "Accept": "application/json",
+      "X-Request-Id": "11a7c984-d356-4152-b44b-c6f542d6d46d",
+      "User-Agent": "PostmanRuntime/7.39.1",
+      "Cache-Control": "no-cache",
+      "Postman-Token": "e27626b7-bf59-4ec1-be56-67f1326b7625",
+      "Host": "127.0.0.1:8000",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Connection": "keep-alive"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "headers": {
+      "X-Request-Id": "11a7c984-d356-4152-b44b-c6f542d6d46d",
+      "X-E5-Version": "minggu-9-f7a0bc6",
+      "Content-Type": "application/json"
+    },
+    "body": [
+      {
+        "actionItemId": "01a2328b-cb22-70de-ae8f-6e1ec70a74ac",
+        "momId": "01a2328b-cb1e-70fa-98b6-bf7506673c8f",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Siapkan server uji",
+        "picAccountId": "019a0000-f101-7000-8000-000000000091",
+        "dueDate": "2026-12-06",
+        "status": "TODO",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-01T16:59:12Z",
+        "updatedAt": "2026-12-01T16:59:12Z"
+      },
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000003",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Susun dokumen kebutuhan modul autentikasi",
+        "picAccountId": "019a0000-f101-7000-8000-000000000091",
+        "dueDate": "2026-12-11",
+        "status": "IN_PROGRESS",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-01T16:59:01Z",
+        "updatedAt": "2026-12-01T16:59:14Z"
+      }
+    ]
+  },
+  "asersi": [
+    {
+      "nama": "Status HTTP 200",
+      "lulus": true
+    },
+    {
+      "nama": "X-Request-Id respons sama dengan yang dikirim",
+      "lulus": true
+    },
+    {
+      "nama": "X-E5-Version tercatat",
+      "lulus": true
+    },
+    {
+      "nama": "Action item ditemukan",
+      "lulus": true
+    },
+    {
+      "nama": "Status IN_PROGRESS",
+      "lulus": true
+    }
+  ]
+}

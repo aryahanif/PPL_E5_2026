@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
 use Tests\Support\LiveIntegration;
@@ -11,6 +12,7 @@ use Tests\TestCase;
 class LiveAuthenticationTest extends TestCase
 {
     use LiveIntegration;
+    use RefreshDatabase;
 
     private const PROJECT = '01924b1e-7f32-7a81-9b12-45e8a1234567';
 
@@ -21,17 +23,7 @@ class LiveAuthenticationTest extends TestCase
         $this->useLiveIdentity();
         $this->useLiveProjects([self::PROJECT => ['acc-pm', 'acc-tw']]);
 
-        // F-1 and D-1 answers in one fake (a later Http::fake would not override an earlier one).
-        $accounts = $this->f1Accounts();
-        $this->fakeHttp([
-            'f1.test/identity/accounts/*' => fn ($request) => ($accounts[basename($request->url())] ?? null)
-                ? Http::response($accounts[basename($request->url())])
-                : Http::response(['code' => 'ACCOUNT_NOT_FOUND', 'message' => 'x'], 404),
-            'd1.test/api/v1/projects*' => Http::response([
-                'data' => [$this->d1Project(self::PROJECT)],
-                'meta' => ['total' => 1, 'page' => 1, 'limit' => 100, 'totalPages' => 1],
-            ]),
-        ]);
+        $this->fakeServices(projects: [self::PROJECT => $this->d1Project(self::PROJECT)]);
     }
 
     private function me(string $token)
@@ -118,13 +110,30 @@ class LiveAuthenticationTest extends TestCase
     public function test_project_endpoints_use_live_membership(): void
     {
         $url = '/api/v1/projects/'.self::PROJECT.'/meetings';
-        $this->fakeHttp([
-            'f1.test/identity/accounts/*' => fn ($r) => Http::response($this->f1Accounts()[basename($r->url())]),
-            'd1.test/api/v1/projects/*' => Http::response($this->d1Project(self::PROJECT)),
-        ]);
 
         $this->app['auth']->forgetGuards();
         $this->withToken($this->jwt(['accountId' => 'acc-tl']))->getJson($url)->assertStatus(403)->assertJsonPath('code', 'FORBIDDEN');
+    }
+
+    public function test_d1_member_list_replaces_the_file_when_d1_provides_it(): void
+    {
+        // D-1 starts answering memberAccountIds (T-D1-02): acc-tl is a member there, though not in the file.
+        $this->fakeServices(projects: [self::PROJECT => $this->d1Project(self::PROJECT, extra: ['memberAccountIds' => ['acc-pm', 'acc-tl']])]);
+        $url = '/api/v1/projects/'.self::PROJECT.'/meetings';
+
+        $this->app['auth']->forgetGuards();
+        $this->withToken($this->jwt(['accountId' => 'acc-tl']))->getJson($url)->assertOk();
+    }
+
+    public function test_d1_refusing_the_credential_is_503_not_404(): void
+    {
+        $this->fakeHttp([
+            'f1.test/identity/accounts/*' => Http::response($this->f1Accounts()['acc-pm']),
+            'd1.test/*' => Http::response(['code' => 'UNAUTHORIZED', 'message' => 'x', 'details' => []], 401),
+        ]);
+
+        $this->me($this->jwt())->assertStatus(503)
+            ->assertExactJson(['code' => 'UPSTREAM_REJECTED', 'message' => 'Layanan D-1 menolak kredensial E-5']);
     }
 
     public function test_dev_login_is_closed_in_live_mode(): void

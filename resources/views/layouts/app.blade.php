@@ -76,7 +76,6 @@
         .bell { position:relative; display:grid; place-items:center; width:36px; height:36px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--muted); }
         .bell::after { content:""; position:absolute; top:7px; right:8px; width:7px; height:7px; border-radius:50%; background:var(--danger); border:2px solid #fff; }
         .content { padding:28px; max-width:1200px; width:100%; margin:0 auto; }
-        .app-footer { display:flex; justify-content:space-between; gap:8px 20px; flex-wrap:wrap; padding:14px 28px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
         #nav-toggle, .nav-open { display:none; }
 
         @media (max-width:900px) {
@@ -86,7 +85,6 @@
             .nav-open { display:grid; place-items:center; width:36px; height:36px; border-radius:8px; border:1px solid var(--line-strong); background:#fff; cursor:pointer; }
             .topbar { padding:0 16px; } .search { display:none; }
             .content { padding:20px 16px; }
-            .app-footer { padding:14px 16px; }
         }
 
         /* ---------- Page building blocks ---------- */
@@ -281,7 +279,7 @@
                 <nav class="nav">
                     <a href="/projects" @class(['active' => request()->is('projects')])><x-icon name="folder" /> Proyek</a>
                     @if ($current)
-                        <a href="/projects/{{ $current->projectId }}/meetings" @class(['active' => ! request()->is('projects', 'projects/*/moms', 'moms/*', 'meetings/*/mom/*', 'projects/*/action-items', 'action-items*', 'projects/*/risk-issues*', 'risk-issues/*', 'projects/*/change-requests*', 'change-requests/*', 'projects/*/audit')])><x-icon name="calendar" /> Rapat</a>
+                        <a href="/projects/{{ $current->projectId }}/meetings" @class(['active' => ! request()->is('projects', 'projects/*/moms', 'moms/*', 'meetings/*/mom/*', 'projects/*/action-items', 'action-items*', 'projects/*/risk-issues*', 'risk-issues/*', 'projects/*/change-requests*', 'change-requests/*')])><x-icon name="calendar" /> Rapat</a>
                         <a href="/projects/{{ $current->projectId }}/moms" @class(['active' => request()->is('projects/*/moms', 'moms/*', 'meetings/*/mom/*')])><x-icon name="file" /> MoM</a>
                     @endif
                     {{-- Without a page project this stays the cross-project list. --}}
@@ -293,9 +291,6 @@
                     @if ($current)
                         <a href="/projects/{{ $current->projectId }}/change-requests" @class(['active' => request()->is('projects/*/change-requests*', 'change-requests/*')])><x-icon name="change" /> Change Request</a>
                         <a href="/projects/{{ $current->projectId }}/risk-issues" @class(['active' => request()->is('projects/*/risk-issues*', 'risk-issues/*')])><x-icon name="alert" /> Risiko &amp; Isu</a>
-                        @can('viewAny', App\Models\AuditEvent::class)
-                            <a href="/projects/{{ $current->projectId }}/audit" @class(['active' => request()->is('projects/*/audit')])><x-icon name="clock" /> Jejak Audit</a>
-                        @endcan
                     @endif
                 </nav>
             </div>
@@ -330,14 +325,6 @@
             <main class="content">
                 @yield('content')
             </main>
-            <footer class="app-footer">
-                <strong>E5 {{ config('e5.version') }}</strong>
-                <span>Mode:
-                    @foreach (['D-1' => 'd1', 'F-1' => 'f1', 'E-3' => 'e3', 'E-4' => 'e4'] as $dependency => $mode)
-                        {{ $dependency }} {{ config('e5.modes.'.$mode) }}{{ ! $loop->last ? ' · ' : '' }}
-                    @endforeach
-                </span>
-            </footer>
         </div>
     </div>
 
@@ -347,14 +334,6 @@
 @else
     <main class="guest">
         @yield('content')
-        <footer class="app-footer">
-            <strong>E5 {{ config('e5.version') }}</strong>
-            <span>Mode:
-                @foreach (['D-1' => 'd1', 'F-1' => 'f1', 'E-3' => 'e3', 'E-4' => 'e4'] as $dependency => $mode)
-                    {{ $dependency }} {{ config('e5.modes.'.$mode) }}{{ ! $loop->last ? ' · ' : '' }}
-                @endforeach
-            </span>
-        </footer>
     </main>
 @endauth
 </body>

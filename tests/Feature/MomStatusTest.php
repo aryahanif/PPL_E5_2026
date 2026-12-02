@@ -97,9 +97,15 @@ class MomStatusTest extends TestCase
     public function test_tw_cannot_finalize_is_403(): void
     {
         $mom = $this->draftMom(MomStatus::IN_REVIEW);
+        $historyBefore = StatusHistory::where('entity_id', $mom->id)->count();
 
         $this->change($mom->id, ['status' => 'FINAL'], '019a0000-f101-7000-8000-000000000091')->assertStatus(403)
             ->assertExactJson(['code' => 'FORBIDDEN', 'message' => 'Hanya TL yang dapat mereview MoM']);
+
+        // TC-02: the refusal leaves the MoM and its history as they were.
+        $this->assertSame(MomStatus::IN_REVIEW, $mom->refresh()->status);
+        $this->assertNull($mom->finalized_at);
+        $this->assertSame($historyBefore, StatusHistory::where('entity_id', $mom->id)->count());
     }
 
     public function test_tl_cannot_submit_is_403(): void

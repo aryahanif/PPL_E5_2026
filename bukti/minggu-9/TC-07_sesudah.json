@@ -1,0 +1,83 @@
+{
+  "kasus": "TC-07",
+  "langkah": "TC-07 sesudah",
+  "versi": {
+    "sha": "58d76058d2faf0c57818a56e8ec2f10020943c96",
+    "tag": "dev",
+    "X-E5-Version": "minggu-9-f7a0bc6"
+  },
+  "sesi": {
+    "mulai": "2026-12-01T16:59:11.629Z",
+    "selesai": "2026-12-01T16:59:15.639Z"
+  },
+  "waktuRespons_ms": 17,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/projects/019a0000-d101-7000-8000-000000000014/change-log",
+    "headers": {
+      "Authorization": "Bearer ***disamarkan***",
+      "Accept": "application/json",
+      "X-Request-Id": "2dc46c53-d3f6-4f95-a31b-e15a155e547a",
+      "User-Agent": "PostmanRuntime/7.39.1",
+      "Cache-Control": "no-cache",
+      "Postman-Token": "d666f964-4778-4324-bb86-4d2b1f13ef71",
+      "Host": "127.0.0.1:8000",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Connection": "keep-alive"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "headers": {
+      "X-Request-Id": "2dc46c53-d3f6-4f95-a31b-e15a155e547a",
+      "X-E5-Version": "minggu-9-f7a0bc6",
+      "Content-Type": "application/json"
+    },
+    "body": [
+      {
+        "changeRequestId": "019a0001-6666-7666-8666-000000000001",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "changeDescription": "Tambah fitur ekspor laporan ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "019a0000-e301-7000-8000-000000014001",
+        "impact": "Dampak rendah terhadap jadwal",
+        "affectedTaskIds": [],
+        "analyzedBy": "019a0000-f101-7000-8000-000000000042",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui",
+        "decidedBy": "019a0000-f101-7000-8000-000000000007",
+        "decidedAt": "2026-12-01T16:59:15Z",
+        "createdBy": "019a0000-f101-7000-8000-000000000007",
+        "createdAt": "2026-11-25T09:00:00Z",
+        "updatedAt": "2026-12-01T16:59:15Z"
+      }
+    ]
+  },
+  "asersi": [
+    {
+      "nama": "Status HTTP 200",
+      "lulus": true
+    },
+    {
+      "nama": "X-Request-Id respons sama dengan yang dikirim",
+      "lulus": true
+    },
+    {
+      "nama": "X-E5-Version tercatat",
+      "lulus": true
+    },
+    {
+      "nama": "CR ditemukan di change-log",
+      "lulus": true
+    },
+    {
+      "nama": "APPROVED",
+      "lulus": true
+    }
+  ]
+}

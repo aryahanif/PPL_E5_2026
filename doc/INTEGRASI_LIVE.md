@@ -1,7 +1,7 @@
 # Adapter live F-1 dan D-1
 
-Status: adapter selesai dan teruji. **Sumber anggota proyek masih sementara** (lihat bagian 3).
-E-3 dan E-4 tetap mock.
+Status: adapter selesai dan teruji terhadap kontrak **F-1 v0.5.0** (commit 3ae9111) dan **D-1 v0.3.0**.
+**Daftar anggota proyek masih belum disediakan siapa pun** (bagian 3). E-3 dan E-4 tetap mock.
 
 ## 1. Cara menyalakan
 
@@ -15,70 +15,66 @@ D1_MODE=live
 
 F1_BASE_URL=http://127.0.0.1:4100        # demo server F-1 tanpa /api/v1; kontrak F-1 memakai /api/v1
 F1_JWT_SECRET=...                        # harus SAMA PERSIS dengan JWT_SECRET F-1; jangan di-commit
-F1_ROLE_MAP=PM:PM,TL:TL,TW:TW            # roleCode F-1 : peran E-5
 D1_BASE_URL=http://localhost:3000/api/v1
-D1_ACTIVE_STATUSES=REGISTERED
 E5_PROJECT_MEMBERS_FILE=storage/app/project_members.json   # format: database/mocks/project_members.example.json
 ```
 
-Pilihan lain (`F1_SERVICE_TOKEN`, `D1_TOKEN`, `UPSTREAM_TIMEOUT`) ada di `.env.example`.
-Nilai wajib yang kosong membuat aplikasi gagal saat pemakaian pertama dengan nama variabelnya.
+`F1_ROLE_MAP` tidak perlu diisi: F-1 v0.5.0 sudah punya peran PM, TL, dan TW, sehingga peta bawaan
+(`PM:PM,TL:TL,TW:TW`) cukup. Pilihan lain (`F1_SERVICE_TOKEN`, `D1_TOKEN`, `D1_ACTIVE_STATUSES`,
+`UPSTREAM_TIMEOUT`) ada di `.env.example`. Nilai wajib yang kosong membuat aplikasi gagal saat pemakaian
+pertama dengan nama variabelnya.
 
 ## 2. Perilaku
 
-**F-1** (`app/Integrations/Http/HttpIdentityProvider`, `BearerTokenAuthenticator`, `Hs256Verifier`)
+**F-1** (`HttpIdentityProvider`, `BearerTokenAuthenticator`, `Hs256Verifier`)
 - API menerima `Authorization: Bearer <JWT F-1>`. Tanda tangan HS256 dan `exp` diperiksa lokal, lalu E-5
-  bertanya ke `GET /identity/accounts/{accountId}` memakai token pengguna itu. **Peran dan nama diambil dari
-  jawaban F-1**, bukan dari token, sehingga akun yang dinonaktifkan atau diubah perannya langsung berlaku.
-- Hanya akun berstatus `active` dengan peran yang terpetakan yang dikenali. Akun `inactive`/`locked` atau berperan
-  lain (ADMIN, EMPLOYEE, ...) dianggap tidak ada: tidak bisa masuk, tidak bisa dipilih sebagai PIC atau peserta.
-- Token `mock-<id>` ditolak (401) dan `/dev-login` menjadi 404 saat F-1 live; tanpa itu siapa pun bisa
-  masuk sebagai akun mana saja. **Halaman web belum bisa dipakai saat F-1 live** (butuh halaman login F-1, tugas berikutnya).
-- F-1 mati atau error 5xx → 503 `UPSTREAM_UNAVAILABLE`, bukan "akun tidak ditemukan".
+  bertanya ke `GET /identity/accounts/{accountId}` dengan token pengguna itu. **Peran (`roleCode`) dan nama
+  (`name`) diambil dari jawaban F-1**, bukan dari token, sehingga akun yang dinonaktifkan atau diubah
+  perannya langsung berlaku.
+- Hanya akun `status: active` dengan peran terpetakan yang dikenali. Akun `inactive`/`locked` dan peran
+  yang tidak dipakai E-5 (CEO, COO, CTO, CFO, ADMIN, AM, EMPLOYEE, SPECIALIST) dianggap tidak ada.
+- Token `mock-<id>` ditolak (401) dan `/dev-login` menjadi 404 saat F-1 live. **Halaman web belum bisa
+  dipakai saat F-1 live** (butuh halaman login F-1).
+- F-1 mati atau 5xx: 503 `UPSTREAM_UNAVAILABLE`, bukan "akun tidak ditemukan".
 
-**D-1** (`app/Integrations/Http/HttpProjectDirectory`)
-- `GET /projects/{projectId}` dan `GET /projects?status=&page=&limit=100` (semua halaman diikuti).
-- Proyek aktif = status D-1 termasuk `D1_ACTIVE_STATUSES` (bawaan `REGISTERED`).
-- Hanya UUID `projectId` yang diterima. D-1 juga melayani kode kanonis (`202601`); itu ditolak di E-5 supaya
-  satu proyek tidak tersimpan dengan dua ID.
-- D-1 mati atau 5xx → 503 `UPSTREAM_UNAVAILABLE`.
+**D-1** (`HttpProjectDirectory`)
+- `GET /projects/{projectId}` **wajib Bearer token** (D-1 memeriksa keberadaannya). E-5 mengirim `D1_TOKEN`
+  bila diisi; bila kosong, token F-1 milik pengguna yang sedang dilayani diteruskan. D-1 menolak
+  kredensial (401/403): 503 `UPSTREAM_REJECTED`, bukan "proyek tidak ada".
+- **Aktif** = field `active` dari D-1 (REGISTERED = true). Bila jawaban tidak memuat `active`, status dibandingkan
+  dengan `D1_ACTIVE_STATUSES` (bawaan REGISTERED). Bila keduanya berbeda, `active` dari D-1 yang dipakai.
+- **Anggota** = `memberAccountIds` dari D-1 bila jawaban memuatnya (permintaan T-D1-02; belum ada di D-1).
+  Bila tidak ada atau bentuknya salah, dipakai file anggota sementara (bagian 3).
+- `GET /projects` (daftar) hanya dipakai untuk menemukan ID kandidat per status, semua halaman (limit 100).
+  Tiap kandidat lalu dibaca lewat endpoint detail, karena daftar D-1 berisi baris mentah tanpa `active`.
+  Isi baris mentah (termasuk `indicativeValue` dan `auditLogs`) tidak disimpan.
+- Hanya UUID yang dikenali. ID lain (kode kanonis `202601`) dijawab 400 oleh D-1 dan menjadi "tidak ditemukan".
+- D-1 mati atau 5xx: 503 `UPSTREAM_UNAVAILABLE`. Jawaban tak terduga: 503 `UPSTREAM_INVALID_RESPONSE`.
 
-## 3. Sumber anggota proyek (belum ada)
-
-Dibaca dari kedua repo: **tidak ada yang menyediakan anggota proyek.**
+## 3. Anggota proyek (belum ada sumber resmi)
 
 | | Yang dimiliki | Kekurangan |
 |---|---|---|
-| D-1 | `amEmployeeId` dan `pmEmployeeId` (satu AM, satu PM) | Tidak ada TL/TW. Nilainya `employeeId` (F-2), bukan `accountId` (F-1); seed D-1 memakai `SDM-0004`, bukan UUID |
-| F-1 | Akun, `employeeId` per akun, peran | Tidak tahu proyek. Tidak ada pencarian akun berdasarkan `employeeId` |
+| D-1 v0.3.0 | `amEmployeeId`, `pmEmployeeId` (satu AM dan satu PM) | Tidak ada daftar anggota, tidak ada TL/TW. `pmEmployeeId` seed D-1 (`...7a01` sampai `...7a05`) tidak ada di F-1 (`employeeId` akun F-1 `...7a90` sampai `...7a97`), jadi PM tidak bisa diturunkan |
+| F-1 v0.5.0 | Akun, `employeeId`, peran | Tidak tahu proyek; tidak ada pencarian akun berdasarkan `employeeId` |
 
-Sementara itu `FileProjectMemberSource` membaca file JSON `{"<projectId D-1>": ["<accountId F-1>"]}`.
-Gagal-tertutup: file hilang atau proyek tak terdaftar berarti tidak ada anggota (akses ditolak).
-Antarmukanya `App\Contracts\ProjectMemberSource`, jadi sumber asli cukup menggantinya satu kelas.
+Sementara itu `FileProjectMemberSource` membaca JSON `{"<projectId D-1>": ["<accountId F-1>"]}`. Gagal-tertutup:
+file hilang atau proyek tak terdaftar berarti tidak ada anggota. Begitu D-1 menyediakan `memberAccountIds`
+(T-D1-02), adapter langsung memakainya dan file tidak diperlukan lagi.
 
-Yang perlu diputuskan dengan D-1, F-1, dan F-2 (pemilik penugasan SDM):
-1. Siapa yang menyediakan daftar anggota proyek per peran (PM/TL/TW)? Usul: D-1 menambah `members[{accountId, role}]`
-   di `GET /projects/{id}`, atau F-2 menyediakan endpoint penugasan.
-2. Bagaimana `employeeId` dipetakan ke `accountId` jika sumbernya F-2?
+## 4. Catatan untuk F-1 dan D-1
 
-## 4. Temuan pada F-1 dan D-1 (untuk dikonfirmasi)
+F-1: seed F-1 tidak punya akun PM yang aktif (satu-satunya PM, Icha Aprilia, berstatus `inactive`), sehingga
+login sebagai PM untuk E-5 tidak mungkin tanpa mengaktifkannya. Demo server tetap tanpa prefiks `/api/v1`.
+Belum ada token layanan.
 
-F-1
-- Peran F-1 hanya CEO, COO, CTO, ADMIN, AM, PM, EMPLOYEE, SPECIALIST. **Tidak ada TL dan TW**, padahal E-5 memerlukannya.
-  Selama itu, hanya PM yang bisa masuk (kecuali `F1_ROLE_MAP` diisi, mis. `SPECIALIST:TL,EMPLOYEE:TW`; keputusan kelas).
-- Kontrak menyebut server `.../api/v1`, demo server tidak punya `/api/v1`.
-- Respons login demo `{accessToken, tokenType, expiresIn, accountId, roleCode}` berbeda dari kontrak (`account{...}`).
-- Belum ada token layanan; `GET /accounts` (daftar) hanya untuk COO/CTO/Admin. Karena itu nama pengguna lain diambil satu per satu.
-
-D-1 (dari membaca kode)
-- API tanpa autentikasi. Detail dan daftar mengembalikan seluruh baris, termasuk `indicativeValue`, `rejectionNotes`,
-  dan `auditLogs`, padahal README menyebut nilai komersial tidak dibocorkan.
-- Tidak ada status "ditutup"; proyek yang ditutup D-3 tetap `REGISTERED` sehingga tetap dianggap aktif oleh E-5.
-- `limit` bawaan 3 dan tanpa batas atas.
+D-1: daftar `GET /projects` tidak memakai autentikasi dan mengembalikan baris mentah termasuk `indicativeValue`
+dan `auditLogs`, padahal detail sudah dibersihkan serializer. Tidak ada status "ditutup", sehingga proyek yang
+sudah ditutup D-3 tetap `active: true`. `limit` bawaan 3 tanpa batas atas.
 
 ## 5. Pengujian
 
-`php artisan test` (suite lengkap, 428 test). Test live memakai HTTP palsu dengan bentuk respons F-1 dan D-1
-(`tests/Support/LiveIntegration.php`). Uji manual juga dilakukan terhadap **demo server F-1 asli**
-(login nyata, JWT nyata) dengan **stand-in D-1** karena Prisma D-1 tidak bisa dipasang di lingkungan uji.
-D-1 asli belum pernah dipanggil oleh adapter ini; jalankan sekali sebelum mengandalkannya.
+`php artisan test` (468 test; test live memakai HTTP palsu berbentuk F-1 v0.5.0 dan D-1 v0.3.0,
+`tests/Support/LiveIntegration.php`). Uji manual: F-1 demo asli (login dan JWT nyata untuk akun TL dan TW)
+dengan stand-in D-1 v0.3.0, karena Prisma D-1 tidak dapat dipasang di lingkungan uji. D-1 asli belum pernah
+dipanggil oleh adapter ini; jalankan sekali sebelum mengandalkannya.

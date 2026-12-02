@@ -1,0 +1,88 @@
+{
+  "kasus": "TC-02",
+  "langkah": "TC-02 sebelum",
+  "versi": {
+    "sha": "58d76058d2faf0c57818a56e8ec2f10020943c96",
+    "tag": "dev",
+    "X-E5-Version": "minggu-9-f7a0bc6"
+  },
+  "sesi": {
+    "mulai": "2026-12-01T16:59:11.629Z",
+    "selesai": "2026-12-01T16:59:15.639Z"
+  },
+  "waktuRespons_ms": 42,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/moms/01a2328b-cb1e-70fa-98b6-bf7506673c8f",
+    "headers": {
+      "Authorization": "Bearer ***disamarkan***",
+      "Accept": "application/json",
+      "X-Request-Id": "54db1c99-a80c-4814-81c4-5f3684f5d7a9",
+      "User-Agent": "PostmanRuntime/7.39.1",
+      "Cache-Control": "no-cache",
+      "Postman-Token": "8df36600-4fa4-4a0f-94a8-b6b2a9c3fed5",
+      "Host": "127.0.0.1:8000",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Connection": "keep-alive"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 200,
+    "reason": "OK",
+    "headers": {
+      "X-Request-Id": "54db1c99-a80c-4814-81c4-5f3684f5d7a9",
+      "X-E5-Version": "minggu-9-f7a0bc6",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "momId": "01a2328b-cb1e-70fa-98b6-bf7506673c8f",
+      "meetingId": "019a0001-1111-7111-8111-000000000003",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "meetingDate": "2026-11-30",
+      "discussion": "Bahas progres modul login",
+      "decision": "Server uji dipindah",
+      "changeSummary": null,
+      "status": "IN_REVIEW",
+      "writtenBy": "019a0000-f101-7000-8000-000000000091",
+      "reviewedBy": null,
+      "reviewNote": null,
+      "finalizedAt": null,
+      "actionItems": [
+        {
+          "actionItemId": "01a2328b-cb22-70de-ae8f-6e1ec70a74ac",
+          "momId": "01a2328b-cb1e-70fa-98b6-bf7506673c8f",
+          "projectId": "019a0000-d101-7000-8000-000000000014",
+          "description": "Siapkan server uji",
+          "picAccountId": "019a0000-f101-7000-8000-000000000091",
+          "dueDate": "2026-12-06",
+          "status": "TODO",
+          "overdue": false,
+          "completedAt": null,
+          "createdAt": "2026-12-01T16:59:12Z",
+          "updatedAt": "2026-12-01T16:59:12Z"
+        }
+      ],
+      "createdAt": "2026-12-01T16:59:12Z",
+      "updatedAt": "2026-12-01T16:59:12Z"
+    }
+  },
+  "asersi": [
+    {
+      "nama": "Status HTTP 200",
+      "lulus": true
+    },
+    {
+      "nama": "X-Request-Id respons sama dengan yang dikirim",
+      "lulus": true
+    },
+    {
+      "nama": "X-E5-Version tercatat",
+      "lulus": true
+    },
+    {
+      "nama": "MoM IN_REVIEW",
+      "lulus": true
+    }
+  ]
+}

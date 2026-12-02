@@ -26,9 +26,6 @@
                 <span class="sub"><x-icon name="calendar" size="14" /> {{ $item->created_at->timezone($tz)->locale('id')->translatedFormat('d M Y H:i') }} WIB</span>
             </div>
         </div>
-        @can('viewAny', App\Models\AuditEvent::class)
-            <a class="badge" href="/projects/{{ $project->projectId }}/audit?entityType=CHANGE_REQUEST&amp;entityId={{ $item->id }}"><x-icon name="clock" size="16" /> Lihat jejak audit</a>
-        @endcan
     </div>
 
     @if ($errors->any())

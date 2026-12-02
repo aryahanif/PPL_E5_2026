@@ -1,0 +1,15 @@
+﻿== event audit di database (2)
+{"eventId":"01a2328b-cf8f-7295-bec8-408b1e01bc71","occurred_at":"2026-12-01 16:59:13","action":"MOM_FINALIZED","entity":"MOM:01a2328b-cb1e-70fa-98b6-bf7506673c8f","actor":"TL 019a0000-f101-7000-8000-000000000042","before":{"status":"IN_REVIEW"},"after":{"status":"FINAL"},"result":"SUCCESS","request_id":"4a7edc8f-d538-4b00-957f-09cb4d8d3f1a","app_version":"minggu-9-f7a0bc6"}
+{"eventId":"01a2328b-d6d1-7287-980f-ad030b40c336","occurred_at":"2026-12-01 16:59:15","action":"CHANGE_REQUEST_DECIDED","entity":"CHANGE_REQUEST:019a0001-6666-7666-8666-000000000001","actor":"PM 019a0000-f101-7000-8000-000000000007","before":{"status":"ANALYZED","decisionNote":null},"after":{"status":"APPROVED","decisionNote":"Disetujui"},"result":"SUCCESS","request_id":"716dc275-c7d1-4416-afb0-2a4046d1cbe6","app_version":"minggu-9-f7a0bc6"}
+
+== pencocokan dengan permintaan newman
+TC-01 (MOM_FINALIZED, HTTP 200) request_id 4a7edc8f-d538-4b00-957f-09cb4d8d3f1a -> event MOM_FINALIZED: ADA, request_id sama
+TC-07 (CHANGE_REQUEST_DECIDED, HTTP 200) request_id 716dc275-c7d1-4416-afb0-2a4046d1cbe6 -> event CHANGE_REQUEST_DECIDED: ADA, request_id sama
+TC-02 (HTTP 403, ditolak) request_id d1d17358-3324-4e22-9715-b3bfa82db77c -> event audit: tidak ada (benar)
+TC-03 (HTTP 409, ditolak) request_id 7842b152-17cd-4ef8-a9cf-4ea4a1dabd95 -> event audit: tidak ada (benar)
+TC-05 (HTTP 403, ditolak) request_id f1e7bb42-d6cf-4084-9033-a3a79e12a686 -> event audit: tidak ada (benar)
+TC-08 (HTTP 409, ditolak) request_id 430a1cec-76b8-4b3d-921d-12b20c8722d9 -> event audit: tidak ada (benar)
+TC-09 (HTTP 409, ditolak) request_id 0932c4bc-3c6e-4c63-98b1-c0b2b5cb8ca5 -> event audit: tidak ada (benar)
+
+jumlah event audit = 2 (diharapkan 2)
+HASIL: LULUS

@@ -60,6 +60,7 @@ class AppServiceProvider extends ServiceProvider
                     config('e5.live.d1.token') ?: null,
                     config('e5.live.d1.active_statuses'),
                     $app->make(ProjectMemberSource::class),
+                    fn () => $app->bound('request') ? $app['request']->bearerToken() : null,
                 ),
                 default => throw new RuntimeException('D1_MODE must be mock or live.'),
             };

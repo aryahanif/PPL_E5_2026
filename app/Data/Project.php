@@ -11,7 +11,6 @@ final class Project
         public readonly string $name,
         public readonly bool $active,
         public readonly array $memberAccountIds,
-        public readonly string $d1Status,
     ) {}
 
     public function hasMember(string $accountId): bool

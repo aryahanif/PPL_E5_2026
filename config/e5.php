@@ -2,8 +2,6 @@
 
 return [
 
-    'version' => env('APP_VERSION', 'dev'),
-
     /*
     | How E-5 talks to other groups' services (PRD §9).
     | mock: read fixtures from database/mocks (default until the real APIs exist)
@@ -35,9 +33,9 @@ return [
             'jwt_secret' => env('F1_JWT_SECRET'),
             // Optional token for lookups made without a user request. F-1 has no service token yet.
             'service_token' => env('F1_SERVICE_TOKEN'),
-            // F-1 roleCode => E-5 role. F-1 only has CEO, COO, CTO, ADMIN, AM, PM, EMPLOYEE,
-            // SPECIALIST: there is no TL or TW yet, so only PM works until F-1 adds them or the
-            // class decides a mapping (e.g. F1_ROLE_MAP="PM:PM,SPECIALIST:TL,EMPLOYEE:TW").
+            // F-1 roleCode => E-5 role. F-1 v0.5.0 has PM, TL and TW as login roles (next to CEO,
+            // COO, CTO, CFO, ADMIN, AM, EMPLOYEE, SPECIALIST), so the identity map is enough. A
+            // role missing from this map is not an E-5 user.
             'role_map' => (function () {
                 $pairs = [];
 
@@ -56,9 +54,11 @@ return [
         'd1' => [
             // e.g. http://localhost:3000/api/v1
             'base_url' => env('D1_BASE_URL'),
-            // D-1 has no authentication yet; sent as a Bearer token if set.
+            // D-1's detail endpoint needs a Bearer token. Sent when set; otherwise the F-1 token of
+            // the user being served is forwarded.
             'token' => env('D1_TOKEN'),
-            // D-1 project statuses that count as an active project for E-5.
+            // Statuses listed from D-1, and the meaning of "active" when an answer has no `active`
+            // flag. D-1's detail answer has one (REGISTERED = true) and then wins.
             'active_statuses' => array_values(array_filter(array_map('trim', explode(',', (string) env('D1_ACTIVE_STATUSES', 'REGISTERED'))))),
         ],
 

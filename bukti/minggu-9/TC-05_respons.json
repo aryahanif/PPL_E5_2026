@@ -1,0 +1,69 @@
+{
+  "kasus": "TC-05",
+  "langkah": "TC-05 aksi: PM bukan PIC (ditolak)",
+  "versi": {
+    "sha": "58d76058d2faf0c57818a56e8ec2f10020943c96",
+    "tag": "dev",
+    "X-E5-Version": "minggu-9-f7a0bc6"
+  },
+  "sesi": {
+    "mulai": "2026-12-01T16:59:11.629Z",
+    "selesai": "2026-12-01T16:59:15.639Z"
+  },
+  "waktuRespons_ms": 29,
+  "request": {
+    "method": "PATCH",
+    "url": "http://127.0.0.1:8000/api/v1/action-items/019a0001-3333-7333-8333-000000000003/status",
+    "headers": {
+      "Authorization": "Bearer ***disamarkan***",
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "X-Request-Id": "f1e7bb42-d6cf-4084-9033-a3a79e12a686",
+      "User-Agent": "PostmanRuntime/7.39.1",
+      "Cache-Control": "no-cache",
+      "Postman-Token": "45ff361c-43e3-474d-ba74-b9581c02688a",
+      "Host": "127.0.0.1:8000",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Connection": "keep-alive",
+      "Content-Length": "29"
+    },
+    "body": {
+      "status": "IN_PROGRESS"
+    }
+  },
+  "response": {
+    "status": 403,
+    "reason": "Forbidden",
+    "headers": {
+      "X-Request-Id": "f1e7bb42-d6cf-4084-9033-a3a79e12a686",
+      "X-E5-Version": "minggu-9-f7a0bc6",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PIC yang dapat mengubah status action item"
+    }
+  },
+  "asersi": [
+    {
+      "nama": "Status HTTP 403",
+      "lulus": true
+    },
+    {
+      "nama": "X-Request-Id respons sama dengan yang dikirim",
+      "lulus": true
+    },
+    {
+      "nama": "X-E5-Version tercatat",
+      "lulus": true
+    },
+    {
+      "nama": "code FORBIDDEN",
+      "lulus": true
+    },
+    {
+      "nama": "pesan tepat",
+      "lulus": true
+    }
+  ]
+}

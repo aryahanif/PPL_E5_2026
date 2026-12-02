@@ -1,0 +1,73 @@
+{
+  "kasus": "TC-03",
+  "langkah": "TC-03 aksi: TW mengubah MoM FINAL (batas)",
+  "versi": {
+    "sha": "58d76058d2faf0c57818a56e8ec2f10020943c96",
+    "tag": "dev",
+    "X-E5-Version": "minggu-9-f7a0bc6"
+  },
+  "sesi": {
+    "mulai": "2026-12-01T16:59:11.629Z",
+    "selesai": "2026-12-01T16:59:15.639Z"
+  },
+  "waktuRespons_ms": 21,
+  "request": {
+    "method": "PUT",
+    "url": "http://127.0.0.1:8000/api/v1/moms/01a2328b-cb1e-70fa-98b6-bf7506673c8f",
+    "headers": {
+      "Authorization": "Bearer ***disamarkan***",
+      "Accept": "application/json",
+      "Content-Type": "application/json",
+      "X-Request-Id": "7842b152-17cd-4ef8-a9cf-4ea4a1dabd95",
+      "User-Agent": "PostmanRuntime/7.39.1",
+      "Cache-Control": "no-cache",
+      "Postman-Token": "58a3747f-a0f1-4f57-acdb-829907b5a037",
+      "Host": "127.0.0.1:8000",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Connection": "keep-alive",
+      "Content-Length": "124"
+    },
+    "body": {
+      "meetingDate": "2026-11-30",
+      "discussion": "diubah",
+      "decision": "diubah",
+      "attendance": [],
+      "actionItems": []
+    }
+  },
+  "response": {
+    "status": 409,
+    "reason": "Conflict",
+    "headers": {
+      "X-Request-Id": "7842b152-17cd-4ef8-a9cf-4ea4a1dabd95",
+      "X-E5-Version": "minggu-9-f7a0bc6",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "code": "MOM_NOT_EDITABLE",
+      "message": "MoM berstatus FINAL tidak dapat diubah"
+    }
+  },
+  "asersi": [
+    {
+      "nama": "Status HTTP 409",
+      "lulus": true
+    },
+    {
+      "nama": "X-Request-Id respons sama dengan yang dikirim",
+      "lulus": true
+    },
+    {
+      "nama": "X-E5-Version tercatat",
+      "lulus": true
+    },
+    {
+      "nama": "code MOM_NOT_EDITABLE",
+      "lulus": true
+    },
+    {
+      "nama": "pesan tepat",
+      "lulus": true
+    }
+  ]
+}

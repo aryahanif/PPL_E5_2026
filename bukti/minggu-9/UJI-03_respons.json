@@ -1,0 +1,61 @@
+{
+  "kasus": "UJI-03",
+  "langkah": "UJI-03 aksi: TW proyek lain membuka proyek 014 (ditolak)",
+  "versi": {
+    "sha": "58d76058d2faf0c57818a56e8ec2f10020943c96",
+    "tag": "dev",
+    "X-E5-Version": "minggu-9-f7a0bc6"
+  },
+  "sesi": {
+    "mulai": "2026-12-01T16:59:11.629Z",
+    "selesai": "2026-12-01T16:59:15.639Z"
+  },
+  "waktuRespons_ms": 21,
+  "request": {
+    "method": "GET",
+    "url": "http://127.0.0.1:8000/api/v1/projects/019a0000-d101-7000-8000-000000000014/meetings",
+    "headers": {
+      "Authorization": "Bearer ***disamarkan***",
+      "Accept": "application/json",
+      "X-Request-Id": "3af8ddb9-f889-4485-9153-9454456d8e00",
+      "User-Agent": "PostmanRuntime/7.39.1",
+      "Cache-Control": "no-cache",
+      "Postman-Token": "27eb0e71-9374-4ba7-b772-f041f764d218",
+      "Host": "127.0.0.1:8000",
+      "Accept-Encoding": "gzip, deflate, br",
+      "Connection": "keep-alive"
+    },
+    "body": null
+  },
+  "response": {
+    "status": 403,
+    "reason": "Forbidden",
+    "headers": {
+      "X-Request-Id": "3af8ddb9-f889-4485-9153-9454456d8e00",
+      "X-E5-Version": "minggu-9-f7a0bc6",
+      "Content-Type": "application/json"
+    },
+    "body": {
+      "code": "FORBIDDEN",
+      "message": "Anda bukan anggota proyek ini"
+    }
+  },
+  "asersi": [
+    {
+      "nama": "Status HTTP 403",
+      "lulus": true
+    },
+    {
+      "nama": "X-Request-Id respons sama dengan yang dikirim",
+      "lulus": true
+    },
+    {
+      "nama": "X-E5-Version tercatat",
+      "lulus": true
+    },
+    {
+      "nama": "code FORBIDDEN",
+      "lulus": true
+    }
+  ]
+}

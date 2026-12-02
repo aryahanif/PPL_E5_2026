@@ -5,14 +5,23 @@ namespace App\Integrations\Http;
 use App\Contracts\ProjectDirectory;
 use App\Contracts\ProjectMemberSource;
 use App\Data\Project;
+use App\Exceptions\ApiException;
+use Closure;
+use Illuminate\Http\Client\Response;
 
 /**
- * Real D-1 client (API-K01-07 GET /projects/{projectId}, API-K01-08 GET /projects).
+ * Real D-1 client (API-K01-07 GET /projects/{projectId}, API-K01-08 GET /projects), D-1 contract v0.3.0.
  *
- * - "Active" = D-1 status is one of the configured statuses (default REGISTERED).
- * - E-5 keys all its data by D-1's UUID. D-1 also answers to the 6-digit canonicalCode, which
- *   must NOT be accepted here, or the same project would be stored under two ids.
- * - Members do not come from D-1 (it has none); they come from the ProjectMemberSource.
+ * - Active: D-1's `active` flag when the answer has one (the detail endpoint does). Only when it is
+ *   missing, the D-1 status is compared with the configured active statuses (default REGISTERED).
+ * - Members: D-1's `memberAccountIds` when the answer has them (requested as T-D1-02, not delivered
+ *   yet). Otherwise the ProjectMemberSource (interim file) is used.
+ * - Credential: the detail endpoint demands a Bearer token. D1_TOKEN if configured, otherwise the
+ *   F-1 token of the user being served. A refused credential is a 503, never "project not found".
+ * - E-5 keys all its data by D-1's UUID; anything else (400 INVALID_PROJECT_ID_FORMAT, 404, or an
+ *   answer about another id) is "not found".
+ * - The list endpoint returns raw rows (with indicativeValue and auditLogs). They are only used to
+ *   find candidate ids and are never kept: each candidate is then read through the detail endpoint.
  */
 class HttpProjectDirectory implements ProjectDirectory
 {
@@ -23,13 +32,17 @@ class HttpProjectDirectory implements ProjectDirectory
     /** @var array<string, ?Project> */
     private array $memo = [];
 
-    /** @param list<string> $activeStatuses */
+    /**
+     * @param  list<string>  $activeStatuses  used for the list query, and when a row has no `active`
+     * @param  Closure(): ?string  $currentToken  the bearer token of the request being served
+     */
     public function __construct(
         private string $baseUrl,
         private int $timeout,
         private ?string $token,
         private array $activeStatuses,
         private ProjectMemberSource $members,
+        private Closure $currentToken,
     ) {}
 
     public function find(string $projectId): ?Project
@@ -38,11 +51,21 @@ class HttpProjectDirectory implements ProjectDirectory
             return $this->memo[$projectId];
         }
 
-        $response = UpstreamCall::get('D-1', $this->url('/projects/'.rawurlencode($projectId)), [], $this->token, $this->timeout);
+        $response = $this->get('/projects/'.rawurlencode($projectId));
+
+        // 400 INVALID_PROJECT_ID_FORMAT (not a UUID) and 404 PROJECT_NOT_FOUND
+        if (in_array($response->status(), [400, 404], true)) {
+            return $this->memo[$projectId] = null;
+        }
 
         $row = $response->json();
 
-        if (! $response->successful() || ! is_array($row) || ($row['projectId'] ?? null) !== $projectId) {
+        if (! is_array($row)) {
+            throw new ApiException(503, 'UPSTREAM_INVALID_RESPONSE', 'Jawaban D-1 tidak sesuai kontrak');
+        }
+
+        // An answer about another project (e.g. a lookup by canonicalCode) is not this project.
+        if (($row['projectId'] ?? null) !== $projectId) {
             return $this->memo[$projectId] = null;
         }
 
@@ -54,29 +77,11 @@ class HttpProjectDirectory implements ProjectDirectory
         $found = [];
 
         foreach ($this->activeStatuses as $status) {
-            for ($page = 1; $page <= self::MAX_PAGES; $page++) {
-                $response = UpstreamCall::get('D-1', $this->url('/projects'), [
-                    'status' => $status,
-                    'page' => $page,
-                    'limit' => self::PAGE_SIZE,
-                ], $this->token, $this->timeout);
+            foreach ($this->candidateIds($status) as $projectId) {
+                $project = $this->find($projectId);
 
-                $body = $response->json();
-
-                if (! $response->successful() || ! is_array($body)) {
-                    break;
-                }
-
-                foreach ($body['data'] ?? [] as $row) {
-                    $project = $this->toProject($row);
-
-                    if ($project->active && $project->hasMember($accountId)) {
-                        $found[$project->projectId] = $this->memo[$project->projectId] = $project;
-                    }
-                }
-
-                if ($page >= (int) ($body['meta']['totalPages'] ?? 1)) {
-                    break;
+                if ($project && $project->active && $project->hasMember($accountId)) {
+                    $found[$project->projectId] = $project;
                 }
             }
         }
@@ -84,22 +89,78 @@ class HttpProjectDirectory implements ProjectDirectory
         return array_values($found);
     }
 
+    /** @return list<string> Ids of the projects D-1 lists under a status, every page. */
+    private function candidateIds(string $status): array
+    {
+        $ids = [];
+
+        for ($page = 1; $page <= self::MAX_PAGES; $page++) {
+            $response = $this->get('/projects', ['status' => $status, 'page' => $page, 'limit' => self::PAGE_SIZE]);
+            $body = $response->json();
+
+            if (! is_array($body) || ! array_key_exists('data', $body)) {
+                throw new ApiException(503, 'UPSTREAM_INVALID_RESPONSE', 'Jawaban D-1 tidak sesuai kontrak');
+            }
+
+            foreach ($body['data'] as $row) {
+                if (is_array($row) && is_string($row['projectId'] ?? null)) {
+                    $ids[] = $row['projectId'];
+                }
+            }
+
+            if ($page >= (int) ($body['meta']['totalPages'] ?? 1)) {
+                break;
+            }
+        }
+
+        return $ids;
+    }
+
     /** @param array<string, mixed> $row */
     private function toProject(array $row): Project
     {
-        $status = (string) $row['status'];
+        $projectId = (string) $row['projectId'];
+
+        $active = is_bool($row['active'] ?? null)
+            ? $row['active']
+            : in_array($row['status'] ?? null, $this->activeStatuses, true);
 
         return new Project(
-            (string) $row['projectId'],
-            (string) ($row['projectName'] ?? $row['projectId']),
-            in_array($status, $this->activeStatuses, true),
-            $this->members->memberAccountIds((string) $row['projectId']),
-            $status,
+            $projectId,
+            (string) ($row['projectName'] ?? $projectId),
+            $active,
+            $this->memberIds($row, $projectId),
         );
     }
 
-    private function url(string $path): string
+    /**
+     * @param  array<string, mixed>  $row
+     * @return list<string>
+     */
+    private function memberIds(array $row, string $projectId): array
     {
-        return rtrim($this->baseUrl, '/').$path;
+        $ids = $row['memberAccountIds'] ?? null;
+
+        if (is_array($ids) && array_is_list($ids) && ! array_filter($ids, fn ($id) => ! is_string($id) || $id === '')) {
+            return $ids;
+        }
+
+        return $this->members->memberAccountIds($projectId);
+    }
+
+    /** One GET to D-1. Network failure and 5xx are 503 (UpstreamCall); a refused credential is too. */
+    private function get(string $path, array $query = []): Response
+    {
+        $response = UpstreamCall::get('D-1', rtrim($this->baseUrl, '/').$path, $query, $this->token ?: ($this->currentToken)() ?: null, $this->timeout);
+
+        if (in_array($response->status(), [401, 403], true)) {
+            throw new ApiException(503, 'UPSTREAM_REJECTED', 'Layanan D-1 menolak kredensial E-5');
+        }
+
+        if (! $response->successful() && ! in_array($response->status(), [400, 404], true)) {
+            throw new ApiException(503, 'UPSTREAM_INVALID_RESPONSE', 'Jawaban D-1 tidak sesuai kontrak');
+        }
+
+        return $response;
     }
 }

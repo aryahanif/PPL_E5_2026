@@ -1,0 +1,1795 @@
+{
+  "info": {
+    "_postman_id": "d3904c05-29e3-4bfb-af5b-a065dcb981cb",
+    "name": "E-5 Minggu 9: TC-01 sampai TC-09 (satu sesi)",
+    "description": "Jalankan pada data awal alur: php artisan migrate:fresh --seed --seeder=FreshStartSeeder. Tiap kasus punya langkah sebelum, aksi, dan sesudah; setiap permintaan mengirim X-Request-Id dan memeriksa X-Request-Id dan X-E5-Version pada respons.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const wib = (d) => new Date(d.getTime() + 7 * 3600 * 1000).toISOString().slice(0, 10);",
+          "const now = new Date();",
+          "pm.collectionVariables.set('meetingDate', wib(new Date(now.getTime() - 24 * 3600 * 1000)));",
+          "pm.collectionVariables.set('dueDate', wib(new Date(now.getTime() + 5 * 24 * 3600 * 1000)));",
+          "pm.collectionVariables.set('periodDay', wib(now));",
+          "pm.collectionVariables.set('scheduledAt', new Date(now.getTime() + 2 * 24 * 3600 * 1000).toISOString().slice(0, 19) + 'Z');"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "F-01 Jadwal rapat (alur utama)",
+      "description": "",
+      "item": [
+        {
+          "name": "F-01 PM menjadwalkan rapat",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 201;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('Status SCHEDULED', () => pm.expect(j.status).to.eql('SCHEDULED'));",
+                  "pm.collectionVariables.set('meetingNew', j.meetingId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/meetings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Weekly Demo\",\n  \"scheduledAt\": \"{{scheduledAt}}\",\n  \"participants\": [\n    {\n      \"participantType\": \"INTERNAL\",\n      \"accountId\": \"{{tl}}\"\n    },\n    {\n      \"participantType\": \"INTERNAL\",\n      \"accountId\": \"{{tw}}\"\n    },\n    {\n      \"participantType\": \"CLIENT\",\n      \"displayName\": \"Pak Klien\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "F-01 PM menandai rapat DONE",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('Status DONE', () => pm.expect(pm.response.json().status).to.eql('DONE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/meetings/{{meetingNew}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"DONE\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "S-1 Persiapan (MoM IN_REVIEW dari rapat DONE tanpa MoM)",
+      "description": "",
+      "item": [
+        {
+          "name": "S-1a TW menulis MoM (rapat DONE)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 201;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('MoM berstatus DRAFT', () => pm.expect(j.status).to.eql('DRAFT'));",
+                  "pm.collectionVariables.set('momId', j.momId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/meetings/{{meetingDone}}/mom",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meetingDate\": \"{{meetingDate}}\",\n  \"discussion\": \"Bahas progres modul login\",\n  \"decision\": \"Server uji dipindah\",\n  \"attendance\": [],\n  \"actionItems\": [\n    {\n      \"description\": \"Siapkan server uji\",\n      \"picAccountId\": \"{{tw}}\",\n      \"dueDate\": \"{{dueDate}}\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "S-1b TW mengajukan review",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('Status IN_REVIEW', () => pm.expect(pm.response.json().status).to.eql('IN_REVIEW'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_REVIEW\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "UJI-02 dan UJI-03 (temuan UTS)",
+      "description": "",
+      "item": [
+        {
+          "name": "UJI-02 aksi: TL minta revisi tanpa catatan (ditolak)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_UJI02', rid);",
+                  "console.log('[UJI02] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 400;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('code VALIDATION_ERROR', () => pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tl}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"REVISION\"\n}"
+            }
+          }
+        },
+        {
+          "name": "UJI-02 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('Status tetap IN_REVIEW', () => pm.expect(pm.response.json().status).to.eql('IN_REVIEW'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tl}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}"
+          }
+        },
+        {
+          "name": "UJI-03 aksi: TW menjadwalkan rapat (ditolak)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_UJI03a', rid);",
+                  "console.log('[UJI03a] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 403;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code FORBIDDEN', () => pm.expect(j.code).to.eql('FORBIDDEN'));",
+                  "pm.test('pesan tepat', () => pm.expect(j.message).to.eql('Hanya PM yang dapat menjadwalkan rapat'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/meetings",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Tidak boleh\",\n  \"scheduledAt\": \"{{scheduledAt}}\",\n  \"participants\": [\n    {\n      \"participantType\": \"CLIENT\",\n      \"displayName\": \"X\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "UJI-03 aksi: TW proyek lain membuka proyek 014 (ditolak)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_UJI03c', rid);",
+                  "console.log('[UJI03c] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 403;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('code FORBIDDEN', () => pm.expect(pm.response.json().code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw2}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/meetings"
+          }
+        }
+      ]
+    },
+    {
+      "name": "BR-01 Review MoM",
+      "description": "",
+      "item": [
+        {
+          "name": "TC-02 sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('MoM IN_REVIEW', () => pm.expect(pm.response.json().status).to.eql('IN_REVIEW'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}"
+          }
+        },
+        {
+          "name": "TC-02 aksi: TW memfinalkan (ditolak)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_TC02', rid);",
+                  "console.log('[TC02] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 403;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code FORBIDDEN', () => pm.expect(j.code).to.eql('FORBIDDEN'));",
+                  "pm.test('pesan tepat', () => pm.expect(j.message).to.eql('Hanya TL yang dapat mereview MoM'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FINAL\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-02 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('Status tetap IN_REVIEW', () => pm.expect(j.status).to.eql('IN_REVIEW'));",
+                  "pm.test('finalizedAt kosong', () => pm.expect(j.finalizedAt).to.eql(null));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}"
+          }
+        },
+        {
+          "name": "TC-01 sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('MoM IN_REVIEW', () => pm.expect(pm.response.json().status).to.eql('IN_REVIEW'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tl}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}"
+          }
+        },
+        {
+          "name": "TC-01 aksi: TL memfinalkan (berhasil)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_TC01', rid);",
+                  "console.log('[TC01] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('Status FINAL', () => pm.expect(j.status).to.eql('FINAL'));",
+                  "pm.test('reviewedBy = TL', () => pm.expect(j.reviewedBy).to.eql(pm.variables.get('tl')));",
+                  "pm.test('finalizedAt terisi', () => pm.expect(j.finalizedAt).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tl}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"FINAL\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-01 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('Status FINAL', () => pm.expect(j.status).to.eql('FINAL'));",
+                  "pm.collectionVariables.set('momDiscussion', j.discussion);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tl}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}"
+          }
+        },
+        {
+          "name": "TC-03 sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('MoM FINAL', () => pm.expect(pm.response.json().status).to.eql('FINAL'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}"
+          }
+        },
+        {
+          "name": "TC-03 aksi: TW mengubah MoM FINAL (batas)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_TC03', rid);",
+                  "console.log('[TC03] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 409;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code MOM_NOT_EDITABLE', () => pm.expect(j.code).to.eql('MOM_NOT_EDITABLE'));",
+                  "pm.test('pesan tepat', () => pm.expect(j.message).to.eql('MoM berstatus FINAL tidak dapat diubah'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"meetingDate\": \"{{meetingDate}}\",\n  \"discussion\": \"diubah\",\n  \"decision\": \"diubah\",\n  \"attendance\": [],\n  \"actionItems\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-03 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('Isi MoM tidak berubah', () => pm.expect(pm.response.json().discussion).to.eql(pm.variables.get('momDiscussion')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/moms/{{momId}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "BR-02 Action item (TC-06 dibuktikan dengan tes otomatis, lihat runbook)",
+      "description": "",
+      "item": [
+        {
+          "name": "TC-05 sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const it = pm.response.json().find(a => a.actionItemId === pm.variables.get('itemTw'));",
+                  "pm.test('Action item ditemukan', () => pm.expect(it).to.exist);",
+                  "pm.test('Status TODO', () => pm.expect(it.status).to.eql('TODO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/action-items?projectId={{project}}"
+          }
+        },
+        {
+          "name": "TC-05 aksi: PM bukan PIC (ditolak)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_TC05', rid);",
+                  "console.log('[TC05] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 403;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code FORBIDDEN', () => pm.expect(j.code).to.eql('FORBIDDEN'));",
+                  "pm.test('pesan tepat', () => pm.expect(j.message).to.eql('Hanya PIC yang dapat mengubah status action item'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/action-items/{{itemTw}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-05 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const it = pm.response.json().find(a => a.actionItemId === pm.variables.get('itemTw'));",
+                  "pm.test('Action item ditemukan', () => pm.expect(it).to.exist);",
+                  "pm.test('Status tetap TODO', () => pm.expect(it.status).to.eql('TODO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/action-items?projectId={{project}}"
+          }
+        },
+        {
+          "name": "TC-04 sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const it = pm.response.json().find(a => a.actionItemId === pm.variables.get('itemTw'));",
+                  "pm.test('Action item ditemukan', () => pm.expect(it).to.exist);",
+                  "pm.test('Status TODO', () => pm.expect(it.status).to.eql('TODO'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/action-items?projectId={{project}}"
+          }
+        },
+        {
+          "name": "TC-04 aksi: PIC (TW) TODO -> IN_PROGRESS (berhasil)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_TC04', rid);",
+                  "console.log('[TC04] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('Status IN_PROGRESS', () => pm.expect(j.status).to.eql('IN_PROGRESS'));",
+                  "pm.test('overdue false', () => pm.expect(j.overdue).to.eql(false));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/action-items/{{itemTw}}/status",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"IN_PROGRESS\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-04 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const it = pm.response.json().find(a => a.actionItemId === pm.variables.get('itemTw'));",
+                  "pm.test('Action item ditemukan', () => pm.expect(it).to.exist);",
+                  "pm.test('Status IN_PROGRESS', () => pm.expect(it.status).to.eql('IN_PROGRESS'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tw}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/action-items?projectId={{project}}"
+          }
+        }
+      ]
+    },
+    {
+      "name": "BR-03 Keputusan CR",
+      "description": "",
+      "item": [
+        {
+          "name": "TC-08 sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const cr = pm.response.json().find(c => c.changeRequestId === pm.variables.get('crId'));",
+                  "pm.test('CR ditemukan di change-log', () => pm.expect(cr).to.exist);",
+                  "pm.test('PENDING_ANALYSIS', () => pm.expect(cr.status).to.eql('PENDING_ANALYSIS'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/change-log"
+          }
+        },
+        {
+          "name": "TC-08 aksi: putuskan CR PENDING_ANALYSIS (ditolak)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_TC08', rid);",
+                  "console.log('[TC08] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 409;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code INVALID_STATUS_TRANSITION', () => pm.expect(j.code).to.eql('INVALID_STATUS_TRANSITION'));",
+                  "pm.test('pesan tepat', () => pm.expect(j.message).to.eql('Status PENDING_ANALYSIS tidak dapat diubah ke APPROVED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/change-requests/{{crId}}/decision",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVED\",\n  \"decisionNote\": \"Disetujui\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-08 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const cr = pm.response.json().find(c => c.changeRequestId === pm.variables.get('crId'));",
+                  "pm.test('CR ditemukan di change-log', () => pm.expect(cr).to.exist);",
+                  "pm.test('Status tetap PENDING_ANALYSIS', () => pm.expect(cr.status).to.eql('PENDING_ANALYSIS'));",
+                  "pm.test('Belum ada catatan keputusan', () => pm.expect(cr.decisionNote).to.eql(null));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/change-log"
+          }
+        },
+        {
+          "name": "Langkah: TL menganalisis CR",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('Status ANALYZED', () => pm.expect(pm.response.json().status).to.eql('ANALYZED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tl}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/change-requests/{{crId}}/analysis",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"impact\": \"Dampak rendah terhadap jadwal\",\n  \"baselineItemId\": \"{{baselineItem}}\",\n  \"affectedTaskIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-07 sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const cr = pm.response.json().find(c => c.changeRequestId === pm.variables.get('crId'));",
+                  "pm.test('CR ditemukan di change-log', () => pm.expect(cr).to.exist);",
+                  "pm.test('ANALYZED', () => pm.expect(cr.status).to.eql('ANALYZED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/change-log"
+          }
+        },
+        {
+          "name": "TC-07 aksi: PM menyetujui CR ANALYZED (berhasil)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_TC07', rid);",
+                  "console.log('[TC07] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('Status APPROVED', () => pm.expect(j.status).to.eql('APPROVED'));",
+                  "pm.test('decidedBy = PM', () => pm.expect(j.decidedBy).to.eql(pm.variables.get('pm')));",
+                  "pm.test('Catatan tersimpan', () => pm.expect(j.decisionNote).to.eql('Disetujui'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/change-requests/{{crId}}/decision",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVED\",\n  \"decisionNote\": \"Disetujui\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-07 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const cr = pm.response.json().find(c => c.changeRequestId === pm.variables.get('crId'));",
+                  "pm.test('CR ditemukan di change-log', () => pm.expect(cr).to.exist);",
+                  "pm.test('APPROVED', () => pm.expect(cr.status).to.eql('APPROVED'));",
+                  "pm.collectionVariables.set('decidedAt', cr.decidedAt);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/change-log"
+          }
+        },
+        {
+          "name": "TC-09 sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const cr = pm.response.json().find(c => c.changeRequestId === pm.variables.get('crId'));",
+                  "pm.test('CR ditemukan di change-log', () => pm.expect(cr).to.exist);",
+                  "pm.test('APPROVED', () => pm.expect(cr.status).to.eql('APPROVED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/change-log"
+          }
+        },
+        {
+          "name": "TC-09 aksi: keputusan kedua pada CR APPROVED (batas)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "pm.collectionVariables.set('rid_TC09', rid);",
+                  "console.log('[TC09] X-Request-Id=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 409;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code INVALID_STATUS_TRANSITION', () => pm.expect(j.code).to.eql('INVALID_STATUS_TRANSITION'));",
+                  "pm.test('pesan tepat', () => pm.expect(j.message).to.eql('Status APPROVED tidak dapat diubah ke REJECTED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{tl}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/change-requests/{{crId}}/decision",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"REJECTED\",\n  \"decisionNote\": \"Berubah pikiran\"\n}"
+            }
+          }
+        },
+        {
+          "name": "TC-09 sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const cr = pm.response.json().find(c => c.changeRequestId === pm.variables.get('crId'));",
+                  "pm.test('CR ditemukan di change-log', () => pm.expect(cr).to.exist);",
+                  "pm.test('Status tetap APPROVED', () => pm.expect(cr.status).to.eql('APPROVED'));",
+                  "pm.test('decidedAt tidak berubah', () => pm.expect(cr.decidedAt).to.eql(pm.variables.get('decidedAt')));",
+                  "pm.test('Catatan tetap', () => pm.expect(cr.decisionNote).to.eql('Disetujui'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/change-log"
+          }
+        }
+      ]
+    },
+    {
+      "name": "AC 7 control-data (jejak ke D-3)",
+      "description": "",
+      "item": [
+        {
+          "name": "control-data memuat CR APPROVED hari ini (WIB)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('reqId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const expected = 200;",
+                  "pm.test('Status HTTP ' + expected, () => pm.response.to.have.status(expected));",
+                  "pm.test('X-Request-Id respons sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('reqId')));",
+                  "pm.test('X-E5-Version tercatat', () =>",
+                  "  pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "const e = (j.changeLog || []).find(c => c.changeRequestId === pm.variables.get('crId'));",
+                  "pm.test('changeLog memuat CR yang diputuskan', () => pm.expect(e).to.exist);",
+                  "pm.test('Status APPROVED', () => pm.expect(e.status).to.eql('APPROVED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer mock-{{pm}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/projects/{{project}}/control-data?periodStart={{periodDay}}&periodEnd={{periodDay}}"
+          }
+        }
+      ]
+    }
+  ]
+}
