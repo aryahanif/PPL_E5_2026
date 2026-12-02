@@ -6,7 +6,6 @@ use App\Contracts\ProjectDirectory;
 use App\Data\Project;
 use App\Exceptions\ApiException;
 use Illuminate\Foundation\Testing\RefreshDatabase;
-use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
 use Tests\Support\LiveIntegration;
@@ -58,12 +57,11 @@ class WebPagesTest extends TestCase
         $projectName = 'Proyek dari respons D-1';
         $this->useLiveProjects([$projectId => ['019a0000-f101-7000-8000-000000000007']]);
 
-        $project = $this->d1Project($projectId);
-        $project['projectName'] = $projectName;
-        $this->fakeHttp(['d1.test/api/v1/projects*' => Http::response([
-            'data' => [$project],
-            'meta' => ['total' => 1, 'page' => 1, 'limit' => 100, 'totalPages' => 1],
-        ])]);
+        // A dev-login session has no F-1 token to forward, so D-1's detail endpoint needs D1_TOKEN.
+        config(['e5.live.d1.token' => 'd1-test-token']);
+        $this->resetAdapters();
+
+        $this->fakeD1([$projectId => $this->d1Project($projectId, extra: ['projectName' => $projectName])]);
 
         $this->post('/dev-login', ['accountId' => '019a0000-f101-7000-8000-000000000007']);
 

@@ -256,7 +256,7 @@ class HttpProjectDirectoryTest extends TestCase
 
         $project = $this->directory()->activeForAccount('acc-pm')[0];
 
-        $this->assertSame(['projectId', 'name', 'active', 'memberAccountIds'], array_keys(get_object_vars($project)));
+        $this->assertSame(['projectId', 'name', 'active', 'memberAccountIds', 'd1Status'], array_keys(get_object_vars($project)));
     }
 
     public function test_every_page_of_the_list_is_read(): void
