@@ -1,3 +1,10 @@
 ﻿
-  [37;44;1m INFO [39;49;22m No tests found.
+   PASS  Tests\Feature\ActionItemOverdueBoundaryTest
+  Γ£ô due today is not overdue at the first second of the day in wib                                                                                                                       0.40s  
+  Γ£ô due today is not overdue at the last second of the day in wib                                                                                                                        0.02s  
+  Γ£ô item is overdue at midnight wib while utc is still the previous day                                                                                                                  0.02s  
+  Γ£ô overdue item can still be completed at the boundary                                                                                                                                  0.03s  
+
+  Tests:    4 passed (27 assertions)
+  Duration: 0.85s
 
