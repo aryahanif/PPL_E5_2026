@@ -25,6 +25,7 @@ class ProjectIndicatorPagesTest extends TestCase
 
         $this->get('/projects')->assertOk()
             ->assertSee('Indikator:', false)
+            ->assertSee('Target E-3 dan progres E-4: mock')
             ->assertSeeInOrder(['Proyek Contoh Sistem Informasi', 'ON_TRACK', 'progres 48% dari target 45%'])
             ->assertSeeInOrder(['Proyek Contoh Terlambat', 'DELAYED', 'progres 40% dari target 60%']);
     }
