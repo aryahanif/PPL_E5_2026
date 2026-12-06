@@ -11,6 +11,7 @@ use App\Data\Account;
 use App\Integrations\Http\BearerTokenAuthenticator;
 use App\Integrations\Http\FileProjectMemberSource;
 use App\Integrations\Http\Hs256Verifier;
+use App\Integrations\Http\HttpBaselineDirectory;
 use App\Integrations\Http\HttpIdentityProvider;
 use App\Integrations\Http\HttpProjectDirectory;
 use App\Integrations\Mock\MockBaselineDirectory;
@@ -66,10 +67,16 @@ class AppServiceProvider extends ServiceProvider
             };
         });
 
-        $this->app->singleton(BaselineDirectory::class, function () {
+        $this->app->scoped(BaselineDirectory::class, function ($app) {
             return match (config('e5.modes.e3')) {
                 'mock' => new MockBaselineDirectory(config('e5.mocks.baselines')),
-                default => throw new RuntimeException('E3_MODE=live is not implemented yet (needs E-3 API).'),
+                'live' => new HttpBaselineDirectory(
+                    $this->required('e5.live.e3.base_url', 'E3_BASE_URL'),
+                    config('e5.live.timeout'),
+                    config('e5.live.e3.token') ?: null,
+                    fn () => $app->bound('request') ? $app['request']->bearerToken() : null,
+                ),
+                default => throw new RuntimeException('E3_MODE must be mock or live.'),
             };
         });
 

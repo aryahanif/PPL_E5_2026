@@ -7,8 +7,10 @@ use App\Contracts\IdentityProvider;
 use App\Contracts\ProjectDirectory;
 use App\Contracts\TaskDirectory;
 use App\Integrations\Http\BearerTokenAuthenticator;
+use App\Integrations\Http\HttpBaselineDirectory;
 use App\Integrations\Http\HttpIdentityProvider;
 use App\Integrations\Http\HttpProjectDirectory;
+use App\Integrations\Mock\MockBaselineDirectory;
 use App\Integrations\Mock\MockIdentityProvider;
 use App\Integrations\Mock\MockProjectDirectory;
 use RuntimeException;
@@ -72,13 +74,35 @@ class IntegrationModesTest extends TestCase
         $this->app->make(ProjectDirectory::class);
     }
 
-    public function test_e3_and_e4_live_are_still_not_implemented(): void
+    public function test_baselines_are_mock_by_default(): void
     {
-        config(['e5.modes.e3' => 'live', 'e5.modes.e4' => 'live']);
+        $this->assertInstanceOf(MockBaselineDirectory::class, $this->app->make(BaselineDirectory::class));
+    }
+
+    public function test_e3_can_go_live(): void
+    {
+        config(['e5.modes.e3' => 'live', 'e5.live.e3.base_url' => 'http://e3.test']);
         $this->app->forgetInstance(BaselineDirectory::class);
+
+        $this->assertInstanceOf(HttpBaselineDirectory::class, $this->app->make(BaselineDirectory::class));
+    }
+
+    public function test_live_without_an_e3_base_url_fails(): void
+    {
+        config(['e5.modes.e3' => 'live', 'e5.live.e3.base_url' => '']);
+        $this->app->forgetInstance(BaselineDirectory::class);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('E3_BASE_URL');
+        $this->app->make(BaselineDirectory::class);
+    }
+
+    public function test_e4_live_is_still_not_implemented(): void
+    {
+        config(['e5.modes.e4' => 'live']);
         $this->app->forgetInstance(TaskDirectory::class);
 
-        $this->expectExceptionMessage('E3_MODE=live is not implemented yet');
-        $this->app->make(BaselineDirectory::class);
+        $this->expectExceptionMessage('E4_MODE=live is not implemented yet');
+        $this->app->make(TaskDirectory::class);
     }
 }

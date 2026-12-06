@@ -75,7 +75,12 @@
                     <div class="card-title" style="margin-bottom:16px"><span class="step">02</span><h2>Analisis Dampak</h2></div>
                     <dl class="kv">
                         <div><dt>Dampak</dt><dd style="white-space:pre-line">{{ $item->impact ?? '—' }}</dd></div>
-                        <div><dt>Baseline (E-3)</dt><dd>{{ $baseline ? $baseline->baselineItemId.' · '.$baseline->name : ($item->baseline_item_id ?? '—') }}</dd></div>
+                        <div><dt>Baseline (E-3)</dt><dd>
+                            {{ $baseline ? $baseline->baselineItemId.' · '.$baseline->name : ($item->baseline_item_id ?? '—') }}@if ($item->baseline_version !== null) · versi {{ $item->baseline_version }}@endif
+                            @if ($baselineUnavailable)
+                                <div class="hint">Nama baseline tidak tersedia (E-3 tidak dapat dihubungi atau menolak akses)</div>
+                            @endif
+                        </dd></div>
                         <div><dt>Task terdampak (E-4)</dt><dd>
                             @forelse ($item->affectedTasks as $link)
                                 <div>{{ $link->task_id }} · {{ $projectTasks[$link->task_id]->title ?? '' }}</div>

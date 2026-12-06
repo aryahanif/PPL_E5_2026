@@ -18,22 +18,29 @@ class MockBaselineDirectory implements BaselineDirectory
     public function __construct(string $fixturePath)
     {
         $data = json_decode(file_get_contents($fixturePath), true, flags: JSON_THROW_ON_ERROR);
+        $baselines = $data['baselines'] ?? [];
 
         foreach ($data['items'] as $row) {
+            $baseline = $baselines[$row['projectId']] ?? [];
+
             $this->items[$row['baselineItemId']] = new BaselineItem(
                 $row['baselineItemId'],
                 $row['projectId'],
                 $row['name'],
                 $row['type'],
+                $baseline['baselineVersion'] ?? null,
+                $baseline['baselineId'] ?? null,
             );
         }
 
         $this->targets = $data['targets'];
     }
 
-    public function find(string $baselineItemId): ?BaselineItem
+    public function find(string $projectId, string $baselineItemId): ?BaselineItem
     {
-        return $this->items[$baselineItemId] ?? null;
+        $item = $this->items[$baselineItemId] ?? null;
+
+        return $item && $item->projectId === $projectId ? $item : null;
     }
 
     public function forProject(string $projectId): array

@@ -5,11 +5,13 @@ namespace App\Http\Controllers\Web;
 use App\Contracts\BaselineDirectory;
 use App\Contracts\IdentityProvider;
 use App\Contracts\TaskDirectory;
+use App\Data\BaselineItem;
 use App\Data\Project;
 use App\Enums\ChangeRequestStatus;
 use App\Enums\ChangeSource;
 use App\Enums\ChangeType;
 use App\Enums\MomStatus;
+use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
 use App\Models\ChangeRequest;
 use App\Models\Mom;
@@ -113,17 +115,45 @@ class ChangeRequestPageController extends Controller
             ->orderByDesc('changed_at')
             ->get();
 
+        $canAnalyze = $changeRequest->status === ChangeRequestStatus::PENDING_ANALYSIS && Gate::allows('analyze', $changeRequest);
+        [$baseline, $baselineUnavailable] = $this->storedBaseline($changeRequest, $project->projectId);
+
         return view('change-requests.show', [
             'project' => $project,
             'item' => $changeRequest,
             'history' => $history,
             'people' => collect($this->identity->all())->keyBy('accountId'),
-            'baselineItems' => $this->baselines->forProject($project->projectId),
-            'baseline' => $changeRequest->baseline_item_id ? $this->baselines->find($changeRequest->baseline_item_id) : null,
+            // Only the analysis form needs the choices, so only a user who may analyze asks E-3 for them.
+            'baselineItems' => $canAnalyze ? $this->baselines->forProject($project->projectId) : [],
+            'baseline' => $baseline,
+            'baselineUnavailable' => $baselineUnavailable,
             'projectTasks' => collect($this->tasks->forProject($project->projectId))->keyBy('taskId'),
-            'canAnalyze' => $changeRequest->status === ChangeRequestStatus::PENDING_ANALYSIS && Gate::allows('analyze', $changeRequest),
+            'canAnalyze' => $canAnalyze,
             'canDecide' => $changeRequest->status === ChangeRequestStatus::ANALYZED && Gate::allows('decide', $changeRequest),
         ]);
+    }
+
+    /**
+     * The E-3 item behind an analyzed CR, for its name only. When E-3 is down or refuses the caller
+     * (any 503), the page still opens and shows the stored id and version instead; other errors are not caught.
+     *
+     * @return array{0: ?BaselineItem, 1: bool} the item, and whether E-3 could not be read
+     */
+    private function storedBaseline(ChangeRequest $changeRequest, string $projectId): array
+    {
+        if (! $changeRequest->baseline_item_id) {
+            return [null, false];
+        }
+
+        try {
+            return [$this->baselines->find($projectId, $changeRequest->baseline_item_id), false];
+        } catch (ApiException $e) {
+            if ($e->status !== 503) {
+                throw $e;
+            }
+
+            return [null, true];
+        }
     }
 
     public function analyze(Request $request, ChangeRequest $changeRequest)
