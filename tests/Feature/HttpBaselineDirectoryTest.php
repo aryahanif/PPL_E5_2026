@@ -182,7 +182,7 @@ class HttpBaselineDirectoryTest extends TestCase
             $e = $this->thrown(fn () => $this->directory()->forProject(self::A));
 
             $this->assertSame(503, $e->status, (string) $status);
-            $this->assertSame('UPSTREAM_REJECTED', $e->errorCode, (string) $status);
+            $this->assertSame('UPSTREAM_UNAVAILABLE', $e->errorCode, (string) $status);
             $this->assertSame('Layanan E-3 menolak kredensial E-5', $e->getMessage());
         }
     }
@@ -437,7 +437,7 @@ class HttpBaselineDirectoryTest extends TestCase
                 'affectedTaskIds' => [],
             ])
             ->assertStatus(503)
-            ->assertExactJson(['code' => 'UPSTREAM_REJECTED', 'message' => 'Layanan E-3 menolak kredensial E-5']);
+            ->assertExactJson(['code' => 'UPSTREAM_UNAVAILABLE', 'message' => 'Layanan E-3 menolak kredensial E-5']);
 
         $this->assertSame('PENDING_ANALYSIS', ChangeRequest::find(self::PENDING_CR)->status->value);
     }
