@@ -38,6 +38,9 @@ class ChangeRequestAnalysisTest extends TestCase
         $this->assertSame('ANALYZED', StatusHistory::where('entity_type', ChangeRequest::HISTORY_TYPE)
             ->where('entity_id', self::PENDING)->latest('changed_at')->first()->to_status);
         $this->assertSame('ANALYZED', ChangeRequest::find(self::PENDING)->refresh()->status->value);
+        // The mock E-3 baseline of project 14 is version 1 (database/mocks/e3_baselines.json).
+        $this->assertSame(1, ChangeRequest::find(self::PENDING)->baseline_version);
+        $this->assertSame('019a0000-e302-7000-8000-000000000014', ChangeRequest::find(self::PENDING)->baseline_id);
         $this->assertSame($response->json('changeRequestId'), self::PENDING);
     }
 

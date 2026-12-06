@@ -1,4 +1,8 @@
 {
+  "baselines": {
+    "019a0000-d101-7000-8000-000000000014": { "baselineId": "019a0000-e302-7000-8000-000000000014", "baselineVersion": 1 },
+    "019a0000-d101-7000-8000-000000000016": { "baselineId": "019a0000-e302-7000-8000-000000000016", "baselineVersion": 2 }
+  },
   "items": [
     { "baselineItemId": "019a0000-e301-7000-8000-000000014001", "projectId": "019a0000-d101-7000-8000-000000000014", "name": "Modul autentikasi", "type": "SCOPE" },
     { "baselineItemId": "019a0000-e301-7000-8000-000000014002", "projectId": "019a0000-d101-7000-8000-000000000014", "name": "Modul laporan", "type": "SCOPE" },

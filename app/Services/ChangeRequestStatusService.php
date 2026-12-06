@@ -101,8 +101,11 @@ class ChangeRequestStatusService
             throw ValidationException::withMessages(['baselineItemId' => 'Baseline wajib untuk perubahan SCOPE atau TIMELINE']);
         }
 
+        // E-3 is asked before the transaction: no HTTP call while rows are locked.
+        $baseline = null;
+
         if ($baselineItemId) {
-            $baseline = $this->baselines->find($baselineItemId);
+            $baseline = $this->baselines->find($changeRequest->project_id, $baselineItemId);
 
             if (! $baseline || $baseline->projectId !== $changeRequest->project_id) {
                 throw ValidationException::withMessages(['baselineItemId' => 'Baseline tidak ditemukan untuk proyek ini']);
@@ -117,10 +120,13 @@ class ChangeRequestStatusService
             }
         }
 
-        return DB::transaction(function () use ($changeRequest, $data, $by, $from, $to, $baselineItemId, $taskIds) {
+        return DB::transaction(function () use ($changeRequest, $data, $by, $from, $to, $baselineItemId, $baseline, $taskIds) {
             $changeRequest->update([
                 'impact' => $data['impact'],
                 'baseline_item_id' => $baselineItemId,
+                // The E-3 baseline version the analysis was made against (null without a baseline item).
+                'baseline_id' => $baseline?->baselineId,
+                'baseline_version' => $baseline?->baselineVersion,
                 'analyzed_by' => $by->accountId,
                 'status' => $to,
             ]);

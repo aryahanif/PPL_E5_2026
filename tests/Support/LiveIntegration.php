@@ -2,6 +2,7 @@
 
 namespace Tests\Support;
 
+use App\Contracts\BaselineDirectory;
 use App\Contracts\IdentityProvider;
 use App\Contracts\ProjectDirectory;
 use App\Contracts\ProjectMemberSource;
@@ -89,7 +90,7 @@ trait LiveIntegration
 
     protected function resetAdapters(): void
     {
-        foreach ([IdentityProvider::class, ProjectDirectory::class, ProjectMemberSource::class, BearerTokenAuthenticator::class] as $abstract) {
+        foreach ([IdentityProvider::class, ProjectDirectory::class, ProjectMemberSource::class, BearerTokenAuthenticator::class, BaselineDirectory::class] as $abstract) {
             $this->app->forgetInstance($abstract);
         }
 

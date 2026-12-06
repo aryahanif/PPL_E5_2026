@@ -7,7 +7,7 @@ return [
     /*
     | How E-5 talks to other groups' services (PRD §9).
     | mock: read fixtures from database/mocks (default until the real APIs exist)
-    | live: call the real service. Implemented for F-1 and D-1 only; E-3 and E-4 stay mock.
+    | live: call the real service. Implemented for F-1, D-1 and E-3; E-4 stays mock.
     |
     | INTEGRATION_MODE is the default for every integration; F1_MODE, D1_MODE, E3_MODE and
     | E4_MODE override it one by one, e.g. INTEGRATION_MODE=mock + F1_MODE=live + D1_MODE=live.
@@ -62,6 +62,14 @@ return [
             // Statuses listed from D-1, and the meaning of "active" when an answer has no `active`
             // flag. D-1's detail answer has one (REGISTERED = true) and then wins.
             'active_statuses' => array_values(array_filter(array_map('trim', explode(',', (string) env('D1_ACTIVE_STATUSES', 'REGISTERED'))))),
+        ],
+
+        'e3' => [
+            // E-3 server base URL; E-5 calls GET {base_url}/projects/{projectId}/planning-references
+            'base_url' => env('E3_BASE_URL'),
+            // Optional. Sent when set; otherwise the F-1 token of the user being served is forwarded.
+            // E-3 grants plan.read to PM and TL only, so a forwarded TW token is refused (503).
+            'token' => env('E3_TOKEN'),
         ],
 
         // Interim source of project members (nobody publishes them yet): {"<D-1 projectId>": ["<F-1 accountId>"]}.
