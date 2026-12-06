@@ -31,11 +31,12 @@ class ProjectPageController extends Controller
         $meetings = Meeting::query()->whereIn('project_id', $ids)->orderBy('scheduled_at')->get()->groupBy('project_id');
 
         // BL-12: the safe/late indicator is shown to the PM only (ProjectPolicy::viewIndicator).
+        $indicatorUpdatedAt = now(config('e5.display_timezone'));
         $indicators = collect($projects)
             ->filter(fn ($project) => Gate::forUser($request->user())->allows('viewIndicator', $project))
-            ->mapWithKeys(fn ($project) => [$project->projectId => $calculator->forProject($project->projectId)]);
+            ->mapWithKeys(fn ($project) => [$project->projectId => $calculator->forProjectForDisplay($project->projectId)]);
 
-        return view('projects.index', compact('projects', 'members', 'meetings', 'indicators'));
+        return view('projects.index', compact('projects', 'members', 'meetings', 'indicators', 'indicatorUpdatedAt'));
     }
 
     public function meetings(Request $request, ProjectGuard $guard, IdentityProvider $identity, string $projectId)

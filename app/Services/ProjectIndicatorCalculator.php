@@ -6,6 +6,7 @@ use App\Contracts\BaselineDirectory;
 use App\Contracts\TaskDirectory;
 use App\Data\IndicatorReading;
 use App\Enums\ProjectIndicator;
+use App\Exceptions\ApiException;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
@@ -32,6 +33,50 @@ class ProjectIndicatorCalculator
         $target = $this->baselines->targetProgress($projectId, $on);
         $actual = $this->tasks->actualProgress($projectId);
 
+        return $this->reading($projectId, $on, $tolerance, $target, $actual);
+    }
+
+    public function forProjectForDisplay(string $projectId, ?CarbonInterface $on = null): IndicatorReading
+    {
+        $on ??= Carbon::today(config('e5.display_timezone'));
+        $tolerance = (float) config('e5.indicator.tolerance');
+        $targetUnavailable = false;
+        $actualUnavailable = false;
+
+        try {
+            $target = $this->baselines->targetProgress($projectId, $on);
+        } catch (ApiException $e) {
+            if ($e->status !== 503) {
+                throw $e;
+            }
+
+            $target = null;
+            $targetUnavailable = true;
+        }
+
+        try {
+            $actual = $this->tasks->actualProgress($projectId);
+        } catch (ApiException $e) {
+            if ($e->status !== 503) {
+                throw $e;
+            }
+
+            $actual = null;
+            $actualUnavailable = true;
+        }
+
+        return $this->reading($projectId, $on, $tolerance, $target, $actual, $targetUnavailable, $actualUnavailable);
+    }
+
+    private function reading(
+        string $projectId,
+        CarbonInterface $on,
+        float $tolerance,
+        ?float $target,
+        ?float $actual,
+        bool $targetUnavailable = false,
+        bool $actualUnavailable = false,
+    ): IndicatorReading {
         $indicator = null;
 
         if ($target !== null && $actual !== null) {
@@ -47,6 +92,8 @@ class ProjectIndicatorCalculator
             $actual === null ? null : round($actual, 1),
             $tolerance,
             $on->toDateString(),
+            $targetUnavailable,
+            $actualUnavailable,
         );
     }
 }
