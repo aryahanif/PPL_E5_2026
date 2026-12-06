@@ -132,7 +132,7 @@ return Application::configure(basePath: dirname(__DIR__))
                 default => 500,
             };
 
-            if (! in_array($status, [400, 403, 404, 409, 500, 503], true)) {
+            if (! in_array($status, [400, 403, 404, 409, 500], true)) {
                 return null;
             }
 
@@ -143,7 +143,6 @@ return Application::configure(basePath: dirname(__DIR__))
                     : 'Anda tidak memiliki akses ke halaman ini.',
                 404 => 'Halaman yang Anda cari tidak ditemukan.',
                 409 => 'Permintaan tidak dapat diproses saat ini.',
-                503 => 'Layanan yang dibutuhkan sedang tidak tersedia.',
                 default => 'Terjadi kesalahan pada server. Silakan coba lagi.',
             };
 
