@@ -10,7 +10,6 @@ use App\Enums\ChangeRequestStatus;
 use App\Enums\ChangeSource;
 use App\Enums\ChangeType;
 use App\Enums\MomStatus;
-use App\Exceptions\ApiException;
 use App\Http\Controllers\Controller;
 use App\Models\ChangeRequest;
 use App\Models\Mom;
@@ -114,39 +113,14 @@ class ChangeRequestPageController extends Controller
             ->orderByDesc('changed_at')
             ->get();
 
-        $sourceErrors = ['e3' => null, 'e4' => null];
-
-        try {
-            $baselineItems = collect($this->baselines->forProject($project->projectId));
-        } catch (ApiException $exception) {
-            if ($exception->status !== 503) {
-                throw $exception;
-            }
-
-            $baselineItems = collect();
-            $sourceErrors['e3'] = $exception->getMessage();
-        }
-
-        try {
-            $projectTasks = collect($this->tasks->forProject($project->projectId))->keyBy('taskId');
-        } catch (ApiException $exception) {
-            if ($exception->status !== 503) {
-                throw $exception;
-            }
-
-            $projectTasks = collect();
-            $sourceErrors['e4'] = $exception->getMessage();
-        }
-
         return view('change-requests.show', [
             'project' => $project,
             'item' => $changeRequest,
             'history' => $history,
             'people' => collect($this->identity->all())->keyBy('accountId'),
-            'baselineItems' => $baselineItems,
-            'baseline' => $baselineItems->firstWhere('baselineItemId', $changeRequest->baseline_item_id),
-            'projectTasks' => $projectTasks,
-            'sourceErrors' => $sourceErrors,
+            'baselineItems' => $this->baselines->forProject($project->projectId),
+            'baseline' => $changeRequest->baseline_item_id ? $this->baselines->find($changeRequest->baseline_item_id) : null,
+            'projectTasks' => collect($this->tasks->forProject($project->projectId))->keyBy('taskId'),
             'canAnalyze' => $changeRequest->status === ChangeRequestStatus::PENDING_ANALYSIS && Gate::allows('analyze', $changeRequest),
             'canDecide' => $changeRequest->status === ChangeRequestStatus::ANALYZED && Gate::allows('decide', $changeRequest),
         ]);

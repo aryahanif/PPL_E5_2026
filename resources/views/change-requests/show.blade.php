@@ -75,13 +75,7 @@
                     <div class="card-title" style="margin-bottom:16px"><span class="step">02</span><h2>Analisis Dampak</h2></div>
                     <dl class="kv">
                         <div><dt>Dampak</dt><dd style="white-space:pre-line">{{ $item->impact ?? '—' }}</dd></div>
-                        <div><dt>Baseline (E-3)</dt><dd>
-                            @if ($baseline)
-                                {{ $baseline->baselineItemId }} · {{ $baseline->name }} · versi {{ $baseline->baselineVersion ?? '—' }} · E-3 ({{ config('e5.modes.e3') }})
-                            @else
-                                {{ $item->baseline_item_id ?? '—' }}
-                            @endif
-                        </dd></div>
+                        <div><dt>Baseline (E-3)</dt><dd>{{ $baseline ? $baseline->baselineItemId.' · '.$baseline->name : ($item->baseline_item_id ?? '—') }}</dd></div>
                         <div><dt>Task terdampak (E-4)</dt><dd>
                             @forelse ($item->affectedTasks as $link)
                                 <div>{{ $link->task_id }} · {{ $projectTasks[$link->task_id]->title ?? '' }}</div>
@@ -107,22 +101,11 @@
             @endif
 
             @if ($canAnalyze)
-                @php
-                    $sourceUnavailable = $sourceErrors['e3'] !== null || $sourceErrors['e4'] !== null;
-                    $baselineUnavailableForChange = $needsBaseline && $baselineItems->isEmpty();
-                @endphp
                 <form method="POST" action="/change-requests/{{ $item->id }}/analysis" class="card">
                     @method('PATCH')
                     @csrf
 
                     <div class="card-title" style="margin-bottom:16px"><span class="step">02</span><h2>Analisis Dampak</h2></div>
-
-                    @if ($sourceErrors['e3'])
-                        <div class="alert danger"><x-icon name="alert" /> Baseline E-3 ({{ config('e5.modes.e3') }}) tidak tersedia: {{ $sourceErrors['e3'] }}</div>
-                    @endif
-                    @if ($sourceErrors['e4'])
-                        <div class="alert danger"><x-icon name="alert" /> Daftar tugas E-4 ({{ config('e5.modes.e4') }}) tidak tersedia: {{ $sourceErrors['e4'] }}</div>
-                    @endif
 
                     <div class="field @error('impact') invalid @enderror">
                         <label for="impact">Dampak <span class="req">*</span></label>
@@ -131,24 +114,21 @@
                     </div>
 
                     <div class="field @error('baselineItemId') invalid @enderror">
-                        <label for="baselineItemId">Baseline (E-3 · {{ config('e5.modes.e3') }}) @if ($needsBaseline)<span class="req">*</span>@endif</label>
-                        <select id="baselineItemId" name="baselineItemId" @disabled($sourceErrors['e3'] !== null)>
+                        <label for="baselineItemId">Baseline (E-3) @if ($needsBaseline)<span class="req">*</span>@endif</label>
+                        <select id="baselineItemId" name="baselineItemId">
                             <option value="">Tidak ada</option>
                             @foreach ($baselineItems as $baselineItem)
-                                <option value="{{ $baselineItem->baselineItemId }}" @selected(old('baselineItemId') === $baselineItem->baselineItemId)>{{ $baselineItem->baselineItemId }} · {{ $baselineItem->name }} ({{ $baselineItem->type }}) · versi {{ $baselineItem->baselineVersion ?? '—' }}</option>
+                                <option value="{{ $baselineItem->baselineItemId }}" @selected(old('baselineItemId') === $baselineItem->baselineItemId)>{{ $baselineItem->baselineItemId }} · {{ $baselineItem->name }} ({{ $baselineItem->type }})</option>
                             @endforeach
                         </select>
                         @if ($needsBaseline)
                             <div class="hint">Wajib untuk perubahan ruang lingkup atau jadwal.</div>
                         @endif
-                        @if ($baselineItems->isEmpty() && ! $sourceErrors['e3'])
-                            <div class="hint">Tidak ada item baseline E-3 untuk proyek ini.</div>
-                        @endif
                         @error('baselineItemId') <div class="field-error"><x-icon name="alert" size="14" /> {{ $message }}</div> @enderror
                     </div>
 
-                    <fieldset class="field @error('affectedTaskIds.*') invalid @enderror" @disabled($sourceErrors['e4'] !== null)>
-                        <legend>Task terdampak (E-4 · {{ config('e5.modes.e4') }})</legend>
+                    <fieldset class="field @error('affectedTaskIds.*') invalid @enderror">
+                        <legend>Task terdampak (E-4)</legend>
                         <div class="choices">
                             @foreach ($projectTasks as $task)
                                 <label class="choice">
@@ -158,15 +138,12 @@
                                 </label>
                             @endforeach
                         </div>
-                        @if ($projectTasks->isEmpty() && ! $sourceErrors['e4'])
-                            <div class="hint">Belum ada task E-4 untuk proyek ini.</div>
-                        @endif
                         @error('affectedTaskIds.*') <div class="field-error"><x-icon name="alert" size="14" /> {{ $message }}</div> @enderror
                     </fieldset>
 
                     <div class="card-foot">
                         <button type="button" onclick="location.href='/projects/{{ $project->projectId }}/change-requests'">Batal</button>
-                        <button type="submit" class="primary" @disabled($sourceUnavailable || $baselineUnavailableForChange)><x-icon name="check" size="16" /> Simpan Analisis</button>
+                        <button type="submit" class="primary"><x-icon name="check" size="16" /> Simpan Analisis</button>
                     </div>
                 </form>
             @elseif ($item->status->value === 'PENDING_ANALYSIS')

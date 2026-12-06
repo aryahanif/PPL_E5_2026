@@ -2,14 +2,8 @@
 
 namespace Tests\Feature;
 
-use App\Contracts\BaselineDirectory;
-use App\Contracts\TaskDirectory;
-use App\Data\BaselineItem;
-use App\Data\Task;
-use App\Exceptions\ApiException;
 use App\Models\ChangeRequest;
 use App\Models\StatusHistory;
-use Carbon\CarbonInterface;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -163,122 +157,6 @@ class ChangeRequestPagesTest extends TestCase
         $this->assertSame('ANALYZED', $item->status->value);
         $this->assertSame(['019a0000-e401-7000-8000-000000014001'], $item->affectedTasks->pluck('task_id')->all());
         $this->assertDatabaseHas('status_histories', ['entity_id' => self::PENDING, 'from_status' => 'PENDING_ANALYSIS', 'to_status' => 'ANALYZED']);
-    }
-
-    public function test_analysis_form_lists_baseline_version_and_project_tasks_from_mock_sources(): void
-    {
-        $this->login('019a0000-f101-7000-8000-000000000042');
-
-        $this->get('/change-requests/'.self::PENDING)->assertOk()
-            ->assertSee('Baseline (E-3 · mock)')
-            ->assertSee('versi v1.0')
-            ->assertSee('Task terdampak (E-4 · mock)')
-            ->assertSee('Modul autentikasi')
-            ->assertSee('Implementasi login')
-            ->assertSee('019a0000-e401-7000-8000-000000014001');
-    }
-
-    public function test_analysis_form_labels_live_supplier_data(): void
-    {
-        config(['e5.modes.e3' => 'live', 'e5.modes.e4' => 'live']);
-        $this->app->instance(BaselineDirectory::class, new class implements BaselineDirectory
-        {
-            public function find(string $baselineItemId): ?BaselineItem
-            {
-                return null;
-            }
-
-            public function forProject(string $projectId): array
-            {
-                return [new BaselineItem('e3-live-1', $projectId, 'Baseline layanan', 'SCOPE', 'v2.1')];
-            }
-
-            public function targetProgress(string $projectId, CarbonInterface $date): ?float
-            {
-                return null;
-            }
-        });
-        $this->app->instance(TaskDirectory::class, new class implements TaskDirectory
-        {
-            public function find(string $taskId): ?Task
-            {
-                return null;
-            }
-
-            public function forProject(string $projectId): array
-            {
-                return [new Task('e4-live-1', $projectId, 'Tugas layanan', 1, 25)];
-            }
-
-            public function actualProgress(string $projectId): ?float
-            {
-                return null;
-            }
-        });
-        $this->login('019a0000-f101-7000-8000-000000000042');
-
-        $this->get('/change-requests/'.self::PENDING)->assertOk()
-            ->assertSee('Baseline (E-3 · live)')
-            ->assertSee('Baseline layanan')
-            ->assertSee('versi v2.1')
-            ->assertSee('Task terdampak (E-4 · live)')
-            ->assertSee('Tugas layanan');
-    }
-
-    public function test_analysis_form_shows_e3_unavailable_and_disables_submission(): void
-    {
-        $this->app->instance(BaselineDirectory::class, new class implements BaselineDirectory
-        {
-            public function find(string $baselineItemId): ?BaselineItem
-            {
-                throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', 'Layanan E-3 sedang bermasalah');
-            }
-
-            public function forProject(string $projectId): array
-            {
-                throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', 'Layanan E-3 sedang bermasalah');
-            }
-
-            public function targetProgress(string $projectId, CarbonInterface $date): ?float
-            {
-                throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', 'Layanan E-3 sedang bermasalah');
-            }
-        });
-        $this->login('019a0000-f101-7000-8000-000000000042');
-
-        $this->get('/change-requests/'.self::PENDING)->assertOk()
-            ->assertSee('Baseline E-3 (mock) tidak tersedia')
-            ->assertSee('Layanan E-3 sedang bermasalah')
-            ->assertSee('Simpan Analisis')
-            ->assertSee('disabled', false);
-    }
-
-    public function test_analysis_form_shows_e4_unavailable_and_disables_submission(): void
-    {
-        $this->app->instance(TaskDirectory::class, new class implements TaskDirectory
-        {
-            public function find(string $taskId): ?Task
-            {
-                throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', 'Layanan E-4 sedang bermasalah');
-            }
-
-            public function forProject(string $projectId): array
-            {
-                throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', 'Layanan E-4 sedang bermasalah');
-            }
-
-            public function actualProgress(string $projectId): ?float
-            {
-                throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', 'Layanan E-4 sedang bermasalah');
-            }
-        });
-        $this->login('019a0000-f101-7000-8000-000000000042');
-
-        $this->get('/change-requests/'.self::PENDING)->assertOk()
-            ->assertSee('Daftar tugas E-4 (mock) tidak tersedia')
-            ->assertSee('Layanan E-4 sedang bermasalah')
-            ->assertSee('Simpan Analisis')
-            ->assertSee('disabled', false);
     }
 
     public function test_scope_cr_without_baseline_is_rejected(): void

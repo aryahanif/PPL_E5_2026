@@ -25,7 +25,6 @@ class MockBaselineDirectory implements BaselineDirectory
                 $row['projectId'],
                 $row['name'],
                 $row['type'],
-                $row['baselineVersion'] ?? null,
             );
         }
 
