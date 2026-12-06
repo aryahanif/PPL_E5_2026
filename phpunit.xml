@@ -5,6 +5,9 @@
          colors="true"
 >
     <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
         <testsuite name="Feature">
             <directory>tests/Feature</directory>
         </testsuite>
@@ -16,6 +19,19 @@
     </source>
     <php>
         <env name="APP_ENV" value="testing"/>
+        <!-- Tes selalu memakai mock; mode di .env atau di terminal tidak boleh memengaruhi hasil.
+             <env> mengalahkan .env; <server> dibutuhkan karena Laravel membaca $_SERVER lebih dulu,
+             sehingga variabel terminal (mis. $env:D1_MODE) tetap menang tanpa baris <server>. -->
+        <env name="INTEGRATION_MODE" value="mock" force="true"/>
+        <env name="F1_MODE" value="mock" force="true"/>
+        <env name="D1_MODE" value="mock" force="true"/>
+        <env name="E3_MODE" value="mock" force="true"/>
+        <env name="E4_MODE" value="mock" force="true"/>
+        <server name="INTEGRATION_MODE" value="mock" force="true"/>
+        <server name="F1_MODE" value="mock" force="true"/>
+        <server name="D1_MODE" value="mock" force="true"/>
+        <server name="E3_MODE" value="mock" force="true"/>
+        <server name="E4_MODE" value="mock" force="true"/>
         <env name="APP_MAINTENANCE_DRIVER" value="file"/>
         <env name="BCRYPT_ROUNDS" value="4"/>
         <env name="BROADCAST_CONNECTION" value="null"/>
