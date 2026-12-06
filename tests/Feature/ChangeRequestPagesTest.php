@@ -2,8 +2,14 @@
 
 namespace Tests\Feature;
 
+use App\Contracts\BaselineDirectory;
+use App\Contracts\TaskDirectory;
+use App\Data\BaselineItem;
+use App\Data\Task;
+use App\Exceptions\ApiException;
 use App\Models\ChangeRequest;
 use App\Models\StatusHistory;
+use Carbon\CarbonInterface;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -145,7 +151,13 @@ class ChangeRequestPagesTest extends TestCase
     {
         $this->login('019a0000-f101-7000-8000-000000000042');
 
-        $this->get('/change-requests/'.self::PENDING)->assertOk()->assertSee('Simpan Analisis');
+        $this->get('/change-requests/'.self::PENDING)->assertOk()
+            ->assertSee('Baseline (E-3 · mock)', false)
+            ->assertSee('E-3 (mock) · versi 1', false)
+            ->assertSee('versi 1')
+            ->assertSee('Tugas terdampak · E-4 (mock)', false)
+            ->assertSee('value="019a0000-e401-7000-8000-000000014001"', false)
+            ->assertSee('Simpan Analisis');
 
         $this->patch('/change-requests/'.self::PENDING.'/analysis', [
             'impact' => 'Tambah 3 hari pada modul autentikasi',
@@ -157,6 +169,40 @@ class ChangeRequestPagesTest extends TestCase
         $this->assertSame('ANALYZED', $item->status->value);
         $this->assertSame(['019a0000-e401-7000-8000-000000014001'], $item->affectedTasks->pluck('task_id')->all());
         $this->assertDatabaseHas('status_histories', ['entity_id' => self::PENDING, 'from_status' => 'PENDING_ANALYSIS', 'to_status' => 'ANALYZED']);
+    }
+
+    public function test_live_e3_baseline_choices_show_source_and_baseline_version(): void
+    {
+        config(['e5.modes.e3' => 'live']);
+        $this->useBaselineDirectory([
+            new BaselineItem('baseline-live-item', self::PROJECT, 'Ruang lingkup rilis', 'SCOPE', 7, 'baseline-live'),
+        ]);
+        $this->login('019a0000-f101-7000-8000-000000000042');
+
+        $this->get('/change-requests/'.self::PENDING)->assertOk()
+            ->assertSee('Baseline (E-3 · live)', false)
+            ->assertSee('baseline-live-item · Ruang lingkup rilis (SCOPE) · E-3 (live) · versi 7', false)
+            ->assertSee('Tugas terdampak · E-4 (mock)', false);
+    }
+
+    public function test_e3_unavailable_shows_message_and_disables_analysis_submit(): void
+    {
+        $this->useBaselineDirectory([], unavailable: true);
+        $this->login('019a0000-f101-7000-8000-000000000042');
+
+        $this->get('/change-requests/'.self::PENDING)->assertOk()
+            ->assertSee('Pilihan baseline dari E-3 (mock) tidak tersedia (503)', false)
+            ->assertSee('type="submit" class="primary" disabled', false);
+    }
+
+    public function test_e4_unavailable_shows_message_and_disables_analysis_submit(): void
+    {
+        $this->useTaskDirectory([], unavailable: true);
+        $this->login('019a0000-f101-7000-8000-000000000042');
+
+        $this->get('/change-requests/'.self::PENDING)->assertOk()
+            ->assertSee('Daftar tugas dari E-4 (mock) tidak tersedia (503)', false)
+            ->assertSee('type="submit" class="primary" disabled', false);
     }
 
     public function test_scope_cr_without_baseline_is_rejected(): void
@@ -221,5 +267,71 @@ class ChangeRequestPagesTest extends TestCase
 
         $this->patch('/change-requests/'.self::RECORDED.'/decision', ['decision' => 'APPROVED', 'decisionNote' => 'ok'])
             ->assertStatus(409);
+    }
+
+    private function useBaselineDirectory(array $items, bool $unavailable = false): void
+    {
+        $this->app->instance(BaselineDirectory::class, new class($items, $unavailable) implements BaselineDirectory
+        {
+            public function __construct(private array $items, private bool $unavailable) {}
+
+            public function find(string $projectId, string $baselineItemId): ?BaselineItem
+            {
+                foreach ($this->items as $item) {
+                    if ($item->projectId === $projectId && $item->baselineItemId === $baselineItemId) {
+                        return $item;
+                    }
+                }
+
+                return null;
+            }
+
+            public function forProject(string $projectId): array
+            {
+                if ($this->unavailable) {
+                    throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', 'Layanan E-3 sedang bermasalah');
+                }
+
+                return array_values(array_filter($this->items, fn (BaselineItem $item) => $item->projectId === $projectId));
+            }
+
+            public function targetProgress(string $projectId, CarbonInterface $date): ?float
+            {
+                return null;
+            }
+        });
+    }
+
+    private function useTaskDirectory(array $tasks, bool $unavailable = false): void
+    {
+        $this->app->instance(TaskDirectory::class, new class($tasks, $unavailable) implements TaskDirectory
+        {
+            public function __construct(private array $tasks, private bool $unavailable) {}
+
+            public function find(string $taskId): ?Task
+            {
+                foreach ($this->tasks as $task) {
+                    if ($task->taskId === $taskId) {
+                        return $task;
+                    }
+                }
+
+                return null;
+            }
+
+            public function forProject(string $projectId): array
+            {
+                if ($this->unavailable) {
+                    throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', 'Layanan E-4 sedang bermasalah');
+                }
+
+                return array_values(array_filter($this->tasks, fn (Task $task) => $task->projectId === $projectId));
+            }
+
+            public function actualProgress(string $projectId): ?float
+            {
+                return null;
+            }
+        });
     }
 }

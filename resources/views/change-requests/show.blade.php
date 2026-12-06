@@ -9,6 +9,7 @@
         $typeLabels = ['SCOPE' => 'Ruang lingkup', 'TIMELINE' => 'Jadwal', 'TASK' => 'Tugas', 'RESOURCE' => 'Sumber daya'];
         $steps = $item->is_formal_cr ? ['PENDING_ANALYSIS', 'ANALYZED', $item->status->value === 'REJECTED' ? 'REJECTED' : 'APPROVED'] : ['RECORDED'];
         $needsBaseline = in_array($item->change_type->value, ['SCOPE', 'TIMELINE'], true);
+        $analysisBlocked = $baselineItemsUnavailable || $tasksUnavailable || ($needsBaseline && empty($baselineItems));
     @endphp
 
     <a class="back" href="/projects/{{ $project->projectId }}/change-requests"><x-icon name="arrow-left" size="16" /> Change Request</a>
@@ -112,6 +113,17 @@
 
                     <div class="card-title" style="margin-bottom:16px"><span class="step">02</span><h2>Analisis Dampak</h2></div>
 
+                    @if ($baselineItemsUnavailable)
+                        <div class="alert danger"><x-icon name="alert" /> Pilihan baseline dari E-3 ({{ config('e5.modes.e3') }}) tidak tersedia (503). Analisis tidak dapat disimpan sebelum sumber tersedia.</div>
+                    @elseif ($needsBaseline && empty($baselineItems))
+                        <div class="alert info"><x-icon name="info" /> Belum ada item baseline E-3 yang dapat dipilih. Analisis untuk perubahan ini belum dapat disimpan.</div>
+                    @endif
+                    @if ($tasksUnavailable)
+                        <div class="alert danger"><x-icon name="alert" /> Daftar tugas dari E-4 ({{ config('e5.modes.e4') }}) tidak tersedia (503). Analisis tidak dapat disimpan sebelum sumber tersedia.</div>
+                    @elseif ($projectTasks->isEmpty())
+                        <div class="alert info"><x-icon name="info" /> Belum ada tugas proyek dari E-4 ({{ config('e5.modes.e4') }}).</div>
+                    @endif
+
                     <div class="field @error('impact') invalid @enderror">
                         <label for="impact">Dampak <span class="req">*</span></label>
                         <textarea id="impact" name="impact" rows="3" placeholder="Dampak ke ruang lingkup, jadwal, dan tugas">{{ old('impact') }}</textarea>
@@ -119,11 +131,11 @@
                     </div>
 
                     <div class="field @error('baselineItemId') invalid @enderror">
-                        <label for="baselineItemId">Baseline (E-3) @if ($needsBaseline)<span class="req">*</span>@endif</label>
-                        <select id="baselineItemId" name="baselineItemId">
+                        <label for="baselineItemId">Baseline (E-3 · {{ config('e5.modes.e3') }}) @if ($needsBaseline)<span class="req">*</span>@endif</label>
+                        <select id="baselineItemId" name="baselineItemId" @required($needsBaseline) @disabled($baselineItemsUnavailable || empty($baselineItems))>
                             <option value="">Tidak ada</option>
                             @foreach ($baselineItems as $baselineItem)
-                                <option value="{{ $baselineItem->baselineItemId }}" @selected(old('baselineItemId') === $baselineItem->baselineItemId)>{{ $baselineItem->baselineItemId }} · {{ $baselineItem->name }} ({{ $baselineItem->type }})</option>
+                                <option value="{{ $baselineItem->baselineItemId }}" @selected(old('baselineItemId') === $baselineItem->baselineItemId)>{{ $baselineItem->baselineItemId }} · {{ $baselineItem->name }} ({{ $baselineItem->type }}) · E-3 ({{ config('e5.modes.e3') }}) · versi {{ $baselineItem->baselineVersion ?? 'belum tersedia' }}</option>
                             @endforeach
                         </select>
                         @if ($needsBaseline)
@@ -133,7 +145,7 @@
                     </div>
 
                     <fieldset class="field @error('affectedTaskIds.*') invalid @enderror">
-                        <legend>Task terdampak (E-4)</legend>
+                        <legend>Tugas terdampak · E-4 ({{ config('e5.modes.e4') }})</legend>
                         <div class="choices">
                             @foreach ($projectTasks as $task)
                                 <label class="choice">
@@ -148,7 +160,7 @@
 
                     <div class="card-foot">
                         <button type="button" onclick="location.href='/projects/{{ $project->projectId }}/change-requests'">Batal</button>
-                        <button type="submit" class="primary"><x-icon name="check" size="16" /> Simpan Analisis</button>
+                        <button type="submit" class="primary" @disabled($analysisBlocked)><x-icon name="check" size="16" /> Simpan Analisis</button>
                     </div>
                 </form>
             @elseif ($item->status->value === 'PENDING_ANALYSIS')
