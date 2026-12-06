@@ -6,6 +6,7 @@ use App\Contracts\BaselineDirectory;
 use App\Contracts\TaskDirectory;
 use App\Data\IndicatorReading;
 use App\Enums\ProjectIndicator;
+use App\Exceptions\ApiException;
 use Carbon\CarbonInterface;
 use Illuminate\Support\Carbon;
 
@@ -29,12 +30,39 @@ class ProjectIndicatorCalculator
         $on ??= Carbon::today(config('e5.display_timezone'));
         $tolerance = (float) config('e5.indicator.tolerance');
 
-        $target = $this->baselines->targetProgress($projectId, $on);
-        $actual = $this->tasks->actualProgress($projectId);
+        $target = null;
+        $targetUpdatedAt = null;
+        $targetUnavailableStatus = null;
+
+        try {
+            $target = $this->baselines->targetProgress($projectId, $on);
+            $targetUpdatedAt = Carbon::now(config('e5.display_timezone'));
+        } catch (ApiException $exception) {
+            if ($exception->status !== 503) {
+                throw $exception;
+            }
+
+            $targetUnavailableStatus = $exception->status;
+        }
+
+        $actual = null;
+        $actualUpdatedAt = null;
+        $actualUnavailableStatus = null;
+
+        try {
+            $actual = $this->tasks->actualProgress($projectId);
+            $actualUpdatedAt = Carbon::now(config('e5.display_timezone'));
+        } catch (ApiException $exception) {
+            if ($exception->status !== 503) {
+                throw $exception;
+            }
+
+            $actualUnavailableStatus = $exception->status;
+        }
 
         $indicator = null;
 
-        if ($target !== null && $actual !== null) {
+        if ($targetUnavailableStatus === null && $actualUnavailableStatus === null && $target !== null && $actual !== null) {
             $indicator = $actual < $target - $tolerance
                 ? ProjectIndicator::DELAYED
                 : ProjectIndicator::ON_TRACK;
@@ -47,6 +75,12 @@ class ProjectIndicatorCalculator
             $actual === null ? null : round($actual, 1),
             $tolerance,
             $on->toDateString(),
+            config('e5.modes.e3'),
+            config('e5.modes.e4'),
+            $targetUpdatedAt,
+            $actualUpdatedAt,
+            $targetUnavailableStatus,
+            $actualUnavailableStatus,
         );
     }
 }

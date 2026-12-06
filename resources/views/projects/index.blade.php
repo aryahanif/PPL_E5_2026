@@ -57,16 +57,43 @@
                     @if ($reading = $indicators[$item->projectId] ?? null)
                         <div class="sub" style="margin-top:6px"><x-icon name="layers" size="14" />
                             Indikator:
-                            <x-status-badge :value="$reading->indicator?->value ?? '—'" />
+                            @if ($reading->targetUnavailableStatus || $reading->actualUnavailableStatus)
+                                <span class="badge warning"><i></i>Belum lengkap</span>
+                            @else
+                                <x-status-badge :value="$reading->indicator?->value ?? '—'" />
+                            @endif
                             <span class="muted" style="font-size:12px">
-                                @if ($reading->indicator)
+                                @if ($reading->targetUnavailableStatus)
+                                    Target E-3 tidak tersedia ({{ $reading->targetUnavailableStatus }})
+                                @elseif ($reading->actualUnavailableStatus)
+                                    Progres E-4 tidak tersedia ({{ $reading->actualUnavailableStatus }})
+                                @elseif ($reading->indicator)
                                     progres {{ rtrim(rtrim(number_format($reading->actualProgress, 1), '0'), '.') }}% dari target {{ rtrim(rtrim(number_format($reading->targetProgress, 1), '0'), '.') }}%
                                 @else
                                     belum ada target atau tugas
                                 @endif
                             </span>
                         </div>
-                        <div class="sub" style="font-size:12px">Target E-3 dan progres E-4: mock</div>
+                        <div class="sub" style="font-size:12px">
+                            Target: E-3 ({{ $reading->targetMode }}) ·
+                            @if ($reading->targetUnavailableStatus)
+                                tidak tersedia ({{ $reading->targetUnavailableStatus }})
+                            @elseif ($reading->targetUpdatedAt)
+                                diperbarui {{ $reading->targetUpdatedAt->locale('id')->translatedFormat('d M Y H:i') }} WIB
+                            @else
+                                belum tersedia
+                            @endif
+                        </div>
+                        <div class="sub" style="font-size:12px">
+                            Progres: E-4 ({{ $reading->actualMode }}) ·
+                            @if ($reading->actualUnavailableStatus)
+                                tidak tersedia ({{ $reading->actualUnavailableStatus }})
+                            @elseif ($reading->actualUpdatedAt)
+                                diperbarui {{ $reading->actualUpdatedAt->locale('id')->translatedFormat('d M Y H:i') }} WIB
+                            @else
+                                belum tersedia
+                            @endif
+                        </div>
                     @endif
 
                     <div class="card-foot" style="justify-content:space-between">
