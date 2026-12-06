@@ -6,14 +6,14 @@ Dokumen untuk isu m10-qa-01 (#76). Format mengikuti Template Minggu 10. Isian `[
 
 ## 0. Versi layanan dan mode (rujuk dari m10-pm-02)
 
-| Layanan | Peran | Repo dan SHA/tag | Alamat uji (satu laptop) | Kontrak | Mode pada uji |
-|---|---|---|---|---|---|
-| E-5 | Konsumen D-1, E-3, E-4; produsen untuk D-3 | `aryahanif/PPL_E5_2026`, tag `minggu-10` → SHA `[git rev-parse minggu-10^{commit}]` | `:8000` | `openapi.yaml` v`[versi kontrak E5 pada tag]` | Aplikasi |
-| D-1 | Produsen proyek | `iamhaekal23/d1-project-intake`, SHA `3d77f57` | `:3000/api/v1` | OpenAPI D-1 `[versi]` | **Nyata** |
-| F-1 | Identitas dan peran | `Izra29/PPL_F1`, SHA `66451a0` | `:4100` (demo) | OpenAPI v0.7.0 | **Nyata** |
-| E-3 | Produsen baseline | SHA `1df6e72` (dev) | `:8001/api/v1` | v0.4.1 | `[Nyata bila adapter E5 #71 selesai; kalau belum: mock di E5]` |
-| E-4 | Produsen progres dan tugas | SHA `eab1a9f` | `:8002/api/v1` | `[versi]` | `[Nyata bila adapter E5 #72 selesai; kalau belum: mock di E5]` |
-| D-3 | Konsumen `control-data` E-5 | `[repo, SHA]` | `[alamat]` | memakai `openapi.yaml` E-5 | `[Nyata/mock]` |
+| Layanan | Peran                                      | Repo dan SHA/tag                                                                    | Alamat uji (satu laptop) | Kontrak                                       | Mode pada uji                                                  |
+| ------- | ------------------------------------------ | ----------------------------------------------------------------------------------- | ------------------------ | --------------------------------------------- | -------------------------------------------------------------- |
+| E-5     | Konsumen D-1, E-3, E-4; produsen untuk D-3 | `aryahanif/PPL_E5_2026`, tag `minggu-10` → SHA `[git rev-parse minggu-10^{commit}]` | `:8000`                  | `openapi.yaml` v`[versi kontrak E5 pada tag]` | Aplikasi                                                       |
+| D-1     | Produsen proyek                            | `iamhaekal23/d1-project-intake`, SHA `3d77f57`                                      | `:3000/api/v1`           | OpenAPI D-1 `0.3.0`                           | **Nyata**                                                      |
+| F-1     | Identitas dan peran                        | `Izra29/PPL_F1`, SHA `66451a0`                                                      | `:4100` (demo)           | OpenAPI v0.7.0                                | **Nyata**                                                      |
+| E-3     | Produsen baseline                          | SHA `1df6e72` (dev)                                                                 | `:8001/api/v1`           | v0.4.1                                        | `[Nyata bila adapter E5 #71 selesai; kalau belum: mock di E5]` |
+| E-4     | Produsen progres dan tugas                 | SHA `eab1a9f`                                                                       | `:8002/api/v1`           | `3.0.3`                                       | `[Nyata bila adapter E5 #72 selesai; kalau belum: mock di E5]` |
+| D-3     | Konsumen `control-data` E-5                | `[repo, SHA]`                                                                       | `[alamat]`               | memakai `openapi.yaml` E-5                    | `[Nyata/mock]`                                                 |
 
 Reset dan seed E-5: `php artisan migrate:fresh --seed --seeder=FreshStartSeeder`; konfigurasi `.env`: `F1_MODE=live`, `D1_MODE=live`, `F1_BASE_URL`, `D1_BASE_URL`, `F1_JWT_SECRET`, `E5_PROJECT_MEMBERS_FILE`, **`D1_TOKEN` dikosongkan** (D-1 kini memeriksa JWT F-1; adapter meneruskan JWT pengguna). `APP_VERSION` diisi tag dan SHA.
 
