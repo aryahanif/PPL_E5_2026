@@ -72,6 +72,11 @@ return [
             'token' => env('E3_TOKEN'),
         ],
 
+        'e4' => [
+            // e.g. http://localhost:8002/api/v1
+            'base_url' => env('E4_BASE_URL'),
+        ],
+
         // Interim source of project members (nobody publishes them yet): {"<D-1 projectId>": ["<F-1 accountId>"]}.
         'project_members_file' => env('E5_PROJECT_MEMBERS_FILE', storage_path('app/project_members.json')),
     ],
