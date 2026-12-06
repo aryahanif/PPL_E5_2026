@@ -11,5 +11,6 @@ final class BaselineItem
         public readonly string $projectId,
         public readonly string $name,
         public readonly string $type,
+        public readonly ?string $baselineVersion = null,
     ) {}
 }
