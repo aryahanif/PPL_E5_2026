@@ -1,0 +1,5692 @@
+{
+  "collection": {
+    "_": {
+      "postman_id": "ba8a7507-ef82-45a5-89f3-2149a15327a1"
+    },
+    "item": [
+      {
+        "id": "1d7f65e7-9287-4410-8e31-c8cdf200bc4e",
+        "name": "00 Login F-1",
+        "description": {
+          "content": "Mengambil JWT F-1. Kata sandi diisi di environment (jangan di-commit). Akun PM di seed F-1 berstatus inactive; butuh akun PM aktif dari F-1.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "adf6a87d-1952-4e64-8460-adbd33c10902",
+            "name": "Login F-1 (PM)",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "auth",
+                  "login"
+                ],
+                "host": [
+                  "{{f1}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"emailOrUsername\": \"{{pmUser}}\",\n  \"password\": \"{{pmPassword}}\"\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "a1c0c76c-7ca3-4904-8637-e39763c319ec",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ],
+                  "_lastExecutionId": "3b1e2386-5d77-4eac-a1ed-734d30fc182b"
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "bfce5afa-3367-42d9-8558-6082dbe9db30",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "const j = pm.response.json();",
+                    "pm.collectionVariables.set('pmToken', j.accessToken);",
+                    "pm.collectionVariables.set('pmId', j.accountId || (j.account && j.account.accountId));",
+                    "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                  ],
+                  "_lastExecutionId": "b33fcd2c-bf27-4915-88aa-4ead9feb4084"
+                }
+              }
+            ]
+          },
+          {
+            "id": "37b4e513-736c-495c-b588-a62d682064ec",
+            "name": "Login F-1 (TL)",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "auth",
+                  "login"
+                ],
+                "host": [
+                  "{{f1}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"emailOrUsername\": \"{{tlUser}}\",\n  \"password\": \"{{tlPassword}}\"\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "b3ed91b3-4ad7-48e4-b792-30fbc91c25d5",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ],
+                  "_lastExecutionId": "38cbaac3-c240-4260-ad80-f16128844394"
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "c46b4acd-4ac6-4cd9-adf9-34ebcdd844bb",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "const j = pm.response.json();",
+                    "pm.collectionVariables.set('tlToken', j.accessToken);",
+                    "pm.collectionVariables.set('tlId', j.accountId || (j.account && j.account.accountId));",
+                    "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                  ],
+                  "_lastExecutionId": "2d593661-5d45-4bef-8f6e-e1eb7fd4bca7"
+                }
+              }
+            ]
+          },
+          {
+            "id": "18a27b8a-f215-4042-be3c-0f0dcc734326",
+            "name": "Login F-1 (TW)",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "auth",
+                  "login"
+                ],
+                "host": [
+                  "{{f1}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"emailOrUsername\": \"{{twUser}}\",\n  \"password\": \"{{twPassword}}\"\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "8093b729-8357-4413-8b11-f13b1a5cb3b6",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ],
+                  "_lastExecutionId": "2a4abd29-4395-433f-a31e-a6e80747a548"
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "3bba2a4c-4467-4382-bdc8-0235844d5ed3",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "const j = pm.response.json();",
+                    "pm.collectionVariables.set('twToken', j.accessToken);",
+                    "pm.collectionVariables.set('twId', j.accountId || (j.account && j.account.accountId));",
+                    "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                  ],
+                  "_lastExecutionId": "31cb4bc0-37d1-4770-82a4-6876de0371cf"
+                }
+              }
+            ]
+          },
+          {
+            "id": "c8e04291-5a6c-43e0-8d05-fb5e1b850ff2",
+            "name": "Login F-1 (EMPLOYEE)",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "auth",
+                  "login"
+                ],
+                "host": [
+                  "{{f1}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"emailOrUsername\": \"{{employeeUser}}\",\n  \"password\": \"{{employeePassword}}\"\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "7982edf7-8d35-4467-83fe-8bc482364c8d",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ],
+                  "_lastExecutionId": "ad04b064-26cd-472e-855d-c4a26e3124c4"
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "1dc86e5a-ff71-4a9b-92ee-f3a0ce00104f",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "const j = pm.response.json();",
+                    "pm.collectionVariables.set('employeeToken', j.accessToken);",
+                    "pm.collectionVariables.set('employeeId', j.accountId || (j.account && j.account.accountId));",
+                    "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                  ],
+                  "_lastExecutionId": "ffc249b4-40af-4f99-813a-dce30264ed01"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "8b2b6361-4727-4968-b39d-13ab7eb9b193",
+        "name": "INT-01 D-1 ke E5",
+        "description": {
+          "content": "Butuh: akun PM aktif F-1; PM dan TL/TW tercatat sebagai anggota proyek (juga proyek DRAFT untuk INT-01e); E5 meneruskan X-Request-Id ke D-1 (belum ada di dev).",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "671b4fb6-1631-4a65-95ad-485970da0e9c",
+            "name": "INT-01a D-1 langsung: proyek aktif",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}"
+                ],
+                "host": [
+                  "{{d1}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "9c9ec2bd-67b0-44c6-932c-da68c183ffb5",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT01a] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "e1c478fa-c049-4399-9a4a-155a72b7fff5",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "const j = pm.response.json();",
+                    "pm.test('projectId sama', () => pm.expect(j.projectId).to.eql(pm.variables.get('projectId')));",
+                    "pm.test('status REGISTERED', () => pm.expect(j.status).to.eql('REGISTERED'));",
+                    "pm.test('active true', () => pm.expect(j.active).to.eql(true));",
+                    "pm.test('D-1 mengembalikan X-Correlation-Id = requestId yang dikirim', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.get('requestId')));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "2c97b261-8780-4ee6-88bd-e4f1ef2b5b9f",
+            "name": "INT-01b E5: /me memuat proyek D-1",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "me"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "cdb8daf0-b5ea-4c60-9c79-aa76d3ebb474",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "f21bdf10-0723-4fb9-b919-f174306684e5",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const j = pm.response.json();",
+                    "pm.test('role PM', () => pm.expect(j.role).to.eql('PM'));",
+                    "pm.test('projectIds memuat proyek D-1', () => pm.expect(j.projectIds).to.include(pm.variables.get('projectId')));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "71f7b9c3-1d30-44e3-903b-83e987cb5fc8",
+            "name": "INT-01c E5: PM menjadwalkan rapat",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "meetings"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"title\": \"Rapat uji integrasi INT-01\",\n  \"scheduledAt\": \"{{scheduledAt}}\",\n  \"participants\": [\n    {\n      \"participantType\": \"INTERNAL\",\n      \"accountId\": \"{{tlId}}\"\n    },\n    {\n      \"participantType\": \"INTERNAL\",\n      \"accountId\": \"{{twId}}\"\n    },\n    {\n      \"participantType\": \"CLIENT\",\n      \"displayName\": \"Pak Klien\"\n    }\n  ]\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "5be5a3ed-c579-4d97-8574-eeaff2da28e5",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT01c] requestId=' + rid);",
+                    "pm.collectionVariables.set('scheduledAt', new Date(Date.now() + 2*24*3600*1000).toISOString().slice(0,19) + 'Z');"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "f7a595d5-115c-4461-995f-4e79c592203e",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 201', () => pm.response.to.have.status(201));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const j = pm.response.json();",
+                    "pm.test('status SCHEDULED', () => pm.expect(j.status).to.eql('SCHEDULED'));",
+                    "pm.collectionVariables.set('meetingId', j.meetingId);"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "9bf6a6de-48ce-4451-85a9-8ea14cadf4bb",
+            "name": "INT-01d E5: rapat terbaca ulang",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "meetings"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "331de7e1-ef10-43d7-8102-5d7715d66272",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "2f839768-95f9-4274-aafc-c1da14065a7e",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "pm.test('rapat baru ada di daftar', () => pm.expect(pm.response.json().map(m => m.meetingId)).to.include(pm.variables.get('meetingId')));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "cc32a4ff-47f1-4cb4-ac36-228304f4e013",
+            "name": "INT-01e E5: proyek DRAFT di D-1 ditolak",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectDraft}}",
+                  "meetings"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "POST",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"title\": \"Tidak boleh\",\n  \"scheduledAt\": \"{{scheduledAt}}\",\n  \"participants\": [\n    {\n      \"participantType\": \"CLIENT\",\n      \"displayName\": \"X\"\n    }\n  ]\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "6310cb41-3a13-42d6-bb21-abda0f941648",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "52c85140-1956-4320-818e-b21898bb04e5",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 409', () => pm.response.to.have.status(409));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "pm.test('code PROJECT_INACTIVE', () => pm.expect(pm.response.json().code).to.eql('PROJECT_INACTIVE'));"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "e8dc9b99-3ccf-4cb7-a1b1-26653e64d61b",
+        "name": "INT-06 ID tidak dikenal",
+        "description": {
+          "content": "INT-06b memakai CR PENDING_ANALYSIS (jalankan sebelum INT-02b).",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "8012c0fc-3bb6-446b-9421-3582b8d4c128",
+            "name": "INT-06a E5: proyek tidak ada di D-1",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{unknownProject}}",
+                  "meetings"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "d26e7a38-6ca1-418d-9028-392f8249d1b7",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT06a] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "50496851-6652-44c7-ae30-922a05af98a5",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 404', () => pm.response.to.have.status(404));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "pm.test('code PROJECT_NOT_FOUND', () => pm.expect(pm.response.json().code).to.eql('PROJECT_NOT_FOUND'));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "0eed73ce-0c81-489f-8ad3-4654cfac108d",
+            "name": "INT-06b E5: baselineItemId tidak dikenal E-3",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "change-requests",
+                  "{{crId}}",
+                  "analysis"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{tlToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "PATCH",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"impact\": \"Uji ID tidak dikenal\",\n  \"baselineItemId\": \"019a0000-e301-7000-8000-00000000dead\",\n  \"affectedTaskIds\": []\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "d95ab8c3-0a21-4b44-94d7-b22dfdc23d6e",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT06b] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "a884a019-7177-435c-aa60-ae40aff27d2c",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 400', () => pm.response.to.have.status(400));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "pm.test('code VALIDATION_ERROR', () => pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR'));"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "37a14dc7-3b8f-4bb0-aee2-202f9da5c36b",
+        "name": "INT-02 E-3 ke E5",
+        "description": {
+          "content": "Menunggu adapter E-3 live (isu #71). crId = CR berstatus PENDING_ANALYSIS pada proyek yang sama.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "c3c59e5d-6562-4c22-9150-d771faff5460",
+            "name": "INT-02a E-3 langsung: planning-references (TL)",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "planning-references"
+                ],
+                "host": [
+                  "{{e3}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{tlToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "cd33d9a9-5abb-4c60-a608-c8f0cd479b0e",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT02a] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "a5cf08ad-51c9-4b05-b639-0208c58dc7e6",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "const j = (pm.response.json().data || pm.response.json());",
+                    "pm.test('ada baselineId dan baselineVersion', () => { pm.expect(j.baselineId).to.exist; pm.expect(j.baselineVersion).to.exist; });",
+                    "const item = (j.baselineItems || []).find(i => i.type === 'SCOPE') || (j.baselineItems || [])[0];",
+                    "pm.test('ada baselineItem', () => pm.expect(item).to.exist);",
+                    "pm.collectionVariables.set('baselineItemId', item.baselineItemId);",
+                    "pm.collectionVariables.set('baselineVersion', j.baselineVersion);"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "d056d71e-e632-4653-a9b0-3e2c1f158c2a",
+            "name": "INT-02b E5: TL menganalisis CR memakai baselineItemId E-3",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "change-requests",
+                  "{{crId}}",
+                  "analysis"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{tlToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "PATCH",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"impact\": \"Dampak jadwal rendah\",\n  \"baselineItemId\": \"{{baselineItemId}}\",\n  \"affectedTaskIds\": []\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "18946f43-5aa3-4aec-ae0c-1dfb21b8eb76",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT02b] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "d61b074b-6110-4e1a-a50f-c37915c71444",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const j = pm.response.json();",
+                    "pm.test('status ANALYZED', () => pm.expect(j.status).to.eql('ANALYZED'));",
+                    "pm.test('baselineItemId sama dengan E-3', () => pm.expect(j.baselineItemId).to.eql(pm.variables.get('baselineItemId')));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "c29e838d-75a0-4714-b24d-bb6e4954e1c0",
+            "name": "INT-02c E5: change-log memuat rujukan baseline",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "change-log"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "e1870a6a-135e-4302-802d-8c43a68b1ca9",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "4866e02f-5c76-4257-80f6-5b753f445b42",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const cr = pm.response.json().find(c => c.changeRequestId === pm.variables.get('crId'));",
+                    "pm.test('CR ada di change-log', () => pm.expect(cr).to.exist);",
+                    "pm.test('baselineItemId tersimpan', () => pm.expect(cr.baselineItemId).to.eql(pm.variables.get('baselineItemId')));"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "1af3d7ed-8a73-416a-8f4d-a8d7eab9cd55",
+        "name": "INT-03 E-4 ke E5",
+        "description": {
+          "content": "Menunggu adapter E-4 live (isu #72) dan endpoint E-4 untuk menyelesaikan tugas.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "7947e586-83e5-49b3-9a7e-e880b8002d70",
+            "name": "INT-03a E5: indikator sebelum",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "indicator"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "ddb10725-a9d4-4068-84be-841fe5a1cb56",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT03a] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "fc35cbf3-f8a7-4a66-9ba8-9480fd6d57e8",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const j = pm.response.json();",
+                    "pm.collectionVariables.set('actualSebelum', j.actualProgress);",
+                    "pm.collectionVariables.set('indikatorSebelum', j.indicator);"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "4df637a3-0b01-42e6-ad29-7a3d38b75de7",
+            "name": "INT-03b E-4 langsung: progres sebelum",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "deliverable-progress"
+                ],
+                "host": [
+                  "{{e4}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "7ab56cb3-04e8-42f7-8293-f3f4e39ff59d",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "d87aeaf9-49f9-437a-84ff-b242b1cb8a28",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "const j = pm.response.json().data;",
+                    "pm.collectionVariables.set('progresE4Sebelum', j.progressPercentage);",
+                    "pm.test('progressPercentage ada', () => pm.expect(j.progressPercentage).to.be.a('number'));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "2ebeadc1-4712-44b6-9f09-84619eb1ab94",
+            "name": "INT-03c E-4 langsung: daftar tugas (pilih satu untuk diselesaikan)",
+            "request": {
+              "description": {
+                "content": "LANGKAH MANUAL: selesaikan satu tugas di E-4 lewat endpoint/halaman E-4 yang disepakati (konfirmasi E-4), lalu lanjut ke INT-03d.",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "tasks"
+                ],
+                "host": [
+                  "{{e4}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "33f8c0e5-01cc-42f9-9507-ccd929f3fb85",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "99de002c-634f-4f35-8dbf-f078c96ce33d",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "3ebc4556-2eec-40c9-b454-2064bdd35de1",
+            "name": "INT-03d E5: indikator sesudah",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "indicator"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "e1728289-1cdc-4e27-ac54-9c9d9f64480f",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT03d] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "b88b2cb3-fcd9-46d5-9d68-82c4729cf437",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const j = pm.response.json();",
+                    "pm.test('progres aktual berubah', () => pm.expect(j.actualProgress).to.not.eql(Number(pm.variables.get('actualSebelum'))));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "efda341e-eb83-407d-a377-f9b73d94d9e4",
+            "name": "INT-03e E-4 langsung: progres sesudah (cocokkan dengan E5)",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "deliverable-progress"
+                ],
+                "host": [
+                  "{{e4}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "488f0e3f-b6ae-4113-be4c-b8f2bad0b9e2",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "d18d89ca-8bea-45a9-ad02-14e337b8e1fc",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "const e4 = pm.response.json().data.progressPercentage;",
+                    "pm.collectionVariables.set('progresE4Sesudah', e4);"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "0750ff41-c848-4eb3-b9f7-f6c33e346dc1",
+        "name": "INT-04 E5 ke D-3",
+        "description": {
+          "content": "Sisi D-3 (konsumsi dan tampilan laporan) dijalankan oleh D-3; catat respons D-3 pada kartu. control-data tidak memuat daftar MoM.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "e9de1c9e-3e4b-4bfa-9af4-8cd93cb2aca2",
+            "name": "INT-04a E5: control-data periode",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "control-data"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [
+                  {
+                    "key": "periodStart",
+                    "value": "{{periodStart}}"
+                  },
+                  {
+                    "key": "periodEnd",
+                    "value": "{{periodEnd}}"
+                  }
+                ],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "23a74326-6c2f-4a06-a3a2-909dcc3ca088",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT04a] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "73f099c7-ed81-497b-9e53-ad0ac4584b85",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const j = pm.response.json();",
+                    "pm.test('riwayat ada', () => { pm.expect(j.riskIssues).to.be.an('array'); pm.expect(j.changeLog).to.be.an('array'); });",
+                    "pm.collectionVariables.set('jumlahRisiko', j.riskIssues.length);",
+                    "pm.collectionVariables.set('jumlahChangeLog', j.changeLog.length);"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "62fb89e5-4261-4283-adc6-09135f1cff2b",
+        "name": "INT-05 token dan peran",
+        "description": {
+          "content": "",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "7c7dbd27-7150-4d79-ae20-1da9090ab170",
+            "name": "INT-05a E5: akun EMPLOYEE ditolak",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "me"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{employeeToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "1c3cef7c-0146-4c20-bd20-04b23b97511d",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT05a] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "22127078-9fe7-49a1-be82-15de947a0dc9",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 401', () => pm.response.to.have.status(401));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "pm.test('code UNAUTHORIZED', () => pm.expect(pm.response.json().code).to.eql('UNAUTHORIZED'));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "52b2cd1e-732a-48a0-befa-26696c3f5258",
+            "name": "INT-05b E5: TW membaca audit ditolak",
+            "request": {
+              "description": {
+                "content": "",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "audit-events"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{twToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "2d875bb3-9763-4b5d-b38e-84dc3977c189",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT05b] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "abf63787-39a2-40fa-b45c-7543ee862047",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 403', () => pm.response.to.have.status(403));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "pm.test('code FORBIDDEN', () => pm.expect(pm.response.json().code).to.eql('FORBIDDEN'));"
+                  ]
+                }
+              }
+            ]
+          },
+          {
+            "id": "370008cc-37d1-4707-b7d7-6e2e7b1b6513",
+            "name": "INT-05c E-3 langsung: TW ditolak plan.read",
+            "request": {
+              "description": {
+                "content": "Bukti provider. Sisi E5 (data tidak tersedia, bukan baseline kosong) menunggu isu #71.",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "planning-references"
+                ],
+                "host": [
+                  "{{e3}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{twToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "67cfc373-fda2-4c1f-a429-479e5a1bfedb",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT05c] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "92e86aff-ad24-4652-a29a-9feb05defdd9",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 403', () => pm.response.to.have.status(403));"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "c81bf11e-57e0-4c0d-ab3b-1d146715ee02",
+        "name": "INT-07 layanan mati (manual)",
+        "description": {
+          "content": "Matikan layanan sebelum menjalankan folder ini; rekam durasi dan log.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "dcf45f09-55b4-4535-bced-cdea94482b10",
+            "name": "INT-07a E5 saat D-1 dimatikan",
+            "request": {
+              "description": {
+                "content": "LANGKAH MANUAL: matikan D-1, lalu jalankan folder ini.",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "me"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "a71a8ffa-b003-4625-94d5-e3ec31e3e3d3",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT07a] requestId=' + rid);"
+                  ],
+                  "_lastExecutionId": "a4a3c0ae-c0d3-4bd8-bc59-4611d66994ba"
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "8e1747c1-4d69-4a69-afc1-58dcbc2c58ab",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const j = pm.response.json();",
+                    "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                    "pm.test('menyebut D-1', () => pm.expect(j.message).to.include('D-1'));",
+                    "pm.test('jawaban dalam batas waktu 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                  ],
+                  "_lastExecutionId": "25bced39-9512-4875-a0c8-ce495fd47bff"
+                }
+              }
+            ]
+          },
+          {
+            "id": "bd4fd677-362e-448a-855b-23f495bd805d",
+            "name": "INT-07b E5 saat E-3/E-4 dimatikan",
+            "request": {
+              "description": {
+                "content": "Menunggu adapter E-3/E-4 (isu #71, #72). LANGKAH MANUAL: D-1 harus HIDUP, matikan hanya E-3 atau E-4.",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "projects",
+                  "{{projectId}}",
+                  "indicator"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                }
+              ],
+              "method": "GET"
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "b32851b2-5003-4208-8fb2-f23e40b272e3",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT07b] requestId=' + rid);"
+                  ],
+                  "_lastExecutionId": "89955827-82f8-4b3c-9913-41d846a44a06"
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "7b28daf9-810a-4ea2-bab9-9df46c8fb780",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "const j = pm.response.json();",
+                    "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                    "pm.test('pesan menyebut E-3 atau E-4 (bukan D-1)', () => pm.expect(j.message).to.match(/E-3|E-4/));",
+                    "pm.test('dalam 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                  ],
+                  "_lastExecutionId": "5a67ee19-1533-4af0-b1ef-c5044c4e4e14"
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      },
+      {
+        "id": "f82ea4cc-f202-43a2-9f8f-541ee3c7cea5",
+        "name": "INT-08 (opsional) keputusan CR ke E-3/E-4",
+        "description": {
+          "content": "Opsional; bergantung pada API revisi baseline E-3 dan API perubahan aktif E-4.",
+          "type": "text/plain"
+        },
+        "item": [
+          {
+            "id": "2cce34d3-c314-4bb2-92f4-6b8060dcf861",
+            "name": "INT-08a E5: PM memutuskan CR",
+            "request": {
+              "description": {
+                "content": "Sisi E-3 (versi baseline naik) dan E-4 (dampak tugas) belum punya kontrak penerapan; konfirmasi E-3/E-4.",
+                "type": "text/plain"
+              },
+              "url": {
+                "path": [
+                  "change-requests",
+                  "{{crId}}",
+                  "decision"
+                ],
+                "host": [
+                  "{{e5}}"
+                ],
+                "query": [],
+                "variable": []
+              },
+              "header": [
+                {
+                  "key": "Authorization",
+                  "value": "Bearer {{pmToken}}"
+                },
+                {
+                  "key": "Accept",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "method": "PATCH",
+              "body": {
+                "mode": "raw",
+                "raw": "{\n  \"decision\": \"APPROVED\",\n  \"decisionNote\": \"Disetujui untuk uji integrasi\"\n}"
+              }
+            },
+            "response": [],
+            "event": [
+              {
+                "listen": "prerequest",
+                "script": {
+                  "id": "d3b34431-0403-4684-b419-7dc947d0058a",
+                  "type": "text/javascript",
+                  "exec": [
+                    "const rid = pm.variables.replaceIn('{{$guid}}');",
+                    "pm.collectionVariables.set('requestId', rid);",
+                    "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                    "console.log('[INT08a] requestId=' + rid);"
+                  ]
+                }
+              },
+              {
+                "listen": "test",
+                "script": {
+                  "id": "737d2b2c-d335-4612-bac1-e3a74a1efa7b",
+                  "type": "text/javascript",
+                  "exec": [
+                    "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                    "",
+                    "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                    "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                    "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                    "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                    "pm.test('status APPROVED', () => pm.expect(pm.response.json().status).to.eql('APPROVED'));"
+                  ]
+                }
+              }
+            ]
+          }
+        ],
+        "event": []
+      }
+    ],
+    "event": [
+      {
+        "listen": "prerequest",
+        "script": {
+          "id": "b7f29e68-2f5e-4af9-8c52-47f25b638c59",
+          "type": "text/javascript",
+          "exec": [
+            "const wib = (d) => new Date(d.getTime() + 7*3600*1000).toISOString().slice(0,10);",
+            "pm.collectionVariables.set('periodStart', wib(new Date(Date.now() - 7*24*3600*1000)));",
+            "pm.collectionVariables.set('periodEnd', wib(new Date()));"
+          ],
+          "_lastExecutionId": "336f289e-243c-4267-9d5d-e51f89e52194"
+        }
+      }
+    ],
+    "variable": [],
+    "info": {
+      "_postman_id": "ba8a7507-ef82-45a5-89f3-2149a15327a1",
+      "name": "E-5 Minggu 10: uji integrasi INT-01 sampai INT-08",
+      "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+      "description": {
+        "content": "Variabel: version (diambil dari X-E5-Version), requestId (UUID baru per permintaan, dikirim sebagai X-Request-Id). Folder dapat dijalankan sendiri: newman run ... --folder \"INT-01 D-1 ke E5\".",
+        "type": "text/plain"
+      }
+    }
+  },
+  "environment": {
+    "_": {
+      "postman_variable_scope": "environment"
+    },
+    "id": "941b2739-0f70-48b3-bdfb-509d110a90e6",
+    "name": "E5 minggu 10 live (satu laptop)",
+    "values": [
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:8000/api/v1",
+        "key": "e5"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:4100",
+        "key": "f1"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:3000/api/v1",
+        "key": "d1"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:8001/api/v1",
+        "key": "e3"
+      },
+      {
+        "type": "any",
+        "value": "http://127.0.0.1:8002/api/v1",
+        "key": "e4"
+      },
+      {
+        "type": "any",
+        "value": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "key": "projectId"
+      },
+      {
+        "type": "any",
+        "value": "01924b1e-7f32-7a81-9b12-45e8a1234004",
+        "key": "projectDraft"
+      },
+      {
+        "type": "any",
+        "value": "01924b1e-0000-7000-8000-000000000999",
+        "key": "unknownProject"
+      },
+      {
+        "type": "any",
+        "value": "ISI_UUID_CR_DISINI",
+        "key": "crId"
+      },
+      {
+        "type": "any",
+        "value": "icha.aprilia@anaheimnimbus.co.id",
+        "key": "pmUser"
+      },
+      {
+        "type": "any",
+        "value": "amaliyah.tl@anaheimnimbus.co.id",
+        "key": "tlUser"
+      },
+      {
+        "type": "any",
+        "value": "maelani.tw@anaheimnimbus.co.id",
+        "key": "twUser"
+      },
+      {
+        "type": "any",
+        "value": "dwi.saputra@anaheimnimbus.co.id",
+        "key": "employeeUser"
+      },
+      {
+        "type": "any",
+        "value": "Password123!",
+        "key": "pmPassword"
+      },
+      {
+        "type": "any",
+        "value": "Password123!",
+        "key": "tlPassword"
+      },
+      {
+        "type": "any",
+        "value": "Password123!",
+        "key": "twPassword"
+      },
+      {
+        "type": "any",
+        "value": "Password123!",
+        "key": "employeePassword"
+      }
+    ]
+  },
+  "globals": {
+    "id": "5797d5a7-d778-40ad-95b5-c9b72a225cb1",
+    "values": []
+  },
+  "run": {
+    "stats": {
+      "iterations": {
+        "total": 1,
+        "pending": 0,
+        "failed": 0
+      },
+      "items": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "scripts": {
+        "total": 18,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "requests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "tests": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "assertions": {
+        "total": 20,
+        "pending": 0,
+        "failed": 1
+      },
+      "testScripts": {
+        "total": 6,
+        "pending": 0,
+        "failed": 0
+      },
+      "prerequestScripts": {
+        "total": 12,
+        "pending": 0,
+        "failed": 0
+      }
+    },
+    "timings": {
+      "responseAverage": 757.6666666666666,
+      "responseMin": 3,
+      "responseMax": 2453,
+      "responseSd": 1065.5911765567298,
+      "dnsAverage": 0,
+      "dnsMin": 0,
+      "dnsMax": 0,
+      "dnsSd": 0,
+      "firstByteAverage": 0,
+      "firstByteMin": 0,
+      "firstByteMax": 0,
+      "firstByteSd": 0,
+      "started": 1796573088703,
+      "completed": 1796573093784
+    },
+    "executions": [
+      {
+        "cursor": {
+          "position": 0,
+          "iteration": 0,
+          "length": 6,
+          "cycles": 1,
+          "empty": false,
+          "eof": false,
+          "bof": true,
+          "cr": false,
+          "ref": "719cb074-be36-4be5-8dbc-92161542edbb",
+          "httpRequestId": "bc84b6a9-27a3-4928-92ef-b7d820d04af3"
+        },
+        "item": {
+          "id": "adf6a87d-1952-4e64-8460-adbd33c10902",
+          "name": "Login F-1 (PM)",
+          "request": {
+            "description": {
+              "content": "",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{f1}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrUsername\": \"{{pmUser}}\",\n  \"password\": \"{{pmPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "a1c0c76c-7ca3-4904-8637-e39763c319ec",
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ],
+                "_lastExecutionId": "3b1e2386-5d77-4eac-a1ed-734d30fc182b"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "bfce5afa-3367-42d9-8558-6082dbe9db30",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('pmToken', j.accessToken);",
+                  "pm.collectionVariables.set('pmId', j.accountId || (j.account && j.account.accountId));",
+                  "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                ],
+                "_lastExecutionId": "b33fcd2c-bf27-4915-88aa-4ead9feb4084"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "4100",
+            "path": [
+              "auth",
+              "login"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Request-Id",
+              "value": "b1e15647-f576-4e04-999b-7ef6b1735c2a"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "f48a54db-6c6e-48c8-b344-2df187213fe8",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:4100",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "89",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"emailOrUsername\": \"icha.aprilia@anaheimnimbus.co.id\",\n  \"password\": \"Password123!\"\n}"
+          }
+        },
+        "response": {
+          "id": "0f30d31b-97af-4db7-aaab-c85b9afd398d",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Request-Id",
+              "value": "b1e15647-f576-4e04-999b-7ef6b1735c2a"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 16:04:48 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              32,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              104,
+              89,
+              50,
+              78,
+              118,
+              100,
+              87,
+              53,
+              48,
+              83,
+              87,
+              81,
+              105,
+              79,
+              105,
+              73,
+              119,
+              77,
+              84,
+              107,
+              121,
+              79,
+              87,
+              73,
+              48,
+              89,
+              83,
+              49,
+              104,
+              77,
+              84,
+              73,
+              122,
+              76,
+              84,
+              100,
+              109,
+              78,
+              122,
+              99,
+              116,
+              79,
+              87,
+              85,
+              122,
+              78,
+              67,
+              48,
+              121,
+              89,
+              106,
+              78,
+              106,
+              78,
+              71,
+              81,
+              49,
+              90,
+              84,
+              90,
+              109,
+              78,
+              122,
+              65,
+              105,
+              76,
+              67,
+              74,
+              121,
+              98,
+              50,
+              120,
+              108,
+              81,
+              50,
+              57,
+              107,
+              90,
+              83,
+              73,
+              54,
+              73,
+              108,
+              66,
+              78,
+              73,
+              105,
+              119,
+              105,
+              97,
+              87,
+              70,
+              48,
+              73,
+              106,
+              111,
+              120,
+              78,
+              122,
+              107,
+              50,
+              78,
+              84,
+              99,
+              122,
+              77,
+              68,
+              103,
+              52,
+              76,
+              67,
+              74,
+              108,
+              101,
+              72,
+              65,
+              105,
+              79,
+              106,
+              69,
+              51,
+              79,
+              84,
+              89,
+              49,
+              78,
+              122,
+              89,
+              50,
+              79,
+              68,
+              104,
+              57,
+              46,
+              101,
+              76,
+              77,
+              55,
+              80,
+              78,
+              90,
+              100,
+              102,
+              77,
+              87,
+              120,
+              122,
+              69,
+              65,
+              121,
+              117,
+              105,
+              121,
+              117,
+              86,
+              56,
+              66,
+              66,
+              116,
+              54,
+              57,
+              75,
+              112,
+              99,
+              49,
+              54,
+              86,
+              70,
+              74,
+              45,
+              122,
+              68,
+              70,
+              56,
+              77,
+              70,
+              48,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              84,
+              121,
+              112,
+              101,
+              34,
+              58,
+              32,
+              34,
+              66,
+              101,
+              97,
+              114,
+              101,
+              114,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              101,
+              120,
+              112,
+              105,
+              114,
+              101,
+              115,
+              73,
+              110,
+              34,
+              58,
+              32,
+              51,
+              54,
+              48,
+              48,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              32,
+              123,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              48,
+              49,
+              57,
+              50,
+              57,
+              98,
+              52,
+              97,
+              45,
+              97,
+              49,
+              50,
+              51,
+              45,
+              55,
+              102,
+              55,
+              55,
+              45,
+              57,
+              101,
+              51,
+              52,
+              45,
+              50,
+              98,
+              51,
+              99,
+              52,
+              100,
+              53,
+              101,
+              54,
+              102,
+              55,
+              48,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              32,
+              34,
+              73,
+              99,
+              104,
+              97,
+              32,
+              65,
+              112,
+              114,
+              105,
+              108,
+              105,
+              97,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              114,
+              111,
+              108,
+              101,
+              67,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              80,
+              77,
+              34,
+              10,
+              32,
+              32,
+              125,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              48,
+              49,
+              57,
+              50,
+              57,
+              98,
+              52,
+              97,
+              45,
+              97,
+              49,
+              50,
+              51,
+              45,
+              55,
+              102,
+              55,
+              55,
+              45,
+              57,
+              101,
+              51,
+              52,
+              45,
+              50,
+              98,
+              51,
+              99,
+              52,
+              100,
+              53,
+              101,
+              54,
+              102,
+              55,
+              48,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              114,
+              111,
+              108,
+              101,
+              67,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              80,
+              77,
+              34,
+              10,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 23,
+          "responseSize": 487
+        },
+        "id": "adf6a87d-1952-4e64-8460-adbd33c10902",
+        "assertions": [
+          {
+            "assertion": "Status HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "token F-1 diterima",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "8c11828f-6e22-4f4c-bf13-1dde2035afda",
+          "length": 6,
+          "cycles": 1,
+          "position": 1,
+          "iteration": 0,
+          "httpRequestId": "1913a1fc-b80e-45cc-b0c1-5ff896323dc9"
+        },
+        "item": {
+          "id": "37b4e513-736c-495c-b588-a62d682064ec",
+          "name": "Login F-1 (TL)",
+          "request": {
+            "description": {
+              "content": "",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{f1}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrUsername\": \"{{tlUser}}\",\n  \"password\": \"{{tlPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "b3ed91b3-4ad7-48e4-b792-30fbc91c25d5",
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ],
+                "_lastExecutionId": "38cbaac3-c240-4260-ad80-f16128844394"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "c46b4acd-4ac6-4cd9-adf9-34ebcdd844bb",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('tlToken', j.accessToken);",
+                  "pm.collectionVariables.set('tlId', j.accountId || (j.account && j.account.accountId));",
+                  "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                ],
+                "_lastExecutionId": "2d593661-5d45-4bef-8f6e-e1eb7fd4bca7"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "4100",
+            "path": [
+              "auth",
+              "login"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Request-Id",
+              "value": "5fb3a405-3587-45b3-889f-f9c222d3c117"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "91699d0f-9d4f-420a-9429-30038fb504fd",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:4100",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "88",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"emailOrUsername\": \"amaliyah.tl@anaheimnimbus.co.id\",\n  \"password\": \"Password123!\"\n}"
+          }
+        },
+        "response": {
+          "id": "5c2ff3c1-0dee-4463-9864-b20f75d04ada",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Request-Id",
+              "value": "5fb3a405-3587-45b3-889f-f9c222d3c117"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 16:04:48 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              32,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              104,
+              89,
+              50,
+              78,
+              118,
+              100,
+              87,
+              53,
+              48,
+              83,
+              87,
+              81,
+              105,
+              79,
+              105,
+              73,
+              119,
+              77,
+              84,
+              107,
+              121,
+              79,
+              87,
+              73,
+              48,
+              89,
+              83,
+              49,
+              106,
+              77,
+              122,
+              81,
+              49,
+              76,
+              84,
+              99,
+              120,
+              79,
+              84,
+              107,
+              116,
+              89,
+              109,
+              89,
+              49,
+              78,
+              105,
+              48,
+              48,
+              90,
+              68,
+              86,
+              108,
+              78,
+              109,
+              89,
+              51,
+              77,
+              68,
+              103,
+              120,
+              79,
+              84,
+              73,
+              105,
+              76,
+              67,
+              74,
+              121,
+              98,
+              50,
+              120,
+              108,
+              81,
+              50,
+              57,
+              107,
+              90,
+              83,
+              73,
+              54,
+              73,
+              108,
+              82,
+              77,
+              73,
+              105,
+              119,
+              105,
+              97,
+              87,
+              70,
+              48,
+              73,
+              106,
+              111,
+              120,
+              78,
+              122,
+              107,
+              50,
+              78,
+              84,
+              99,
+              122,
+              77,
+              68,
+              103,
+              52,
+              76,
+              67,
+              74,
+              108,
+              101,
+              72,
+              65,
+              105,
+              79,
+              106,
+              69,
+              51,
+              79,
+              84,
+              89,
+              49,
+              78,
+              122,
+              89,
+              50,
+              79,
+              68,
+              104,
+              57,
+              46,
+              115,
+              89,
+              48,
+              70,
+              55,
+              87,
+              114,
+              114,
+              49,
+              87,
+              45,
+              83,
+              45,
+              48,
+              118,
+              89,
+              73,
+              82,
+              53,
+              98,
+              88,
+              57,
+              122,
+              117,
+              45,
+              79,
+              79,
+              67,
+              79,
+              84,
+              55,
+              111,
+              117,
+              53,
+              56,
+              67,
+              82,
+              81,
+              95,
+              112,
+              71,
+              87,
+              56,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              84,
+              121,
+              112,
+              101,
+              34,
+              58,
+              32,
+              34,
+              66,
+              101,
+              97,
+              114,
+              101,
+              114,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              101,
+              120,
+              112,
+              105,
+              114,
+              101,
+              115,
+              73,
+              110,
+              34,
+              58,
+              32,
+              51,
+              54,
+              48,
+              48,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              32,
+              123,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              48,
+              49,
+              57,
+              50,
+              57,
+              98,
+              52,
+              97,
+              45,
+              99,
+              51,
+              52,
+              53,
+              45,
+              55,
+              49,
+              57,
+              57,
+              45,
+              98,
+              102,
+              53,
+              54,
+              45,
+              52,
+              100,
+              53,
+              101,
+              54,
+              102,
+              55,
+              48,
+              56,
+              49,
+              57,
+              50,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              32,
+              34,
+              65,
+              109,
+              97,
+              108,
+              105,
+              121,
+              97,
+              104,
+              32,
+              40,
+              84,
+              76,
+              41,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              114,
+              111,
+              108,
+              101,
+              67,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              84,
+              76,
+              34,
+              10,
+              32,
+              32,
+              125,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              48,
+              49,
+              57,
+              50,
+              57,
+              98,
+              52,
+              97,
+              45,
+              99,
+              51,
+              52,
+              53,
+              45,
+              55,
+              49,
+              57,
+              57,
+              45,
+              98,
+              102,
+              53,
+              54,
+              45,
+              52,
+              100,
+              53,
+              101,
+              54,
+              102,
+              55,
+              48,
+              56,
+              49,
+              57,
+              50,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              114,
+              111,
+              108,
+              101,
+              67,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              84,
+              76,
+              34,
+              10,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 488
+        },
+        "id": "37b4e513-736c-495c-b588-a62d682064ec",
+        "assertions": [
+          {
+            "assertion": "Status HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "token F-1 diterima",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "25886c1f-ef86-4974-8d67-003ed5654549",
+          "length": 6,
+          "cycles": 1,
+          "position": 2,
+          "iteration": 0,
+          "httpRequestId": "1673afa9-b20e-43d2-ab34-8fcd4dca96aa"
+        },
+        "item": {
+          "id": "18a27b8a-f215-4042-be3c-0f0dcc734326",
+          "name": "Login F-1 (TW)",
+          "request": {
+            "description": {
+              "content": "",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{f1}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrUsername\": \"{{twUser}}\",\n  \"password\": \"{{twPassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "8093b729-8357-4413-8b11-f13b1a5cb3b6",
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ],
+                "_lastExecutionId": "2a4abd29-4395-433f-a31e-a6e80747a548"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "3bba2a4c-4467-4382-bdc8-0235844d5ed3",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('twToken', j.accessToken);",
+                  "pm.collectionVariables.set('twId', j.accountId || (j.account && j.account.accountId));",
+                  "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                ],
+                "_lastExecutionId": "31cb4bc0-37d1-4770-82a4-6876de0371cf"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "4100",
+            "path": [
+              "auth",
+              "login"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Request-Id",
+              "value": "598539f1-6f99-4423-af77-60e32facdd40"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "ac893e95-8b81-467a-a4dd-ac2fe5ef2b06",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:4100",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "87",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"emailOrUsername\": \"maelani.tw@anaheimnimbus.co.id\",\n  \"password\": \"Password123!\"\n}"
+          }
+        },
+        "response": {
+          "id": "a07173fc-eceb-4bfe-9993-4bd2d4d6d5cf",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Request-Id",
+              "value": "598539f1-6f99-4423-af77-60e32facdd40"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 16:04:48 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              32,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              104,
+              89,
+              50,
+              78,
+              118,
+              100,
+              87,
+              53,
+              48,
+              83,
+              87,
+              81,
+              105,
+              79,
+              105,
+              73,
+              119,
+              77,
+              84,
+              107,
+              121,
+              79,
+              87,
+              73,
+              48,
+              89,
+              83,
+              49,
+              105,
+              77,
+              106,
+              77,
+              48,
+              76,
+              84,
+              99,
+              119,
+              79,
+              68,
+              103,
+              116,
+              89,
+              87,
+              89,
+              48,
+              78,
+              83,
+              48,
+              122,
+              89,
+              122,
+              82,
+              107,
+              78,
+              87,
+              85,
+              50,
+              90,
+              106,
+              99,
+              119,
+              79,
+              68,
+              69,
+              105,
+              76,
+              67,
+              74,
+              121,
+              98,
+              50,
+              120,
+              108,
+              81,
+              50,
+              57,
+              107,
+              90,
+              83,
+              73,
+              54,
+              73,
+              108,
+              82,
+              88,
+              73,
+              105,
+              119,
+              105,
+              97,
+              87,
+              70,
+              48,
+              73,
+              106,
+              111,
+              120,
+              78,
+              122,
+              107,
+              50,
+              78,
+              84,
+              99,
+              122,
+              77,
+              68,
+              103,
+              52,
+              76,
+              67,
+              74,
+              108,
+              101,
+              72,
+              65,
+              105,
+              79,
+              106,
+              69,
+              51,
+              79,
+              84,
+              89,
+              49,
+              78,
+              122,
+              89,
+              50,
+              79,
+              68,
+              104,
+              57,
+              46,
+              107,
+              82,
+              51,
+              80,
+              65,
+              69,
+              69,
+              74,
+              82,
+              75,
+              113,
+              121,
+              76,
+              75,
+              67,
+              118,
+              48,
+              48,
+              100,
+              72,
+              50,
+              120,
+              48,
+              103,
+              88,
+              66,
+              107,
+              85,
+              103,
+              113,
+              71,
+              71,
+              57,
+              68,
+              70,
+              102,
+              84,
+              69,
+              107,
+              77,
+              45,
+              73,
+              99,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              84,
+              121,
+              112,
+              101,
+              34,
+              58,
+              32,
+              34,
+              66,
+              101,
+              97,
+              114,
+              101,
+              114,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              101,
+              120,
+              112,
+              105,
+              114,
+              101,
+              115,
+              73,
+              110,
+              34,
+              58,
+              32,
+              51,
+              54,
+              48,
+              48,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              32,
+              123,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              48,
+              49,
+              57,
+              50,
+              57,
+              98,
+              52,
+              97,
+              45,
+              98,
+              50,
+              51,
+              52,
+              45,
+              55,
+              48,
+              56,
+              56,
+              45,
+              97,
+              102,
+              52,
+              53,
+              45,
+              51,
+              99,
+              52,
+              100,
+              53,
+              101,
+              54,
+              102,
+              55,
+              48,
+              56,
+              49,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              32,
+              34,
+              77,
+              97,
+              101,
+              108,
+              97,
+              110,
+              105,
+              32,
+              40,
+              84,
+              87,
+              41,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              114,
+              111,
+              108,
+              101,
+              67,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              84,
+              87,
+              34,
+              10,
+              32,
+              32,
+              125,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              48,
+              49,
+              57,
+              50,
+              57,
+              98,
+              52,
+              97,
+              45,
+              98,
+              50,
+              51,
+              52,
+              45,
+              55,
+              48,
+              56,
+              56,
+              45,
+              97,
+              102,
+              52,
+              53,
+              45,
+              51,
+              99,
+              52,
+              100,
+              53,
+              101,
+              54,
+              102,
+              55,
+              48,
+              56,
+              49,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              114,
+              111,
+              108,
+              101,
+              67,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              84,
+              87,
+              34,
+              10,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 3,
+          "responseSize": 487
+        },
+        "id": "18a27b8a-f215-4042-be3c-0f0dcc734326",
+        "assertions": [
+          {
+            "assertion": "Status HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "token F-1 diterima",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "c2bcccf1-4873-4d35-b103-ccb2946888b3",
+          "length": 6,
+          "cycles": 1,
+          "position": 3,
+          "iteration": 0,
+          "httpRequestId": "f3ee0e45-86f8-4ff7-87a8-5a5974e591ed"
+        },
+        "item": {
+          "id": "c8e04291-5a6c-43e0-8d05-fb5e1b850ff2",
+          "name": "Login F-1 (EMPLOYEE)",
+          "request": {
+            "description": {
+              "content": "",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "auth",
+                "login"
+              ],
+              "host": [
+                "{{f1}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "method": "POST",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrUsername\": \"{{employeeUser}}\",\n  \"password\": \"{{employeePassword}}\"\n}"
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "7982edf7-8d35-4467-83fe-8bc482364c8d",
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ],
+                "_lastExecutionId": "ad04b064-26cd-472e-855d-c4a26e3124c4"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "1dc86e5a-ff71-4a9b-92ee-f3a0ce00104f",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('employeeToken', j.accessToken);",
+                  "pm.collectionVariables.set('employeeId', j.accountId || (j.account && j.account.accountId));",
+                  "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                ],
+                "_lastExecutionId": "ffc249b4-40af-4f99-813a-dce30264ed01"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "4100",
+            "path": [
+              "auth",
+              "login"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Request-Id",
+              "value": "8531d08e-4cdf-4320-8733-8dfc588fb1b2"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "c900e6de-be6e-4937-8088-daac39de5739",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:4100",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            },
+            {
+              "key": "Content-Length",
+              "value": "88",
+              "system": true
+            }
+          ],
+          "method": "POST",
+          "body": {
+            "mode": "raw",
+            "raw": "{\n  \"emailOrUsername\": \"dwi.saputra@anaheimnimbus.co.id\",\n  \"password\": \"Password123!\"\n}"
+          }
+        },
+        "response": {
+          "id": "d401c0d1-3a82-4e08-b35a-d0eb3dd5779c",
+          "status": "OK",
+          "code": 200,
+          "header": [
+            {
+              "key": "X-Request-Id",
+              "value": "8531d08e-4cdf-4320-8733-8dfc588fb1b2"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 16:04:49 GMT"
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive"
+            },
+            {
+              "key": "Keep-Alive",
+              "value": "timeout=5"
+            },
+            {
+              "key": "Transfer-Encoding",
+              "value": "chunked"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              101,
+              115,
+              115,
+              84,
+              111,
+              107,
+              101,
+              110,
+              34,
+              58,
+              32,
+              34,
+              101,
+              121,
+              74,
+              104,
+              98,
+              71,
+              99,
+              105,
+              79,
+              105,
+              74,
+              73,
+              85,
+              122,
+              73,
+              49,
+              78,
+              105,
+              73,
+              115,
+              73,
+              110,
+              82,
+              53,
+              99,
+              67,
+              73,
+              54,
+              73,
+              107,
+              112,
+              88,
+              86,
+              67,
+              74,
+              57,
+              46,
+              101,
+              121,
+              74,
+              104,
+              89,
+              50,
+              78,
+              118,
+              100,
+              87,
+              53,
+              48,
+              83,
+              87,
+              81,
+              105,
+              79,
+              105,
+              73,
+              119,
+              77,
+              84,
+              107,
+              121,
+              79,
+              87,
+              73,
+              48,
+              89,
+              83,
+              48,
+              52,
+              77,
+              50,
+              69,
+              120,
+              76,
+              84,
+              100,
+              107,
+              78,
+              84,
+              85,
+              116,
+              79,
+              71,
+              73,
+              120,
+              77,
+              105,
+              48,
+              53,
+              90,
+              106,
+              100,
+              106,
+              77,
+              109,
+              85,
+              48,
+              89,
+              84,
+              90,
+              105,
+              77,
+              84,
+              65,
+              105,
+              76,
+              67,
+              74,
+              121,
+              98,
+              50,
+              120,
+              108,
+              81,
+              50,
+              57,
+              107,
+              90,
+              83,
+              73,
+              54,
+              73,
+              107,
+              86,
+              78,
+              85,
+              69,
+              120,
+              80,
+              87,
+              85,
+              86,
+              70,
+              73,
+              105,
+              119,
+              105,
+              97,
+              87,
+              70,
+              48,
+              73,
+              106,
+              111,
+              120,
+              78,
+              122,
+              107,
+              50,
+              78,
+              84,
+              99,
+              122,
+              77,
+              68,
+              103,
+              53,
+              76,
+              67,
+              74,
+              108,
+              101,
+              72,
+              65,
+              105,
+              79,
+              106,
+              69,
+              51,
+              79,
+              84,
+              89,
+              49,
+              78,
+              122,
+              89,
+              50,
+              79,
+              68,
+              108,
+              57,
+              46,
+              88,
+              48,
+              103,
+              50,
+              79,
+              54,
+              109,
+              108,
+              113,
+              86,
+              74,
+              85,
+              95,
+              102,
+              85,
+              81,
+              57,
+              110,
+              88,
+              56,
+              89,
+              105,
+              118,
+              105,
+              50,
+              107,
+              48,
+              57,
+              117,
+              82,
+              99,
+              114,
+              89,
+              77,
+              67,
+              101,
+              99,
+              84,
+              109,
+              98,
+              114,
+              74,
+              89,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              116,
+              111,
+              107,
+              101,
+              110,
+              84,
+              121,
+              112,
+              101,
+              34,
+              58,
+              32,
+              34,
+              66,
+              101,
+              97,
+              114,
+              101,
+              114,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              101,
+              120,
+              112,
+              105,
+              114,
+              101,
+              115,
+              73,
+              110,
+              34,
+              58,
+              32,
+              51,
+              54,
+              48,
+              48,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              34,
+              58,
+              32,
+              123,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              48,
+              49,
+              57,
+              50,
+              57,
+              98,
+              52,
+              97,
+              45,
+              56,
+              51,
+              97,
+              49,
+              45,
+              55,
+              100,
+              53,
+              53,
+              45,
+              56,
+              98,
+              49,
+              50,
+              45,
+              57,
+              102,
+              55,
+              99,
+              50,
+              101,
+              52,
+              97,
+              54,
+              98,
+              49,
+              48,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              110,
+              97,
+              109,
+              101,
+              34,
+              58,
+              32,
+              34,
+              68,
+              119,
+              105,
+              32,
+              83,
+              97,
+              112,
+              117,
+              116,
+              114,
+              97,
+              34,
+              44,
+              10,
+              32,
+              32,
+              32,
+              32,
+              34,
+              114,
+              111,
+              108,
+              101,
+              67,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              69,
+              77,
+              80,
+              76,
+              79,
+              89,
+              69,
+              69,
+              34,
+              10,
+              32,
+              32,
+              125,
+              44,
+              10,
+              32,
+              32,
+              34,
+              97,
+              99,
+              99,
+              111,
+              117,
+              110,
+              116,
+              73,
+              100,
+              34,
+              58,
+              32,
+              34,
+              48,
+              49,
+              57,
+              50,
+              57,
+              98,
+              52,
+              97,
+              45,
+              56,
+              51,
+              97,
+              49,
+              45,
+              55,
+              100,
+              53,
+              53,
+              45,
+              56,
+              98,
+              49,
+              50,
+              45,
+              57,
+              102,
+              55,
+              99,
+              50,
+              101,
+              52,
+              97,
+              54,
+              98,
+              49,
+              48,
+              34,
+              44,
+              10,
+              32,
+              32,
+              34,
+              114,
+              111,
+              108,
+              101,
+              67,
+              111,
+              100,
+              101,
+              34,
+              58,
+              32,
+              34,
+              69,
+              77,
+              80,
+              76,
+              79,
+              89,
+              69,
+              69,
+              34,
+              10,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 4,
+          "responseSize": 506
+        },
+        "id": "c8e04291-5a6c-43e0-8d05-fb5e1b850ff2",
+        "assertions": [
+          {
+            "assertion": "Status HTTP 200",
+            "skipped": false
+          },
+          {
+            "assertion": "token F-1 diterima",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "dc522c4b-e41a-4eb5-9d56-99691b3347e3",
+          "length": 6,
+          "cycles": 1,
+          "position": 4,
+          "iteration": 0,
+          "httpRequestId": "18980370-61b4-4247-8acf-43439527622c"
+        },
+        "item": {
+          "id": "dcf45f09-55b4-4535-bced-cdea94482b10",
+          "name": "INT-07a E5 saat D-1 dimatikan",
+          "request": {
+            "description": {
+              "content": "LANGKAH MANUAL: matikan D-1, lalu jalankan folder ini.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "me"
+              ],
+              "host": [
+                "{{e5}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "a71a8ffa-b003-4625-94d5-e3ec31e3e3d3",
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT07a] requestId=' + rid);"
+                ],
+                "_lastExecutionId": "a4a3c0ae-c0d3-4bd8-bc59-4611d66994ba"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "8e1747c1-4d69-4a69-afc1-58dcbc2c58ab",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                  "pm.test('menyebut D-1', () => pm.expect(j.message).to.include('D-1'));",
+                  "pm.test('jawaban dalam batas waktu 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                ],
+                "_lastExecutionId": "25bced39-9512-4875-a0c8-ce495fd47bff"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "LANGKAH MANUAL: matikan D-1, lalu jalankan folder ini.",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "v1",
+              "me"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50SWQiOiIwMTkyOWI0YS1hMTIzLTdmNzctOWUzNC0yYjNjNGQ1ZTZmNzAiLCJyb2xlQ29kZSI6IlBNIiwiaWF0IjoxNzk2NTczMDg4LCJleHAiOjE3OTY1NzY2ODh9.eLM7PNZdfMWxzEAyuiyuV8BBt69Kpc16VFJ-zDF8MF0"
+            },
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Request-Id",
+              "value": "9c825998-77a2-4d62-928c-cf59f9d6975b"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "5404021f-1f50-4376-b56e-ad12e657f519",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "69c6b637-bc6d-46a4-b68a-26708a7d1953",
+          "status": "Service Unavailable",
+          "code": 503,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.15"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 16:04:51 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Request-Id",
+              "value": "9c825998-77a2-4d62-928c-cf59f9d6975b"
+            },
+            {
+              "key": "X-E5-Version",
+              "value": "minggu-9-58d7605"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              85,
+              80,
+              83,
+              84,
+              82,
+              69,
+              65,
+              77,
+              95,
+              85,
+              78,
+              65,
+              86,
+              65,
+              73,
+              76,
+              65,
+              66,
+              76,
+              69,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              76,
+              97,
+              121,
+              97,
+              110,
+              97,
+              110,
+              32,
+              68,
+              45,
+              49,
+              32,
+              116,
+              105,
+              100,
+              97,
+              107,
+              32,
+              100,
+              97,
+              112,
+              97,
+              116,
+              32,
+              100,
+              105,
+              104,
+              117,
+              98,
+              117,
+              110,
+              103,
+              105,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 2453,
+          "responseSize": 77
+        },
+        "id": "dcf45f09-55b4-4535-bced-cdea94482b10",
+        "assertions": [
+          {
+            "assertion": "Status HTTP 503",
+            "skipped": false
+          },
+          {
+            "assertion": "X-Request-Id respons E5 sama dengan yang dikirim",
+            "skipped": false
+          },
+          {
+            "assertion": "X-E5-Version tercatat",
+            "skipped": false
+          },
+          {
+            "assertion": "code UPSTREAM_UNAVAILABLE",
+            "skipped": false
+          },
+          {
+            "assertion": "menyebut D-1",
+            "skipped": false
+          },
+          {
+            "assertion": "jawaban dalam batas waktu 3 detik (+toleransi)",
+            "skipped": false
+          }
+        ]
+      },
+      {
+        "cursor": {
+          "ref": "83f52b1a-ea30-40fa-bc48-083b2c38a2e6",
+          "length": 6,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "17be7955-82d5-4d0c-a305-8a5b6ce33c40"
+        },
+        "item": {
+          "id": "bd4fd677-362e-448a-855b-23f495bd805d",
+          "name": "INT-07b E5 saat E-3/E-4 dimatikan",
+          "request": {
+            "description": {
+              "content": "Menunggu adapter E-3/E-4 (isu #71, #72). LANGKAH MANUAL: D-1 harus HIDUP, matikan hanya E-3 atau E-4.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "indicator"
+              ],
+              "host": [
+                "{{e5}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "b32851b2-5003-4208-8fb2-f23e40b272e3",
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT07b] requestId=' + rid);"
+                ],
+                "_lastExecutionId": "89955827-82f8-4b3c-9913-41d846a44a06"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "7b28daf9-810a-4ea2-bab9-9df46c8fb780",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                  "pm.test('pesan menyebut E-3 atau E-4 (bukan D-1)', () => pm.expect(j.message).to.match(/E-3|E-4/));",
+                  "pm.test('dalam 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                ],
+                "_lastExecutionId": "5a67ee19-1533-4af0-b1ef-c5044c4e4e14"
+              }
+            }
+          ]
+        },
+        "request": {
+          "description": {
+            "content": "Menunggu adapter E-3/E-4 (isu #71, #72). LANGKAH MANUAL: D-1 harus HIDUP, matikan hanya E-3 atau E-4.",
+            "type": "text/plain"
+          },
+          "url": {
+            "protocol": "http",
+            "port": "8000",
+            "path": [
+              "api",
+              "v1",
+              "projects",
+              "01924b1e-7f32-7a81-9b12-45e8a1234567",
+              "indicator"
+            ],
+            "host": [
+              "127",
+              "0",
+              "0",
+              "1"
+            ],
+            "query": [],
+            "variable": []
+          },
+          "header": [
+            {
+              "key": "Authorization",
+              "value": "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJhY2NvdW50SWQiOiIwMTkyOWI0YS1hMTIzLTdmNzctOWUzNC0yYjNjNGQ1ZTZmNzAiLCJyb2xlQ29kZSI6IlBNIiwiaWF0IjoxNzk2NTczMDg4LCJleHAiOjE3OTY1NzY2ODh9.eLM7PNZdfMWxzEAyuiyuV8BBt69Kpc16VFJ-zDF8MF0"
+            },
+            {
+              "key": "Accept",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Request-Id",
+              "value": "248f1cb2-f219-4df8-a798-ce1fd1b56848"
+            },
+            {
+              "key": "User-Agent",
+              "value": "PostmanRuntime/7.39.1",
+              "system": true
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache",
+              "system": true
+            },
+            {
+              "key": "Postman-Token",
+              "value": "7936a6c4-cde0-4adc-b1f5-ef0deb67ba7b",
+              "system": true
+            },
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000",
+              "system": true
+            },
+            {
+              "key": "Accept-Encoding",
+              "value": "gzip, deflate, br",
+              "system": true
+            },
+            {
+              "key": "Connection",
+              "value": "keep-alive",
+              "system": true
+            }
+          ],
+          "method": "GET"
+        },
+        "response": {
+          "id": "deef7d4c-56da-4d63-baa9-165f18ae4a5d",
+          "status": "Service Unavailable",
+          "code": 503,
+          "header": [
+            {
+              "key": "Host",
+              "value": "127.0.0.1:8000"
+            },
+            {
+              "key": "Connection",
+              "value": "close"
+            },
+            {
+              "key": "X-Powered-By",
+              "value": "PHP/8.4.15"
+            },
+            {
+              "key": "Cache-Control",
+              "value": "no-cache, private"
+            },
+            {
+              "key": "Date",
+              "value": "Sun, 06 Dec 2026 16:04:53 GMT"
+            },
+            {
+              "key": "Content-Type",
+              "value": "application/json"
+            },
+            {
+              "key": "X-Request-Id",
+              "value": "248f1cb2-f219-4df8-a798-ce1fd1b56848"
+            },
+            {
+              "key": "X-E5-Version",
+              "value": "minggu-9-58d7605"
+            },
+            {
+              "key": "Access-Control-Allow-Origin",
+              "value": "*"
+            }
+          ],
+          "stream": {
+            "type": "Buffer",
+            "data": [
+              123,
+              34,
+              99,
+              111,
+              100,
+              101,
+              34,
+              58,
+              34,
+              85,
+              80,
+              83,
+              84,
+              82,
+              69,
+              65,
+              77,
+              95,
+              85,
+              78,
+              65,
+              86,
+              65,
+              73,
+              76,
+              65,
+              66,
+              76,
+              69,
+              34,
+              44,
+              34,
+              109,
+              101,
+              115,
+              115,
+              97,
+              103,
+              101,
+              34,
+              58,
+              34,
+              76,
+              97,
+              121,
+              97,
+              110,
+              97,
+              110,
+              32,
+              68,
+              45,
+              49,
+              32,
+              116,
+              105,
+              100,
+              97,
+              107,
+              32,
+              100,
+              97,
+              112,
+              97,
+              116,
+              32,
+              100,
+              105,
+              104,
+              117,
+              98,
+              117,
+              110,
+              103,
+              105,
+              34,
+              125
+            ]
+          },
+          "cookie": [],
+          "responseTime": 2059,
+          "responseSize": 77
+        },
+        "id": "bd4fd677-362e-448a-855b-23f495bd805d",
+        "assertions": [
+          {
+            "assertion": "Status HTTP 503",
+            "skipped": false
+          },
+          {
+            "assertion": "X-Request-Id respons E5 sama dengan yang dikirim",
+            "skipped": false
+          },
+          {
+            "assertion": "X-E5-Version tercatat",
+            "skipped": false
+          },
+          {
+            "assertion": "code UPSTREAM_UNAVAILABLE",
+            "skipped": false
+          },
+          {
+            "assertion": "pesan menyebut E-3 atau E-4 (bukan D-1)",
+            "skipped": false,
+            "error": {
+              "name": "AssertionError",
+              "index": 4,
+              "test": "pesan menyebut E-3 atau E-4 (bukan D-1)",
+              "message": "expected 'Layanan D-1 tidak dapat dihubungi' to match /E-3|E-4/",
+              "stack": "AssertionError: expected 'Layanan D-1 tidak dapat dihubungi' to match /E-3|E-4/\n   at Object.eval sandbox-script.js:5:6)"
+            }
+          },
+          {
+            "assertion": "dalam 3 detik (+toleransi)",
+            "skipped": false
+          }
+        ]
+      }
+    ],
+    "transfers": {
+      "responseTotal": 2122
+    },
+    "failures": [
+      {
+        "error": {
+          "name": "AssertionError",
+          "index": 4,
+          "test": "pesan menyebut E-3 atau E-4 (bukan D-1)",
+          "message": "expected 'Layanan D-1 tidak dapat dihubungi' to match /E-3|E-4/",
+          "stack": "AssertionError: expected 'Layanan D-1 tidak dapat dihubungi' to match /E-3|E-4/\n   at Object.eval sandbox-script.js:5:6)",
+          "checksum": "e02321a006369268b0cf772ea312ff91",
+          "id": "82e0bf8b-532f-46d4-b5db-98804536e97c",
+          "timestamp": 1796573093761,
+          "stacktrace": [
+            {
+              "fileName": "sandbox-script.js",
+              "lineNumber": 5,
+              "functionName": "Object.eval",
+              "typeName": "Object",
+              "methodName": "eval",
+              "columnNumber": 6,
+              "native": false
+            }
+          ]
+        },
+        "at": "assertion:4 in test-script",
+        "source": {
+          "id": "bd4fd677-362e-448a-855b-23f495bd805d",
+          "name": "INT-07b E5 saat E-3/E-4 dimatikan",
+          "request": {
+            "description": {
+              "content": "Menunggu adapter E-3/E-4 (isu #71, #72). LANGKAH MANUAL: D-1 harus HIDUP, matikan hanya E-3 atau E-4.",
+              "type": "text/plain"
+            },
+            "url": {
+              "path": [
+                "projects",
+                "{{projectId}}",
+                "indicator"
+              ],
+              "host": [
+                "{{e5}}"
+              ],
+              "query": [],
+              "variable": []
+            },
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "method": "GET"
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "id": "b32851b2-5003-4208-8fb2-f23e40b272e3",
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT07b] requestId=' + rid);"
+                ],
+                "_lastExecutionId": "89955827-82f8-4b3c-9913-41d846a44a06"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "id": "7b28daf9-810a-4ea2-bab9-9df46c8fb780",
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                  "pm.test('pesan menyebut E-3 atau E-4 (bukan D-1)', () => pm.expect(j.message).to.match(/E-3|E-4/));",
+                  "pm.test('dalam 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                ],
+                "_lastExecutionId": "5a67ee19-1533-4af0-b1ef-c5044c4e4e14"
+              }
+            }
+          ]
+        },
+        "parent": {
+          "id": "c81bf11e-57e0-4c0d-ab3b-1d146715ee02",
+          "name": "INT-07 layanan mati (manual)",
+          "description": {
+            "content": "Matikan layanan sebelum menjalankan folder ini; rekam durasi dan log.",
+            "type": "text/plain"
+          },
+          "item": [
+            {
+              "id": "dcf45f09-55b4-4535-bced-cdea94482b10",
+              "name": "INT-07a E5 saat D-1 dimatikan",
+              "request": {
+                "description": {
+                  "content": "LANGKAH MANUAL: matikan D-1, lalu jalankan folder ini.",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "me"
+                  ],
+                  "host": [
+                    "{{e5}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{pmToken}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "a71a8ffa-b003-4625-94d5-e3ec31e3e3d3",
+                    "type": "text/javascript",
+                    "exec": [
+                      "const rid = pm.variables.replaceIn('{{$guid}}');",
+                      "pm.collectionVariables.set('requestId', rid);",
+                      "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                      "console.log('[INT07a] requestId=' + rid);"
+                    ],
+                    "_lastExecutionId": "a4a3c0ae-c0d3-4bd8-bc59-4611d66994ba"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "8e1747c1-4d69-4a69-afc1-58dcbc2c58ab",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                      "",
+                      "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                      "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                      "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                      "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                      "const j = pm.response.json();",
+                      "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                      "pm.test('menyebut D-1', () => pm.expect(j.message).to.include('D-1'));",
+                      "pm.test('jawaban dalam batas waktu 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                    ],
+                    "_lastExecutionId": "25bced39-9512-4875-a0c8-ce495fd47bff"
+                  }
+                }
+              ]
+            },
+            {
+              "id": "bd4fd677-362e-448a-855b-23f495bd805d",
+              "name": "INT-07b E5 saat E-3/E-4 dimatikan",
+              "request": {
+                "description": {
+                  "content": "Menunggu adapter E-3/E-4 (isu #71, #72). LANGKAH MANUAL: D-1 harus HIDUP, matikan hanya E-3 atau E-4.",
+                  "type": "text/plain"
+                },
+                "url": {
+                  "path": [
+                    "projects",
+                    "{{projectId}}",
+                    "indicator"
+                  ],
+                  "host": [
+                    "{{e5}}"
+                  ],
+                  "query": [],
+                  "variable": []
+                },
+                "header": [
+                  {
+                    "key": "Authorization",
+                    "value": "Bearer {{pmToken}}"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "method": "GET"
+              },
+              "response": [],
+              "event": [
+                {
+                  "listen": "prerequest",
+                  "script": {
+                    "id": "b32851b2-5003-4208-8fb2-f23e40b272e3",
+                    "type": "text/javascript",
+                    "exec": [
+                      "const rid = pm.variables.replaceIn('{{$guid}}');",
+                      "pm.collectionVariables.set('requestId', rid);",
+                      "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                      "console.log('[INT07b] requestId=' + rid);"
+                    ],
+                    "_lastExecutionId": "89955827-82f8-4b3c-9913-41d846a44a06"
+                  }
+                },
+                {
+                  "listen": "test",
+                  "script": {
+                    "id": "7b28daf9-810a-4ea2-bab9-9df46c8fb780",
+                    "type": "text/javascript",
+                    "exec": [
+                      "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                      "",
+                      "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                      "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                      "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                      "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                      "const j = pm.response.json();",
+                      "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                      "pm.test('pesan menyebut E-3 atau E-4 (bukan D-1)', () => pm.expect(j.message).to.match(/E-3|E-4/));",
+                      "pm.test('dalam 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                    ],
+                    "_lastExecutionId": "5a67ee19-1533-4af0-b1ef-c5044c4e4e14"
+                  }
+                }
+              ]
+            }
+          ],
+          "event": []
+        },
+        "cursor": {
+          "ref": "83f52b1a-ea30-40fa-bc48-083b2c38a2e6",
+          "length": 6,
+          "cycles": 1,
+          "position": 5,
+          "iteration": 0,
+          "httpRequestId": "17be7955-82d5-4d0c-a305-8a5b6ce33c40",
+          "scriptId": "7b28daf9-810a-4ea2-bab9-9df46c8fb780",
+          "execution": "5a67ee19-1533-4af0-b1ef-c5044c4e4e14"
+        }
+      }
+    ],
+    "error": null
+  }
+}
