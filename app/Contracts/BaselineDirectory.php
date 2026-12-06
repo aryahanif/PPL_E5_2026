@@ -5,10 +5,15 @@ namespace App\Contracts;
 use App\Data\BaselineItem;
 use Carbon\CarbonInterface;
 
-/** Baseline items and cumulative progress targets from E-3 (PRD §9). */
+/**
+ * Baseline items and cumulative progress targets from E-3 (PRD §9).
+ * E-3 publishes them per project (GET /projects/{projectId}/planning-references), so every
+ * lookup names the project.
+ */
 interface BaselineDirectory
 {
-    public function find(string $baselineItemId): ?BaselineItem;
+    /** A baseline item of the project's approved baseline, or null if the project has no such item. */
+    public function find(string $projectId, string $baselineItemId): ?BaselineItem;
 
     /** @return list<BaselineItem> baseline items of the project (choices for a CR analysis) */
     public function forProject(string $projectId): array;

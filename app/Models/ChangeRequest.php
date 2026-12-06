@@ -19,7 +19,7 @@ class ChangeRequest extends Model
 
     protected $fillable = [
         'project_id', 'mom_id', 'change_description', 'source', 'change_type', 'is_formal_cr',
-        'baseline_item_id', 'impact', 'analyzed_by', 'status', 'decision_note', 'decided_by',
+        'baseline_item_id', 'baseline_id', 'baseline_version', 'impact', 'analyzed_by', 'status', 'decision_note', 'decided_by',
         'decided_at', 'created_by',
     ];
 
@@ -29,6 +29,7 @@ class ChangeRequest extends Model
             'source' => ChangeSource::class,
             'change_type' => ChangeType::class,
             'is_formal_cr' => 'boolean',
+            'baseline_version' => 'integer',
             'status' => ChangeRequestStatus::class,
             'decided_at' => 'datetime',
         ];
