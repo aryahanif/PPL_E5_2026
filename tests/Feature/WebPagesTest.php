@@ -32,7 +32,7 @@ class WebPagesTest extends TestCase
 
         $this->get('/projects')->assertOk()
             ->assertSee('Proyek Contoh Sistem Informasi')
-            ->assertSee('E5 '.config('e5.version'))
+            ->assertSee('E5 '.config('app.version'))
             ->assertSee('D-1 mock')
             ->assertSee('D-1 (mock)')
             ->assertSee('REGISTERED')

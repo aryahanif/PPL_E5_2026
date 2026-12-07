@@ -2,8 +2,6 @@
 
 return [
 
-    'version' => env('APP_VERSION', 'dev'),
-
     /*
     | How E-5 talks to other groups' services (PRD §9).
     | mock: read fixtures from database/mocks (default until the real APIs exist)
@@ -70,6 +68,11 @@ return [
             // Optional. Sent when set; otherwise the F-1 token of the user being served is forwarded.
             // E-3 grants plan.read to PM and TL only, so a forwarded TW token is refused (503).
             'token' => env('E3_TOKEN'),
+        ],
+
+        'e4' => [
+            // e.g. http://localhost:8002/api/v1
+            'base_url' => env('E4_BASE_URL'),
         ],
 
         // Interim source of project members (nobody publishes them yet): {"<D-1 projectId>": ["<F-1 accountId>"]}.

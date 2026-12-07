@@ -7,7 +7,7 @@ use App\Data\Task;
 /** Project tasks and their progress from E-4 (PRD §9). */
 interface TaskDirectory
 {
-    public function find(string $taskId): ?Task;
+    public function find(string $projectId, string $taskId): ?Task;
 
     /** @return list<Task> */
     public function forProject(string $projectId): array;
