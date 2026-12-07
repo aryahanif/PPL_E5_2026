@@ -23,12 +23,39 @@ php artisan key:generate
 
 ### Konfigurasi versi aplikasi
 
-Versi aplikasi E-5 diatur melalui variabel `APP_VERSION` pada file `.env`.
-Untuk menggunakan versi 0.5.0, tambahkan atau sesuaikan baris berikut:
+Versi aplikasi E-5 dibaca melalui `config('app.version')` dan digunakan
+pada header respons `X-E5-Version`, catatan audit `appVersion`, serta
+footer halaman web.
+
+Jika `APP_VERSION` tidak diisi, versi aplikasi diperoleh secara otomatis
+melalui perintah Git:
+
+```bash
+git describe --tags --always
+```
+
+Untuk menggunakan versi otomatis, biarkan nilai berikut kosong pada `.env`:
 
 ```env
-APP_VERSION=0.5.0
+APP_VERSION=
 ```
+
+Versi juga dapat ditentukan secara manual apabila diperlukan:
+
+```env
+APP_VERSION=0.6.0
+```
+
+Nilai manual diprioritaskan. Jika hasil `git describe` melebihi
+50 byte, aplikasi menggunakan identitas commit dari perintah
+`git rev-parse --short=12 HEAD` sebagai alternatif.
+
+Jika Git tidak tersedia atau versi Git tidak dapat diperoleh,
+aplikasi menggunakan nilai bawaan `dev`.
+
+Nilai `APP_VERSION` manual sebaiknya tidak melebihi 50 karakter
+agar sesuai dengan kapasitas kolom `app_version` pada tabel
+`audit_events`.
 
 Setelah mengubah konfigurasi, jalankan:
 
@@ -36,13 +63,11 @@ Setelah mengubah konfigurasi, jalankan:
 php artisan config:clear
 ```
 
-Nilai `APP_VERSION` dibaca melalui `config('app.version')` dan digunakan
-pada header respons `X-E5-Version` serta catatan audit `appVersion`.
+Pada lingkungan deployment yang menggunakan configuration cache,
+jalankan kembali `php artisan config:cache` setelah pembaruan versi.
 
-Apabila `APP_VERSION` tidak diatur, aplikasi menggunakan nilai bawaan
-`dev`. Versi kontrak OpenAPI ditentukan secara terpisah melalui
-`info.version` dalam `openapi.yaml`.
-
+Versi aplikasi dan versi kontrak OpenAPI merupakan dua hal berbeda.
+Versi kontrak API ditentukan melalui `info.version` dalam `openapi.yaml`.
 
 Buat database kosong `e5_pengawasan` di MySQL, lalu isi `DB_USERNAME` dan
 `DB_PASSWORD` di `.env`. Session dan cache disimpan di file, jadi tabel
@@ -55,9 +80,11 @@ php artisan serve                  # http://localhost:8000
 
 Buka http://localhost:8000/dev-login dan pilih akun mock.
 
-Akun F-1 dan proyek D-1 **tidak** disimpan di database. Keduanya dibaca dari
-`database/mocks/*.json` selama `INTEGRATION_MODE=mock` (lihat `config/e5.php`).
-Data baseline E-3 dan tugas E-4 juga dibaca dari sana.
+Akun F-1 dan proyek D-1 **tidak** disimpan di database E-5.
+Pada mode `mock`, data akun F-1, proyek D-1, baseline E-3,
+dan tugas E-4 dibaca dari `database/mocks/*.json`.
+Mode setiap layanan dapat diatur secara terpisah melalui
+konfigurasi integrasi (lihat `config/e5.php`).
 
 Semua ID fixture adalah UUID v7 tetap. Grup kedua menandai pemiliknya: `f101` akun F-1,
 `d101` proyek D-1, `e301` baseline E-3, `e401` tugas E-4, dan `1111` sampai `6666` data E-5.
@@ -75,15 +102,185 @@ Semua ID fixture adalah UUID v7 tetap. Grup kedua menandai pemiliknya: `f101` ak
 | `019a0000-f101-7000-8000-000000000091` | TW | …014, …016 |
 | `019a0000-f101-7000-8000-000000000092` | TW | …015 (nonaktif) |
 
+## Profil integrasi
+
+E-5 mendukung mode `mock` dan `live` untuk layanan F-1, D-1,
+E-3, dan E-4. `INTEGRATION_MODE` menentukan mode bawaan,
+sedangkan `F1_MODE`, `D1_MODE`, `E3_MODE`, dan `E4_MODE`
+dapat digunakan untuk mengatur setiap layanan secara terpisah.
+
+### Alokasi port lokal
+
+Jika seluruh layanan dijalankan pada satu laptop, gunakan
+alokasi port berikut untuk menghindari konflik.
+
+| Layanan | Fungsi | Port |
+|---|---|---|
+| E-5 | Pengawasan, rapat, risiko, dan perubahan | 8000 |
+| E-3 | Baseline dan target progres | 8001 |
+| E-4 | Tugas dan progres aktual | 8002 |
+| D-1 | Data proyek | 3000 |
+| F-1 | Identitas dan autentikasi | 4100 |
+
+### Profil mock
+
+Profil bawaan untuk pengembangan dan pengujian lokal tanpa
+menjalankan layanan pemasok.
+
+```env
+INTEGRATION_MODE=mock
+F1_MODE=mock
+D1_MODE=mock
+E3_MODE=mock
+E4_MODE=mock
+```
+
+Data dibaca dari fixture pada `database/mocks/`.
+
+### Profil live lokal
+
+Gunakan konfigurasi berikut pada `.env` apabila seluruh layanan
+pemasok tersedia secara lokal.
+
+```env
+INTEGRATION_MODE=live
+F1_MODE=live
+D1_MODE=live
+E3_MODE=live
+E4_MODE=live
+
+F1_BASE_URL=http://127.0.0.1:4100
+F1_JWT_SECRET=
+D1_BASE_URL=http://localhost:3000/api/v1
+E3_BASE_URL=http://localhost:8001/api/v1
+E4_BASE_URL=http://localhost:8002/api/v1
+
+E5_PROJECT_MEMBERS_FILE=storage/app/project_members.json
+UPSTREAM_TIMEOUT=3
+```
+
+Demo server F-1 menggunakan URL tanpa prefiks `/api/v1`.
+Sesuaikan URL dan prefiks setiap layanan dengan kontrak
+serta konfigurasi server pemasok yang digunakan.
+
+### Profil live dengan F-1 hosting
+
+Jika F-1 dijalankan pada hosting, gunakan konfigurasi profil
+live lokal dan sesuaikan variabel berikut:
+
+```env
+F1_BASE_URL=
+F1_JWT_SECRET=
+```
+
+Isi `F1_BASE_URL` dengan URL resmi hosting F-1 dan
+`F1_JWT_SECRET` dengan nilai yang disepakati bersama F-1.
+Layanan D-1, E-3, dan E-4 tetap dapat dijalankan secara lokal.
+
+### Variabel konfigurasi integrasi
+
+| Variabel | Kebutuhan | Keterangan |
+|---|---|---|
+| `F1_BASE_URL` | Wajib saat F-1 live | URL layanan identitas |
+| `F1_JWT_SECRET` | Wajib saat F-1 live | Harus sesuai dengan JWT_SECRET milik F-1 |
+| `F1_SERVICE_TOKEN` | Opsional | Token layanan F-1 jika tersedia |
+| `F1_ROLE_MAP` | Opsional | Pemetaan peran, bawaan PM:PM,TL:TL,TW:TW |
+| `D1_BASE_URL` | Wajib saat D-1 live | URL layanan proyek |
+| `D1_TOKEN` | Kondisional | Token D-1 jika token pengguna tidak dapat digunakan |
+| `D1_ACTIVE_STATUSES` | Opsional | Status aktif bawaan REGISTERED |
+| `E3_BASE_URL` | Wajib saat E-3 live | URL layanan baseline |
+| `E3_TOKEN` | Opsional | Token pengganti token pengguna untuk E-3 |
+| `E4_BASE_URL` | Wajib saat E-4 live | URL layanan tugas dan progres |
+| `E5_PROJECT_MEMBERS_FILE` | Kondisional | Sumber sementara anggota proyek jika D-1 belum menyediakannya |
+| `UPSTREAM_TIMEOUT` | Opsional | Batas waktu permintaan, bawaan 3 detik |
+
+Jika `D1_TOKEN` atau `E3_TOKEN` tidak diisi, E-5 meneruskan
+token pengguna kepada layanan terkait. E-4 menggunakan token
+pengguna yang sedang dilayani.
+
+#### Autentikasi pada mode campuran
+
+Pemilihan mode setiap layanan dapat dilakukan secara terpisah,
+tetapi kredensial yang digunakan harus tetap sesuai dengan
+persyaratan layanan pemasok.
+
+| Kombinasi | Ketentuan autentikasi |
+|---|---|
+| F-1 mock, D-1 live | Isi `D1_TOKEN` dengan token yang diterima D-1, seperti JWT F-1 atau token demo D-1 yang sah. |
+| F-1 mock, E-3 live | Isi `E3_TOKEN` dengan token yang sah dan memiliki izin membaca baseline E-3. |
+| F-1 mock, E-4 live | Token mock tidak memenuhi persyaratan JWT F-1 pada E-4. |
+| F-1 live, D-1 live | Gunakan JWT pengguna dari F-1 atau `D1_TOKEN` yang sesuai. |
+| F-1 live, E-3 live | Gunakan JWT pengguna yang memiliki izin atau `E3_TOKEN` yang sesuai. |
+| F-1 live, E-4 live | JWT pengguna dari F-1 diteruskan kepada E-4. |
+
+E-4 tidak memiliki konfigurasi token pengganti `E4_TOKEN`.
+Untuk integrasi dengan E-4 nyata, gunakan F-1 live agar
+token pengguna sesuai dengan kontrak autentikasi E-4.
+
+Kombinasi mode yang dapat dikonfigurasi belum tentu dapat
+digunakan tanpa kredensial dan data yang sesuai.
+
+Jika D-1 belum menyediakan daftar anggota proyek, gunakan
+`database/mocks/project_members.example.json` sebagai acuan
+untuk membuat `storage/app/project_members.json`.
+Pastikan ID proyek D-1 dan ID akun F-1 sesuai dengan data
+layanan yang digunakan.
+
+File anggota proyek yang tidak tersedia atau tidak memuat
+proyek terkait menyebabkan pengguna tidak dikenali sebagai
+anggota proyek.
+
+Simpan seluruh kredensial pada `.env`. Jangan memasukkan
+token atau JWT secret asli ke repository.
+
+Setelah mengubah mode integrasi, jalankan:
+
+```bash
+php artisan config:clear
+```
+
+Saat F-1 menggunakan mode live, gunakan Bearer token yang sah
+dari F-1 untuk mengakses API.
+
+Halaman `/dev-login` hanya tersedia ketika F-1 menggunakan
+mode mock. Halaman web E-5 belum mendukung autentikasi sesi
+F-1 live, sehingga pengujian integrasi live dilakukan melalui
+API menggunakan Bearer token yang sah.
+
+Konfigurasi profil live di atas merupakan panduan konfigurasi,
+bukan bukti keberhasilan pengujian seluruh layanan secara live.
+
+### Metadata sumber indikator
+
+Sejak kontrak OpenAPI v0.6.0, API-K05-08 menyertakan metadata
+`sources.target` dan `sources.actual` pada respons indikator.
+
+Metadata mencakup:
+
+- `service`: layanan pemasok E-3 atau E-4.
+- `mode`: mode integrasi mock atau live.
+- `fetchedAt`: waktu pembacaan nilai oleh E-5 dalam ISO 8601 UTC.
+
+`fetchedAt` bukan waktu terakhir data diperbarui oleh pemasok.
+Jika nilai target atau aktual tidak tersedia, nilai indikator
+tetap null dan metadata sumber tetap disertakan.
+
+Kegagalan layanan pemasok tidak boleh menghasilkan indikator
+parsial yang dianggap sebagai data lengkap. Gangguan pemasok
+dikembalikan sebagai HTTP 503 sesuai kontrak API.
+
+Contoh respons tersedia pada `examples/project-indicator.json`.
+
 ## Memanggil API
 
 Gunakan Postman, dengan `php artisan serve` berjalan:
 
 1. **Import** → `openapi.yaml` → *Postman Collection*. Semua endpoint dibuat, dengan
    `baseUrl` = `http://localhost:8000/api/v1`.
-2. Collection → **Authorization** → *Bearer Token* → `mock-019a0000-f101-7000-8000-000000000007`. Sampai F-1
-   merilis skema tokennya, token berbentuk `mock-<accountId>`. Ganti untuk bertindak
-   sebagai akun lain dari tabel di atas.
+2. Collection → **Authorization** → *Bearer Token*.
+   - Mode F-1 mock: gunakan `mock-019a0000-f101-7000-8000-000000000007`
+     atau akun mock lain dari tabel di atas.
+   - Mode F-1 live: gunakan JWT yang sah dari F-1.
 3. Kirim mis. *GET /me* atau *GET /projects/{projectId}/meetings* dengan `projectId` = `019a0000-d101-7000-8000-000000000014`.
 
 Import ulang setelah `openapi.yaml` berubah. Endpoint user story yang belum dibuat
@@ -91,27 +288,27 @@ mengembalikan `404 NOT_FOUND` sampai diimplementasikan.
 
 Respons dikembalikan tanpa pembungkus `data`. Setiap error berbentuk `{ "code", "message" }`.
 
-## Integrasi live (profil f1 dan d1)
+## Penanganan kegagalan layanan pemasok
 
-Bawaannya semua integrasi memakai mock. Cara menyalakan F-1/D-1/E-3 yang asli ada di
-[doc/INTEGRASI_LIVE.md](doc/INTEGRASI_LIVE.md). Endpoint detail D-1 (`GET /projects/{projectId}`)
-hanya menerima Bearer berupa **JWT F-1** atau **token demo D-1**. Pilih salah satu profil:
+Konfigurasi layanan live dan autentikasi dijelaskan pada bagian
+Profil integrasi. Panduan tambahan tersedia pada
+[doc/INTEGRASI_LIVE.md](doc/INTEGRASI_LIVE.md).
 
-| Profil | `.env` | Token yang dikirim E-5 ke D-1 |
-|---|---|---|
-| f1 + d1 | `F1_MODE=live`, `D1_MODE=live`, `D1_TOKEN=` (kosong) | JWT F-1 milik pengguna yang memanggil E-5, diteruskan apa adanya |
-| d1 saja (F-1 tetap mock) | `D1_MODE=live`, `D1_TOKEN=<token-demo-D-1>` | Token demo D-1 (minta nilainya ke tim D-1, jangan di-commit) |
+Endpoint detail D-1 menerima Bearer token berupa JWT F-1 atau
+token demo D-1 yang sah. Token mock atau token yang tidak valid
+akan ditolak oleh layanan D-1.
 
-```env
-D1_MODE=live
-D1_BASE_URL=http://localhost:3000/api/v1
-D1_TOKEN=<token-demo-D-1>   # kosongkan pada profil f1 + d1
-```
+Penolakan kredensial pemasok (HTTP 401/403) dikembalikan oleh
+E-5 sebagai HTTP 503 `UPSTREAM_UNAVAILABLE`, misalnya
+"Layanan D-1 menolak kredensial E-5", bukan 404 `PROJECT_NOT_FOUND`.
 
-Token lain (mis. `mock-...` atau nilai karangan) ditolak D-1 dengan 401. E-5 menjawabnya
-**503 `UPSTREAM_UNAVAILABLE` "Layanan D-1 menolak kredensial E-5"**, bukan 404 `PROJECT_NOT_FOUND`.
-Hal yang sama berlaku untuk 401/403 dari F-1 dan E-3. E-5 juga meneruskan `X-Request-Id` miliknya
-ke setiap pemasok, sehingga log pemasok (mis. `correlationId` D-1) bisa dicocokkan dengan log dan audit E-5.
+Ketentuan tersebut berlaku untuk layanan F-1, D-1, E-3, dan E-4
+ketika E-5 membaca data pemasok. Penolakan token pengguna saat
+proses autentikasi pengguna sendiri tetap menghasilkan HTTP 401.
+
+E-5 juga meneruskan `X-Request-Id` ke layanan pemasok agar log
+pemasok (misalnya `correlationId` pada D-1) dapat dicocokkan
+dengan log dan catatan audit E-5.
 
 ## Untuk D-3: API-K05-09
 
@@ -204,7 +401,7 @@ php artisan test
 Pengujian menggunakan SQLite in-memory sehingga tidak memerlukan
 database MySQL untuk menjalankan test suite.
 
-### Pemeriksaan kontrak OpenAPI v0.5.0
+### Pemeriksaan kontrak OpenAPI v0.6.0
 
 Validasi kontrak API dan pemeriksaan whitespace:
 

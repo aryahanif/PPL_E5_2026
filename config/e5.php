@@ -2,8 +2,6 @@
 
 return [
 
-    'version' => env('APP_VERSION', 'dev'),
-
     /*
     | How E-5 talks to other groups' services (PRD §9).
     | mock: read fixtures from database/mocks (default until the real APIs exist)

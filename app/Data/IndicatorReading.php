@@ -17,5 +17,6 @@ final class IndicatorReading
         public readonly ?float $actualProgress,
         public readonly float $tolerance,
         public readonly string $asOf,
+        public readonly array $sources,
     ) {}
 }

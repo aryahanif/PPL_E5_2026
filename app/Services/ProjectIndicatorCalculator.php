@@ -30,8 +30,23 @@ class ProjectIndicatorCalculator
         $tolerance = (float) config('e5.indicator.tolerance');
 
         $target = $this->baselines->targetProgress($projectId, $on);
-        $actual = $this->tasks->actualProgress($projectId);
+        $targetFetchedAt = now('UTC')->toIso8601ZuluString();
 
+        $actual = $this->tasks->actualProgress($projectId);
+        $actualFetchedAt = now('UTC')->toIso8601ZuluString();
+
+        $sources = [
+            'target' => [
+                'service' => 'E-3',
+                'mode' => config('e5.modes.e3'),
+                'fetchedAt' => $targetFetchedAt,
+            ],
+            'actual' => [
+                'service' => 'E-4',
+                'mode' => config('e5.modes.e4'),
+                'fetchedAt' => $actualFetchedAt,
+            ],
+        ];
         $indicator = null;
 
         if ($target !== null && $actual !== null) {
@@ -47,6 +62,7 @@ class ProjectIndicatorCalculator
             $actual === null ? null : round($actual, 1),
             $tolerance,
             $on->toDateString(),
+            $sources,
         );
     }
 }

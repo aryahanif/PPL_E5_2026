@@ -1,7 +1,7 @@
 openapi: 3.1.0
 info:
   title: E-5 Pengawasan, Rapat, Risiko, dan Perubahan
-  version: 0.5.0
+  version: 0.6.0
   summary: Weekly meetings, MoM, action items, and the risk/change data feed for D-3.
   description: |
     API of module E-5 (class 5-E) in the PT Anaheim Nimbus Universal ERP project.
@@ -953,6 +953,17 @@ paths:
         is the weighted average progress of the E-4 tasks. When either is not available yet
         (no target date reached, or no tasks), `indicator` is `null`.
 
+        Each progress value includes source metadata in `sources.target`
+        and `sources.actual`. The metadata identifies the supplying service,
+        its integration mode (`mock` or `live`), and the time E-5 obtained
+        the value from its directory (`fetchedAt`, ISO 8601 UTC).
+
+        `fetchedAt` is the reading time in E-5, not the supplier's last
+        update time or the original HTTP fetch time when memoization is used.
+        Metadata remains available when a directory returns a null value.
+
+        Upstream failures return HTTP 503 instead of a partial indicator.
+
         Access: PM of the project only. Inactive projects can still be read.
       responses:
         "200":
@@ -976,6 +987,18 @@ paths:
                     actualProgress: 40.0
                     tolerance: 0.0
                     asOf: "2026-10-25"
+                    sources:
+                      target:
+                        service: E-3
+                        mode: live
+                        fetchedAt: "2026-10-25T09:00:00Z"
+                      actual:
+                        service: E-4
+                        mode: live
+                        fetchedAt: "2026-10-25T09:00:01Z"
+                onTrack:
+                  summary: On-track indicator using mock sources
+                  externalValue: ./examples/project-indicator.json
         "401":
           $ref: "#/components/responses/Unauthorized"
         "403":
@@ -1320,10 +1343,13 @@ components:
         format: uuid
 
     X-E5-Version:
-      description: Versi aplikasi E-5 dari konfigurasi APP_VERSION.
+      description: |
+        Versi aplikasi E-5 dari APP_VERSION jika diisi,
+        atau dari Git secara otomatis. Jika versi Git
+        tidak dapat diperoleh, digunakan nilai bawaan dev.
       schema:
         type: string
-      example: dev
+      example: minggu-9-7-g787278d
 
   responses:
     BadRequest:
@@ -1413,9 +1439,18 @@ components:
             message: Terjadi kesalahan internal server
 
     UpstreamUnavailable:
-      description: >-
-        Layanan pemasok (F-1, D-1, E-3) pada mode live tidak dapat dihubungi, sedang bermasalah (5xx)
-        atau menolak kredensial E-5 (401/403). Pesan menyebut layanannya,
+      description: |
+        Layanan pemasok F-1, D-1, E-3, atau E-4 pada mode live
+        tidak dapat dihubungi, mengalami gangguan (5xx),
+        menolak kredensial E-5 (401/403), atau memberikan
+        respons yang tidak sesuai kontrak.
+
+        Kode UPSTREAM_UNAVAILABLE digunakan ketika layanan
+        pemasok tidak dapat dihubungi, mengalami gangguan,
+        atau menolak kredensial E-5. Kode UPSTREAM_INVALID_RESPONSE
+        digunakan ketika respons pemasok tidak sesuai kontrak.
+
+        Pesan menyebut layanan pemasok yang bermasalah,
         mis. "Layanan D-1 menolak kredensial E-5".
       headers:
         X-Request-Id:
@@ -2159,9 +2194,51 @@ components:
       type: string
       enum: [ON_TRACK, DELAYED]
 
+    IndicatorSource:
+      type: object
+      required: [service, mode, fetchedAt]
+      properties:
+        service:
+          type: string
+          enum: [E-3, E-4]
+          description: Service supplying the progress value.
+        mode:
+          type: string
+          enum: [mock, live]
+          description: Integration mode used to obtain the value.
+          example: live
+        fetchedAt:
+          type: string
+          format: date-time
+          description: |
+            Time when E-5 obtained the value from its directory,
+            in ISO 8601 UTC. This is not the supplier's last update time.
+          example: "2026-09-20T09:00:00Z"
+
+    IndicatorSources:
+      type: object
+      required: [target, actual]
+      properties:
+        target:
+          allOf:
+            - $ref: "#/components/schemas/IndicatorSource"
+            - type: object
+              properties:
+                service:
+                  const: E-3
+          description: Source metadata for targetProgress.
+        actual:
+          allOf:
+            - $ref: "#/components/schemas/IndicatorSource"
+            - type: object
+              properties:
+                service:
+                  const: E-4
+          description: Source metadata for actualProgress.
+
     ProjectIndicator:
       type: object
-      required: [projectId, indicator, targetProgress, actualProgress, tolerance, asOf]
+      required: [projectId, indicator, targetProgress, actualProgress, tolerance, asOf, sources]
       properties:
         projectId:
           type: string
@@ -2193,6 +2270,8 @@ components:
           format: date
           description: Date (WIB) the target was read for.
           example: "2026-10-25"
+        sources:
+          $ref: "#/components/schemas/IndicatorSources"
 
     ControlData:
       type: object

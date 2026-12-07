@@ -15,7 +15,53 @@ return [
 
     'name' => env('APP_NAME', 'Laravel'),
 
-    'version' => env('APP_VERSION', 'dev'),
+    'version' => (function () {
+        $version = trim((string) env('APP_VERSION', ''));
+
+        if ($version !== '') {
+            return $version;
+        }
+
+        try {
+            $process = new \Symfony\Component\Process\Process(
+                ['git', 'describe', '--tags', '--always'],
+                base_path()
+            );
+
+            $process->setTimeout(2);
+            $process->run();
+
+            if ($process->isSuccessful()) {
+                $version = trim($process->getOutput());
+
+                if ($version !== '' && strlen($version) <= 50) {
+                    return $version;
+                }
+
+                if (strlen($version) > 50) {
+                    $process = new \Symfony\Component\Process\Process(
+                        ['git', 'rev-parse', '--short=12', 'HEAD'],
+                        base_path()
+                    );
+
+                    $process->setTimeout(2);
+                    $process->run();
+
+                    if ($process->isSuccessful()) {
+                        $version = trim($process->getOutput());
+
+                        if ($version !== '' && strlen($version) <= 50) {
+                            return $version;
+                        }
+                    }
+                }
+            }
+        } catch (\Throwable) {
+            // Git may be unavailable in the deployment environment.
+        }
+
+        return 'dev';
+    })(),
 
     /*
     |--------------------------------------------------------------------------
