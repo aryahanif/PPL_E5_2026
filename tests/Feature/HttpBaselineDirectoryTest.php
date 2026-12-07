@@ -29,6 +29,8 @@ class HttpBaselineDirectoryTest extends TestCase
 
     private const TIMELINE_ITEM = '01924b1e-7f32-7b01-8c01-333333333333';
 
+    private const DELIVERABLE_ITEM = '01924b1e-7f32-7b01-8c01-222222222222';
+
     // Seeded data (mock F-1 / D-1 stay mock): a PENDING_ANALYSIS CR of project 14, and its TL.
     private const SEEDED_PROJECT = '019a0000-d101-7000-8000-000000000014';
 
@@ -100,6 +102,19 @@ class HttpBaselineDirectoryTest extends TestCase
         ];
     }
 
+    /** E-3 v0.4.1/v0.5.0 answer after a baseline is approved: scope, deliverable and timeline items. */
+    private function withDeliverable(string $projectId = self::A): array
+    {
+        $body = $this->full($projectId);
+        $body['baselineItems'] = [
+            ['baselineItemId' => self::SCOPE_ITEM, 'name' => 'Modul Registrasi & Rekam Medis Pasien', 'type' => 'SCOPE'],
+            ['baselineItemId' => self::DELIVERABLE_ITEM, 'name' => 'Dokumen Spesifikasi Kebutuhan', 'type' => 'DELIVERABLE'],
+            ['baselineItemId' => self::TIMELINE_ITEM, 'name' => 'Fase Desain & Persiapan Lingkungan', 'type' => 'TIMELINE'],
+        ];
+
+        return $body;
+    }
+
     private function thrown(callable $call): ApiException
     {
         try {
@@ -135,6 +150,23 @@ class HttpBaselineDirectoryTest extends TestCase
 
         $this->assertSame('Fase Desain & Persiapan Lingkungan', $this->directory()->find(self::A, self::TIMELINE_ITEM)->name);
         $this->assertNull($this->directory()->find(self::A, '01924b1e-7f32-7b01-8c01-999999999999'));
+    }
+
+    public function test_scope_deliverable_and_timeline_items_are_all_accepted(): void
+    {
+        $this->fakeE3(Http::response($this->withDeliverable()));
+        $this->asCaller();
+        $dir = $this->directory();
+
+        $items = $dir->forProject(self::A);
+
+        $this->assertSame(['SCOPE', 'DELIVERABLE', 'TIMELINE'], array_map(fn ($i) => $i->type, $items));
+        $this->assertSame([self::SCOPE_ITEM, self::DELIVERABLE_ITEM, self::TIMELINE_ITEM], array_map(fn ($i) => $i->baselineItemId, $items));
+
+        $deliverable = $dir->find(self::A, self::DELIVERABLE_ITEM);
+        $this->assertSame('DELIVERABLE', $deliverable->type);
+        $this->assertSame('Dokumen Spesifikasi Kebutuhan', $deliverable->name);
+        $this->assertSame(1, $deliverable->baselineVersion);
     }
 
     public function test_target_progress_is_the_last_target_on_or_before_the_date(): void
@@ -235,6 +267,13 @@ class HttpBaselineDirectoryTest extends TestCase
             'no projectId' => Http::response(['baselineItems' => []]),
             'items not a list' => Http::response(['baselineItems' => 'x'] + $this->full()),
             'unknown type' => Http::response(['baselineItems' => [['baselineItemId' => 'x', 'name' => 'n', 'type' => 'BUDGET']]] + $this->full()),
+            'type FOO next to a deliverable' => Http::response(['baselineItems' => [
+                ['baselineItemId' => self::DELIVERABLE_ITEM, 'name' => 'n', 'type' => 'DELIVERABLE'],
+                ['baselineItemId' => 'x', 'name' => 'n', 'type' => 'FOO'],
+            ]] + $this->full()),
+            'type null' => Http::response(['baselineItems' => [['baselineItemId' => 'x', 'name' => 'n', 'type' => null]]] + $this->full()),
+            'type number' => Http::response(['baselineItems' => [['baselineItemId' => 'x', 'name' => 'n', 'type' => 1]]] + $this->full()),
+            'type lowercase' => Http::response(['baselineItems' => [['baselineItemId' => 'x', 'name' => 'n', 'type' => 'deliverable']]] + $this->full()),
             'no targets' => Http::response(array_diff_key($this->full(), ['targetProgress' => true])),
             'bad target date' => Http::response(['targetProgress' => [['date' => '20/10/2026', 'progress' => 15]]] + $this->full()),
             'version not int' => Http::response(['baselineVersion' => 'v1'] + $this->full()),
@@ -322,6 +361,44 @@ class HttpBaselineDirectoryTest extends TestCase
         Http::assertSent(fn (Request $request) => str_ends_with($request->url(), '/projects/'.self::SEEDED_PROJECT.'/planning-references'));
     }
 
+    public function test_scope_cr_analysis_in_live_mode_accepts_a_deliverable_item(): void
+    {
+        // The seeded pending CR is a SCOPE change; the item type does not have to match it.
+        $body = $this->withDeliverable(self::SEEDED_PROJECT);
+        $body['baselineVersion'] = 2;
+        $this->fakeE3(Http::response($body));
+
+        $this->withToken('mock-'.self::TL)
+            ->patchJson('/api/v1/change-requests/'.self::PENDING_CR.'/analysis', [
+                'impact' => 'Dokumen spesifikasi perlu bab autentikasi baru',
+                'baselineItemId' => self::DELIVERABLE_ITEM,
+                'affectedTaskIds' => [],
+            ])
+            ->assertOk()
+            ->assertJsonPath('changeType', 'SCOPE')
+            ->assertJsonPath('status', 'ANALYZED')
+            ->assertJsonPath('baselineItemId', self::DELIVERABLE_ITEM);
+
+        $cr = ChangeRequest::find(self::PENDING_CR);
+        $this->assertSame('ANALYZED', $cr->status->value);
+        $this->assertSame(self::DELIVERABLE_ITEM, $cr->baseline_item_id);
+        $this->assertSame(2, $cr->baseline_version);
+        $this->assertSame('01938a2e-5c1b-7d44-9f0a-2b6c8e1d4a77', $cr->baseline_id);
+    }
+
+    public function test_project_indicator_in_live_mode_with_a_deliverable_item_is_200(): void
+    {
+        $this->travelTo('2026-11-05 09:00:00');
+        $this->fakeE3(Http::response($this->withDeliverable(self::SEEDED_PROJECT)));
+
+        $this->withToken('mock-'.self::PM)
+            ->getJson('/api/v1/projects/'.self::SEEDED_PROJECT.'/indicator')
+            ->assertOk()
+            ->assertJsonPath('projectId', self::SEEDED_PROJECT)
+            ->assertJsonPath('targetProgress', 60)
+            ->assertJsonPath('sources.target.mode', 'live');
+    }
+
     public function test_cr_analysis_in_live_mode_with_an_unknown_baseline_item_is_400(): void
     {
         $this->fakeE3(Http::response($this->full(self::SEEDED_PROJECT)));
@@ -399,6 +476,17 @@ class HttpBaselineDirectoryTest extends TestCase
             ->assertSee('value="'.self::SCOPE_ITEM.'"', false)
             ->assertSee('value="'.self::TIMELINE_ITEM.'"', false)
             ->assertSee('Fase Desain &amp; Persiapan Lingkungan', false);
+    }
+
+    public function test_tl_sees_a_deliverable_item_among_the_baseline_choices(): void
+    {
+        $this->fakeE3(Http::response($this->withDeliverable(self::SEEDED_PROJECT)));
+        $this->post('/dev-login', ['accountId' => self::TL]);
+
+        $this->get('/change-requests/'.self::PENDING_CR)
+            ->assertOk()
+            ->assertSee('value="'.self::DELIVERABLE_ITEM.'"', false)
+            ->assertSee('Dokumen Spesifikasi Kebutuhan (DELIVERABLE)', false);
     }
 
     public function test_the_page_only_absorbs_a_503_from_e3(): void

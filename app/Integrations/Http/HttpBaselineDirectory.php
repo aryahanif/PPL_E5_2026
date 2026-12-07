@@ -11,10 +11,13 @@ use Illuminate\Http\Client\Response;
 
 /**
  * Real E-3 client: GET /projects/{projectId}/planning-references (operationId getPlanningReferences),
- * E-3 contract v0.4.1.
+ * E-3 contract v0.4.1 / v0.5.0.
  *
  * - Used fields: projectId, baselineId, baselineVersion, baselineItems (baselineItemId, name, type)
  *   and targetProgress (date, progress). approvedAt and planId are ignored.
+ * - BaselineItem.type is SCOPE, DELIVERABLE or TIMELINE (E-3 builds the items from its scope,
+ *   deliverable and timeline matrix when a baseline is approved). Any other type is a 503
+ *   UPSTREAM_INVALID_RESPONSE. The item type is not matched against a CR's changeType.
  * - One call per project per request (memo); the adapter is bound scoped, so the memo dies with the request.
  * - Credential: E3_TOKEN if configured, otherwise the F-1 token of the user being served. A refused
  *   credential (401/403) is a 503 UPSTREAM_UNAVAILABLE (UpstreamCall), never "no baseline": E-3 gives
@@ -24,7 +27,7 @@ use Illuminate\Http\Client\Response;
  */
 class HttpBaselineDirectory implements BaselineDirectory
 {
-    private const TYPES = ['SCOPE', 'TIMELINE'];
+    private const TYPES = ['SCOPE', 'DELIVERABLE', 'TIMELINE'];
 
     /** @var array<string, array{items: list<BaselineItem>, targets: list<array{date: string, progress: float}>}> */
     private array $memo = [];
