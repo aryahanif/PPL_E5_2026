@@ -117,45 +117,17 @@ class ChangeRequestPageController extends Controller
 
         $canAnalyze = $changeRequest->status === ChangeRequestStatus::PENDING_ANALYSIS && Gate::allows('analyze', $changeRequest);
         [$baseline, $baselineUnavailable] = $this->storedBaseline($changeRequest, $project->projectId);
-        $baselineItems = [];
-        $baselineItemsUnavailable = false;
-
-        if ($canAnalyze) {
-            try {
-                $baselineItems = $this->baselines->forProject($project->projectId);
-            } catch (ApiException $e) {
-                if ($e->status !== 503) {
-                    throw $e;
-                }
-
-                $baselineItemsUnavailable = true;
-            }
-        }
-
-        $tasksUnavailable = false;
-
-        try {
-            $projectTasks = collect($this->tasks->forProject($project->projectId))->keyBy('taskId');
-        } catch (ApiException $e) {
-            if ($e->status !== 503) {
-                throw $e;
-            }
-
-            $projectTasks = collect();
-            $tasksUnavailable = true;
-        }
 
         return view('change-requests.show', [
             'project' => $project,
             'item' => $changeRequest,
             'history' => $history,
             'people' => collect($this->identity->all())->keyBy('accountId'),
-            'baselineItems' => $baselineItems,
-            'baselineItemsUnavailable' => $baselineItemsUnavailable,
+            // Only the analysis form needs the choices, so only a user who may analyze asks E-3 for them.
+            'baselineItems' => $canAnalyze ? $this->baselines->forProject($project->projectId) : [],
             'baseline' => $baseline,
             'baselineUnavailable' => $baselineUnavailable,
-            'projectTasks' => $projectTasks,
-            'tasksUnavailable' => $tasksUnavailable,
+            'projectTasks' => collect($this->tasks->forProject($project->projectId))->keyBy('taskId'),
             'canAnalyze' => $canAnalyze,
             'canDecide' => $changeRequest->status === ChangeRequestStatus::ANALYZED && Gate::allows('decide', $changeRequest),
         ]);

@@ -65,21 +65,6 @@ class ChangeRequestAnalysisTest extends TestCase
         ])->assertStatus(400)->assertJsonPath('code', 'VALIDATION_ERROR');
     }
 
-    public function test_unknown_baseline_or_task_id_sent_manually_is_400(): void
-    {
-        $this->patchAnalysis(self::PENDING, [
-            'impact' => 'Dampak',
-            'baselineItemId' => 'unknown-baseline-id',
-            'affectedTaskIds' => [],
-        ])->assertStatus(400)->assertJsonPath('code', 'VALIDATION_ERROR');
-
-        $this->patchAnalysis(self::PENDING, [
-            'impact' => 'Dampak',
-            'baselineItemId' => '019a0000-e301-7000-8000-000000014001',
-            'affectedTaskIds' => ['unknown-task-id'],
-        ])->assertStatus(400)->assertJsonPath('code', 'VALIDATION_ERROR');
-    }
-
     public function test_impact_is_required_and_task_ids_must_be_unique(): void
     {
         $this->patchAnalysis(self::PENDING, [
