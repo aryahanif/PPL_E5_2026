@@ -118,16 +118,45 @@ class ChangeRequestPageController extends Controller
         $canAnalyze = $changeRequest->status === ChangeRequestStatus::PENDING_ANALYSIS && Gate::allows('analyze', $changeRequest);
         [$baseline, $baselineUnavailable] = $this->storedBaseline($changeRequest, $project->projectId);
 
+        $baselineItems = collect();
+        $baselineChoicesUnavailable = false;
+        if ($canAnalyze) {
+            try {
+                $baselineItems = collect($this->baselines->forProject($project->projectId));
+            } catch (ApiException $e) {
+                if ($e->status !== 503) {
+                    throw $e;
+                }
+
+                $baselineChoicesUnavailable = true;
+            }
+        }
+
+        $projectTasks = collect();
+        $taskChoicesUnavailable = false;
+        try {
+            $projectTasks = collect($this->tasks->forProject($project->projectId))->keyBy('taskId');
+        } catch (ApiException $e) {
+            if ($e->status !== 503) {
+                throw $e;
+            }
+
+            $taskChoicesUnavailable = true;
+        }
+
         return view('change-requests.show', [
             'project' => $project,
             'item' => $changeRequest,
             'history' => $history,
             'people' => collect($this->identity->all())->keyBy('accountId'),
             // Only the analysis form needs the choices, so only a user who may analyze asks E-3 for them.
-            'baselineItems' => $canAnalyze ? $this->baselines->forProject($project->projectId) : [],
+            'baselineItems' => $baselineItems,
+            'baselineChoicesUnavailable' => $baselineChoicesUnavailable,
             'baseline' => $baseline,
             'baselineUnavailable' => $baselineUnavailable,
-            'projectTasks' => collect($this->tasks->forProject($project->projectId))->keyBy('taskId'),
+            'projectTasks' => $projectTasks,
+            'taskChoicesUnavailable' => $taskChoicesUnavailable,
+            'analysisChoicesUnavailable' => $canAnalyze && ($baselineChoicesUnavailable || $taskChoicesUnavailable),
             'canAnalyze' => $canAnalyze,
             'canDecide' => $changeRequest->status === ChangeRequestStatus::ANALYZED && Gate::allows('decide', $changeRequest),
         ]);

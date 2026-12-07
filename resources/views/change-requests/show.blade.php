@@ -112,6 +112,13 @@
 
                     <div class="card-title" style="margin-bottom:16px"><span class="step">02</span><h2>Analisis Dampak</h2></div>
 
+                    @if ($baselineChoicesUnavailable)
+                        <div class="alert danger"><x-icon name="alert" /> Pilihan baseline dari E-3 tidak tersedia. Analisis tidak dapat disimpan sampai sumber tersedia.</div>
+                    @endif
+                    @if ($taskChoicesUnavailable)
+                        <div class="alert danger"><x-icon name="alert" /> Daftar tugas dari E-4 tidak tersedia. Analisis tidak dapat disimpan sampai sumber tersedia.</div>
+                    @endif
+
                     <div class="field @error('impact') invalid @enderror">
                         <label for="impact">Dampak <span class="req">*</span></label>
                         <textarea id="impact" name="impact" rows="3" placeholder="Dampak ke ruang lingkup, jadwal, dan tugas">{{ old('impact') }}</textarea>
@@ -120,35 +127,43 @@
 
                     <div class="field @error('baselineItemId') invalid @enderror">
                         <label for="baselineItemId">Baseline (E-3) @if ($needsBaseline)<span class="req">*</span>@endif</label>
-                        <select id="baselineItemId" name="baselineItemId">
+                        <select id="baselineItemId" name="baselineItemId" @if ($needsBaseline) required @endif>
                             <option value="">Tidak ada</option>
                             @foreach ($baselineItems as $baselineItem)
-                                <option value="{{ $baselineItem->baselineItemId }}" @selected(old('baselineItemId') === $baselineItem->baselineItemId)>{{ $baselineItem->baselineItemId }} · {{ $baselineItem->name }} ({{ $baselineItem->type }})</option>
+                                <option value="{{ $baselineItem->baselineItemId }}" @selected(old('baselineItemId') === $baselineItem->baselineItemId)>{{ $baselineItem->baselineItemId }} · {{ $baselineItem->name }} ({{ $baselineItem->type }}) · versi {{ $baselineItem->baselineVersion ?? '—' }}</option>
                             @endforeach
                         </select>
                         @if ($needsBaseline)
                             <div class="hint">Wajib untuk perubahan ruang lingkup atau jadwal.</div>
                         @endif
+                        <div class="hint">Pilihan dari E-3 ({{ config('e5.modes.e3') }}).</div>
+                        @if (! $baselineChoicesUnavailable && $baselineItems->isEmpty())
+                            <div class="hint">Tidak ada pilihan baseline dari E-3 untuk proyek ini.</div>
+                        @endif
                         @error('baselineItemId') <div class="field-error"><x-icon name="alert" size="14" /> {{ $message }}</div> @enderror
                     </div>
 
                     <fieldset class="field @error('affectedTaskIds.*') invalid @enderror">
-                        <legend>Task terdampak (E-4)</legend>
+                        <legend>Task terdampak (E-4 · {{ config('e5.modes.e4') }})</legend>
                         <div class="choices">
-                            @foreach ($projectTasks as $task)
-                                <label class="choice">
-                                    <input type="checkbox" name="affectedTaskIds[]" value="{{ $task->taskId }}" @checked(in_array($task->taskId, old('affectedTaskIds', []), true))>
-                                    <span>{{ $task->title }}<br><span class="muted" style="font-size:12px">{{ $task->taskId }} · progres {{ (int) $task->progress }}%</span></span>
-                                    <span class="tick"><x-icon name="check" size="14" /></span>
-                                </label>
-                            @endforeach
+                            @forelse ($projectTasks as $task)
+                                    <label class="choice">
+                                        <input type="checkbox" name="affectedTaskIds[]" value="{{ $task->taskId }}" @checked(in_array($task->taskId, old('affectedTaskIds', []), true))>
+                                        <span>{{ $task->title }}<br><span class="muted" style="font-size:12px">{{ $task->taskId }} · progres {{ (int) $task->progress }}%</span></span>
+                                        <span class="tick"><x-icon name="check" size="14" /></span>
+                                    </label>
+                            @empty
+                                @if (! $taskChoicesUnavailable)
+                                    <p class="hint">Tidak ada tugas dari E-4 untuk proyek ini.</p>
+                                @endif
+                            @endforelse
                         </div>
                         @error('affectedTaskIds.*') <div class="field-error"><x-icon name="alert" size="14" /> {{ $message }}</div> @enderror
                     </fieldset>
 
                     <div class="card-foot">
                         <button type="button" onclick="location.href='/projects/{{ $project->projectId }}/change-requests'">Batal</button>
-                        <button type="submit" class="primary"><x-icon name="check" size="16" /> Simpan Analisis</button>
+                        <button type="submit" class="primary" @disabled($analysisChoicesUnavailable || ($needsBaseline && $baselineItems->isEmpty()))><x-icon name="check" size="16" /> Simpan Analisis</button>
                     </div>
                 </form>
             @elseif ($item->status->value === 'PENDING_ANALYSIS')

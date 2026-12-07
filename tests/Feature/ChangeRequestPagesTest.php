@@ -5,6 +5,7 @@ namespace Tests\Feature;
 use App\Models\ChangeRequest;
 use App\Models\StatusHistory;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Http;
 use Tests\TestCase;
 
 /** Change request pages (UI-K05-05). Seed: one RECORDED adjustment and one formal SCOPE CR in PENDING_ANALYSIS. */
@@ -145,7 +146,12 @@ class ChangeRequestPagesTest extends TestCase
     {
         $this->login('019a0000-f101-7000-8000-000000000042');
 
-        $this->get('/change-requests/'.self::PENDING)->assertOk()->assertSee('Simpan Analisis');
+        $this->get('/change-requests/'.self::PENDING)->assertOk()
+            ->assertSee('Simpan Analisis')
+            ->assertSee('Pilihan dari E-3 (mock)')
+            ->assertSee('019a0000-e301-7000-8000-000000014001 · Modul autentikasi (SCOPE) · versi 1')
+            ->assertSee('Task terdampak (E-4 · mock)')
+            ->assertSee('Implementasi login');
 
         $this->patch('/change-requests/'.self::PENDING.'/analysis', [
             'impact' => 'Tambah 3 hari pada modul autentikasi',
@@ -157,6 +163,89 @@ class ChangeRequestPagesTest extends TestCase
         $this->assertSame('ANALYZED', $item->status->value);
         $this->assertSame(['019a0000-e401-7000-8000-000000014001'], $item->affectedTasks->pluck('task_id')->all());
         $this->assertDatabaseHas('status_histories', ['entity_id' => self::PENDING, 'from_status' => 'PENDING_ANALYSIS', 'to_status' => 'ANALYZED']);
+    }
+
+    public function test_analysis_choices_are_loaded_from_live_e3_and_e4(): void
+    {
+        config([
+            'e5.modes.e3' => 'live',
+            'e5.modes.e4' => 'live',
+            'e5.live.e3.base_url' => 'http://e3.test/api/v1',
+            'e5.live.e4.base_url' => 'http://e4.test/api/v1',
+        ]);
+        Http::preventStrayRequests();
+        Http::fake([
+            'e3.test/api/v1/projects/*/planning-references' => Http::response([
+                'projectId' => self::PROJECT,
+                'baselineId' => 'baseline-live-v3',
+                'baselineVersion' => 3,
+                'baselineItems' => [
+                    ['baselineItemId' => 'baseline-item-live', 'name' => 'Scope live', 'type' => 'SCOPE'],
+                ],
+                'targetProgress' => [],
+            ]),
+            'e4.test/api/v1/projects/*/tasks*' => Http::response([
+                'data' => [
+                    [
+                        'taskId' => 'task-live',
+                        'projectId' => self::PROJECT,
+                        'title' => 'Task live dari E-4',
+                        'estimatedManHours' => 5,
+                        'status' => 'IN_PROGRESS',
+                    ],
+                ],
+                'meta' => [
+                    'projectId' => self::PROJECT,
+                    'total' => 1,
+                    'page' => 1,
+                    'limit' => 100,
+                ],
+            ]),
+        ]);
+
+        $this->login('019a0000-f101-7000-8000-000000000042');
+
+        $this->get('/change-requests/'.self::PENDING)->assertOk()
+            ->assertSee('Pilihan dari E-3 (live)')
+            ->assertSee('baseline-item-live · Scope live (SCOPE) · versi 3')
+            ->assertSee('Task terdampak (E-4 · live)')
+            ->assertSee('Task live dari E-4');
+    }
+
+    public function test_analysis_form_disables_submission_when_e3_is_unavailable(): void
+    {
+        config([
+            'e5.modes.e3' => 'live',
+            'e5.live.e3.base_url' => 'http://e3.test/api/v1',
+        ]);
+        Http::preventStrayRequests();
+        Http::fake([
+            'e3.test/api/v1/projects/*/planning-references' => Http::response([], 503),
+        ]);
+        $this->login('019a0000-f101-7000-8000-000000000042');
+
+        $this->get('/change-requests/'.self::PENDING)->assertOk()
+            ->assertSee('Pilihan baseline dari E-3 tidak tersedia')
+            ->assertSee('Analisis tidak dapat disimpan sampai sumber tersedia')
+            ->assertSee('disabled', false);
+    }
+
+    public function test_analysis_form_disables_submission_when_e4_is_unavailable(): void
+    {
+        config([
+            'e5.modes.e4' => 'live',
+            'e5.live.e4.base_url' => 'http://e4.test/api/v1',
+        ]);
+        Http::preventStrayRequests();
+        Http::fake([
+            'e4.test/api/v1/projects/*/tasks*' => Http::response([], 503),
+        ]);
+        $this->login('019a0000-f101-7000-8000-000000000042');
+
+        $this->get('/change-requests/'.self::PENDING)->assertOk()
+            ->assertSee('Daftar tugas dari E-4 tidak tersedia')
+            ->assertSee('Analisis tidak dapat disimpan sampai sumber tersedia')
+            ->assertSee('disabled', false);
     }
 
     public function test_scope_cr_without_baseline_is_rejected(): void
