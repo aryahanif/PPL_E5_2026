@@ -17,6 +17,7 @@ class ProjectIndicatorResource extends JsonResource
             'actualProgress' => $this->actualProgress,
             'tolerance' => $this->tolerance,
             'asOf' => $this->asOf,
+            'sources' => $this->sources,
         ];
     }
 }

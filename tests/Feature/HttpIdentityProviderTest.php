@@ -124,13 +124,35 @@ class HttpIdentityProviderTest extends TestCase
         $this->assertNull($this->provider()->find('acc-tl'), 'TL is not in this map');
     }
 
-    public function test_f1_refusing_the_credential_gives_null_not_an_error(): void
+    public function test_f1_refusing_the_credential_while_reading_data_is_a_503(): void
+    {
+        $this->useLiveIdentity(serviceToken: 'service-token');
+
+        foreach ([401, 403] as $status) {
+            $this->fakeHttp(['f1.test/*' => Http::response(['code' => 'INVALID_TOKEN', 'message' => 'x'], $status)]);
+            $this->resetAdapters();
+
+            try {
+                $this->provider()->find('acc-pm');
+                $this->fail("Expected ApiException for {$status}");
+            } catch (ApiException $e) {
+                $this->assertSame(503, $e->status);
+                $this->assertSame('UPSTREAM_UNAVAILABLE', $e->errorCode);
+                $this->assertSame('Layanan F-1 menolak kredensial E-5', $e->getMessage());
+            }
+        }
+    }
+
+    public function test_f1_refusing_the_token_being_authenticated_is_null_not_a_503(): void
     {
         $this->useLiveIdentity();
-        $this->fakeHttp(['f1.test/*' => Http::response(['code' => 'INVALID_TOKEN', 'message' => 'x'], 401)]);
-        $this->asCaller();
 
-        $this->assertNull($this->provider()->find('acc-pm'));
+        foreach ([401, 403] as $status) {
+            $this->fakeHttp(['f1.test/*' => Http::response(['code' => 'INVALID_TOKEN', 'message' => 'x'], $status)]);
+            $this->resetAdapters();
+
+            $this->assertNull($this->provider()->resolve('acc-pm', 'users-own-token'), (string) $status);
+        }
     }
 
     public function test_f1_down_is_a_503_not_a_missing_account(): void

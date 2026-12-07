@@ -47,7 +47,7 @@ class ProjectIndicatorCalculatorTest extends TestCase
         {
             public function __construct(private ?float $actual) {}
 
-            public function find(string $taskId): ?Task
+            public function find(string $projectId, string $taskId): ?Task
             {
                 return null;
             }

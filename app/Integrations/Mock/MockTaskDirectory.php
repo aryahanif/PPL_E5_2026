@@ -26,9 +26,13 @@ class MockTaskDirectory implements TaskDirectory
         }
     }
 
-    public function find(string $taskId): ?Task
+    public function find(string $projectId, string $taskId): ?Task
     {
-        return $this->tasks[$taskId] ?? null;
+        $task = $this->tasks[$taskId] ?? null;
+
+        return $task && $task->projectId === $projectId
+            ? $task
+            : null;
     }
 
     public function forProject(string $projectId): array

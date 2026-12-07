@@ -19,6 +19,11 @@ D1_BASE_URL=http://localhost:3000/api/v1
 E5_PROJECT_MEMBERS_FILE=storage/app/project_members.json   # format: database/mocks/project_members.example.json
 ```
 
+Token untuk D-1 (endpoint detail hanya menerima JWT F-1 atau token demo D-1):
+- **Profil f1 + d1**: `F1_MODE=live`, `D1_TOKEN` dikosongkan. JWT F-1 pengguna diteruskan ke D-1.
+- **Profil d1 tanpa F-1 live**: `D1_TOKEN=<token-demo-D-1>` (minta ke tim D-1; jangan di-commit). Token
+  karangan seperti `uji-e5` ditolak D-1 (401) dan E-5 menjawab 503 `UPSTREAM_UNAVAILABLE`.
+
 `F1_ROLE_MAP` tidak perlu diisi: F-1 v0.5.0 sudah punya peran PM, TL, dan TW, sehingga peta bawaan
 (`PM:PM,TL:TL,TW:TW`) cukup. Pilihan lain (`F1_SERVICE_TOKEN`, `D1_TOKEN`, `D1_ACTIVE_STATUSES`,
 `UPSTREAM_TIMEOUT`) ada di `.env.example`. Nilai wajib yang kosong membuat aplikasi gagal saat pemakaian
@@ -36,11 +41,17 @@ pertama dengan nama variabelnya.
 - Token `mock-<id>` ditolak (401) dan `/dev-login` menjadi 404 saat F-1 live. **Halaman web belum bisa
   dipakai saat F-1 live** (butuh halaman login F-1).
 - F-1 mati atau 5xx: 503 `UPSTREAM_UNAVAILABLE`, bukan "akun tidak ditemukan".
+- F-1 menolak kredensial (401/403) dibedakan menurut tujuannya:
+  - **Autentikasi**: F-1 menolak JWT milik pengguna itu sendiri (mis. sudah dicabut). Pengguna dianggap
+    belum login: 401 `UNAUTHORIZED`.
+  - **Membaca data akun** (peserta, PIC, daftar anggota) dengan token pengguna atau `F1_SERVICE_TOKEN`:
+    503 `UPSTREAM_UNAVAILABLE` "Layanan F-1 menolak kredensial E-5", bukan "akun tidak ditemukan".
 
 **D-1** (`HttpProjectDirectory`)
 - `GET /projects/{projectId}` **wajib Bearer token** (D-1 memeriksa keberadaannya). E-5 mengirim `D1_TOKEN`
   bila diisi; bila kosong, token F-1 milik pengguna yang sedang dilayani diteruskan. D-1 menolak
-  kredensial (401/403): 503 `UPSTREAM_REJECTED`, bukan "proyek tidak ada".
+  kredensial (401/403): 503 `UPSTREAM_UNAVAILABLE` "Layanan D-1 menolak kredensial E-5", bukan
+  404 `PROJECT_NOT_FOUND`. Hanya 400 dan 404 dari D-1 yang berarti "proyek tidak ada".
 - **Aktif** = field `active` dari D-1 (REGISTERED = true). Bila jawaban tidak memuat `active`, status dibandingkan
   dengan `D1_ACTIVE_STATUSES` (bawaan REGISTERED). Bila keduanya berbeda, `active` dari D-1 yang dipakai.
 - **Anggota** = `memberAccountIds` dari D-1 bila jawaban memuatnya (permintaan T-D1-02; belum ada di D-1).
@@ -50,6 +61,13 @@ pertama dengan nama variabelnya.
   Isi baris mentah (termasuk `indicativeValue` dan `auditLogs`) tidak disimpan.
 - Hanya UUID yang dikenali. ID lain (kode kanonis `202601`) dijawab 400 oleh D-1 dan menjadi "tidak ditemukan".
 - D-1 mati atau 5xx: 503 `UPSTREAM_UNAVAILABLE`. Jawaban tak terduga: 503 `UPSTREAM_INVALID_RESPONSE`.
+
+**Semua pemasok** (`UpstreamCall`)
+- Tidak dapat dihubungi, 5xx, atau 401/403: 503 `UPSTREAM_UNAVAILABLE` dengan pesan yang menyebut
+  layanannya (F-1, D-1, E-3). Pengecualian satu-satunya adalah autentikasi F-1 di atas.
+- Header `X-Request-Id` permintaan E-5 ikut dikirim ke pemasok (tidak dikirim dari console/job).
+  Nilai yang sama ada di header respons E-5, di log E-5 (`requestId`), dan di audit, sehingga log pemasok
+  (mis. `correlationId` D-1) bisa dicocokkan.
 
 ## 3. Anggota proyek (belum ada sumber resmi)
 

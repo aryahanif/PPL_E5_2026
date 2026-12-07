@@ -49,11 +49,22 @@ class MockDirectoriesTest extends TestCase
     {
         $dir = app(TaskDirectory::class);
 
-        $this->assertSame(2.0, $dir->find('019a0000-e401-7000-8000-000000014001')->weight);
-        $this->assertNull($dir->find('019a0000-e401-7000-8000-000000999999'));
+        $this->assertSame(2.0, $dir->find('019a0000-d101-7000-8000-000000000014', '019a0000-e401-7000-8000-000000014001')->weight);
+        $this->assertNull($dir->find('019a0000-d101-7000-8000-000000000014', '019a0000-e401-7000-8000-000000999999'));
         $this->assertCount(3, $dir->forProject('019a0000-d101-7000-8000-000000000016'));
         $this->assertSame([], $dir->forProject('019a0000-d101-7000-8000-000000000999'));
     }
+
+    public function test_task_find_is_scoped_to_the_project(): void
+    {
+        $dir = app(TaskDirectory::class);
+
+        $this->assertNull($dir->find(
+            '019a0000-d101-7000-8000-000000000016',
+            '019a0000-e401-7000-8000-000000014001',
+        ));
+    }
+
 
     public function test_014_is_on_track_and_016_is_delayed(): void
     {
