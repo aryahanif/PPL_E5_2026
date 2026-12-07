@@ -91,6 +91,28 @@ mengembalikan `404 NOT_FOUND` sampai diimplementasikan.
 
 Respons dikembalikan tanpa pembungkus `data`. Setiap error berbentuk `{ "code", "message" }`.
 
+## Integrasi live (profil f1 dan d1)
+
+Bawaannya semua integrasi memakai mock. Cara menyalakan F-1/D-1/E-3 yang asli ada di
+[doc/INTEGRASI_LIVE.md](doc/INTEGRASI_LIVE.md). Endpoint detail D-1 (`GET /projects/{projectId}`)
+hanya menerima Bearer berupa **JWT F-1** atau **token demo D-1**. Pilih salah satu profil:
+
+| Profil | `.env` | Token yang dikirim E-5 ke D-1 |
+|---|---|---|
+| f1 + d1 | `F1_MODE=live`, `D1_MODE=live`, `D1_TOKEN=` (kosong) | JWT F-1 milik pengguna yang memanggil E-5, diteruskan apa adanya |
+| d1 saja (F-1 tetap mock) | `D1_MODE=live`, `D1_TOKEN=<token-demo-D-1>` | Token demo D-1 (minta nilainya ke tim D-1, jangan di-commit) |
+
+```env
+D1_MODE=live
+D1_BASE_URL=http://localhost:3000/api/v1
+D1_TOKEN=<token-demo-D-1>   # kosongkan pada profil f1 + d1
+```
+
+Token lain (mis. `mock-...` atau nilai karangan) ditolak D-1 dengan 401. E-5 menjawabnya
+**503 `UPSTREAM_UNAVAILABLE` "Layanan D-1 menolak kredensial E-5"**, bukan 404 `PROJECT_NOT_FOUND`.
+Hal yang sama berlaku untuk 401/403 dari F-1 dan E-3. E-5 juga meneruskan `X-Request-Id` miliknya
+ke setiap pemasok, sehingga log pemasok (mis. `correlationId` D-1) bisa dicocokkan dengan log dan audit E-5.
+
 ## Untuk D-3: API-K05-09
 
 `GET /api/v1/projects/{projectId}/control-data?periodStart=YYYY-MM-DD&periodEnd=YYYY-MM-DD`

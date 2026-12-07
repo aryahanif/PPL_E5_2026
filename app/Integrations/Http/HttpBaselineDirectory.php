@@ -17,7 +17,8 @@ use Illuminate\Http\Client\Response;
  *   and targetProgress (date, progress). approvedAt and planId are ignored.
  * - One call per project per request (memo); the adapter is bound scoped, so the memo dies with the request.
  * - Credential: E3_TOKEN if configured, otherwise the F-1 token of the user being served. A refused
- *   credential (401/403) is a 503, never "no baseline": E-3 gives plan.read to PM and TL only.
+ *   credential (401/403) is a 503 UPSTREAM_UNAVAILABLE (UpstreamCall), never "no baseline": E-3 gives
+ *   plan.read to PM and TL only.
  * - 400 INVALID_PROJECT_ID_FORMAT, 404 PROJECT_NOT_FOUND, or an answer about another project: no data.
  * - No approved baseline yet: E-3 answers 200 with nulls and empty lists, which is also no data.
  */
@@ -163,14 +164,10 @@ class HttpBaselineDirectory implements BaselineDirectory
         throw new ApiException(503, 'UPSTREAM_INVALID_RESPONSE', 'Jawaban E-3 tidak sesuai kontrak');
     }
 
-    /** One GET to E-3. Network failure and 5xx are 503 (UpstreamCall); a refused credential is too. */
+    /** One GET to E-3. Network failure, 5xx and a refused credential are 503 (UpstreamCall). */
     private function get(string $path): Response
     {
         $response = UpstreamCall::get('E-3', rtrim($this->baseUrl, '/').$path, [], $this->token ?: ($this->currentToken)() ?: null, $this->timeout);
-
-        if (in_array($response->status(), [401, 403], true)) {
-            throw new ApiException(503, 'UPSTREAM_REJECTED', 'Layanan E-3 menolak kredensial E-5');
-        }
 
         if (! $response->successful() && ! in_array($response->status(), [400, 404], true)) {
             $this->invalid();
