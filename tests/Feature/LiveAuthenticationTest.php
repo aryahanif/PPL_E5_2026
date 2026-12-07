@@ -133,7 +133,28 @@ class LiveAuthenticationTest extends TestCase
         ]);
 
         $this->me($this->jwt())->assertStatus(503)
-            ->assertExactJson(['code' => 'UPSTREAM_REJECTED', 'message' => 'Layanan D-1 menolak kredensial E-5']);
+            ->assertExactJson(['code' => 'UPSTREAM_UNAVAILABLE', 'message' => 'Layanan D-1 menolak kredensial E-5']);
+    }
+
+    public function test_f1_refusing_the_users_own_token_is_401_not_503(): void
+    {
+        // The JWT passes the local check, but F-1 no longer accepts it (e.g. revoked after logout).
+        $this->fakeHttp(['f1.test/*' => Http::response(['code' => 'INVALID_TOKEN', 'message' => 'x'], 401)]);
+
+        $this->me($this->jwt())->assertStatus(401)
+            ->assertExactJson(['code' => 'UNAUTHORIZED', 'message' => 'Token tidak ada atau tidak sah']);
+    }
+
+    public function test_the_request_id_is_forwarded_to_f1_and_d1(): void
+    {
+        $requestId = '550e8400-e29b-41d4-a716-446655440000';
+
+        $this->app['auth']->forgetGuards();
+        $this->withHeader('X-Request-Id', $requestId)->withToken($this->jwt())->getJson('/api/v1/me')
+            ->assertOk()->assertHeader('X-Request-Id', $requestId);
+
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'f1.test/identity/accounts/acc-pm') && $r->header('X-Request-Id') === [$requestId]);
+        Http::assertSent(fn ($r) => str_contains($r->url(), 'd1.test/api/v1/projects/'.self::PROJECT) && $r->header('X-Request-Id') === [$requestId]);
     }
 
     public function test_dev_login_is_closed_in_live_mode(): void

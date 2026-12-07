@@ -1413,7 +1413,10 @@ components:
             message: Terjadi kesalahan internal server
 
     UpstreamUnavailable:
-      description: Layanan F-1 atau D-1 tidak tersedia pada mode live.
+      description: >-
+        Layanan pemasok (F-1, D-1, E-3) pada mode live tidak dapat dihubungi, sedang bermasalah (5xx)
+        atau menolak kredensial E-5 (401/403). Pesan menyebut layanannya,
+        mis. "Layanan D-1 menolak kredensial E-5".
       headers:
         X-Request-Id:
           $ref: "#/components/headers/X-Request-Id"
