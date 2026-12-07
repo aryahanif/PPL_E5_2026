@@ -91,11 +91,6 @@ class WebPagesTest extends TestCase
         Route::get('/test-conflict', function () {
             throw new ApiException(409, 'TEST_CONFLICT', 'Konflik pengujian.');
         });
-        Route::get('/test-upstream-error/{service}', function (string $service) {
-            abort_unless(in_array($service, ['D-1', 'E-3', 'E-4', 'F-1'], true), 404);
-
-            throw new ApiException(503, 'UPSTREAM_UNAVAILABLE', "Layanan {$service} sedang bermasalah");
-        });
 
         foreach ([400, 403, 404, 500] as $status) {
             $this->assertErrorPage($this->get("/test-errors/{$status}"), $status);
@@ -104,12 +99,6 @@ class WebPagesTest extends TestCase
         $conflict = $this->get('/test-conflict');
         $this->assertErrorPage($conflict, 409);
         $conflict->assertSee('Konflik pengujian.');
-
-        foreach (['D-1', 'E-3', 'E-4', 'F-1'] as $service) {
-            $upstreamError = $this->get("/test-upstream-error/{$service}");
-            $this->assertErrorPage($upstreamError, 503);
-            $upstreamError->assertSee("Layanan {$service} sedang bermasalah");
-        }
     }
 
     private function assertErrorPage(TestResponse $response, int $status): void

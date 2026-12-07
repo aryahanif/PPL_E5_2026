@@ -17,7 +17,5 @@ final class IndicatorReading
         public readonly ?float $actualProgress,
         public readonly float $tolerance,
         public readonly string $asOf,
-        public readonly bool $targetUnavailable = false,
-        public readonly bool $actualUnavailable = false,
     ) {}
 }
