@@ -1,0 +1,1337 @@
+{
+  "info": {
+    "_postman_id": "ba8a7507-ef82-45a5-89f3-2149a15327a1",
+    "name": "E-5 Minggu 10: uji integrasi INT-01 sampai INT-08",
+    "description": "Variabel: version (diambil dari X-E5-Version), requestId (UUID baru per permintaan, dikirim sebagai X-Request-Id). Folder dapat dijalankan sendiri: newman run ... --folder \"INT-01 D-1 ke E5\".",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "exec": [
+          "const wib = (d) => new Date(d.getTime() + 7*3600*1000).toISOString().slice(0,10);",
+          "pm.collectionVariables.set('periodStart', wib(new Date(Date.now() - 7*24*3600*1000)));",
+          "pm.collectionVariables.set('periodEnd', wib(new Date()));"
+        ]
+      }
+    }
+  ],
+  "item": [
+    {
+      "name": "00 Login F-1",
+      "description": "Mengambil JWT F-1. Kata sandi diisi di environment (jangan di-commit). Akun PM di seed F-1 berstatus inactive; butuh akun PM aktif dari F-1.",
+      "item": [
+        {
+          "name": "Login F-1 (PM)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('pmToken', j.accessToken);",
+                  "pm.collectionVariables.set('pmId', j.accountId || (j.account && j.account.accountId));",
+                  "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{f1}}/auth/login",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrUsername\": \"{{pmUser}}\",\n  \"password\": \"{{pmPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login F-1 (TL)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('tlToken', j.accessToken);",
+                  "pm.collectionVariables.set('tlId', j.accountId || (j.account && j.account.accountId));",
+                  "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{f1}}/auth/login",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrUsername\": \"{{tlUser}}\",\n  \"password\": \"{{tlPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login F-1 (TW)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('twToken', j.accessToken);",
+                  "pm.collectionVariables.set('twId', j.accountId || (j.account && j.account.accountId));",
+                  "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{f1}}/auth/login",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrUsername\": \"{{twUser}}\",\n  \"password\": \"{{twPassword}}\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login F-1 (EMPLOYEE)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('employeeToken', j.accessToken);",
+                  "pm.collectionVariables.set('employeeId', j.accountId || (j.account && j.account.accountId));",
+                  "pm.test('token F-1 diterima', () => pm.expect(j.accessToken).to.be.a('string'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{f1}}/auth/login",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"emailOrUsername\": \"{{employeeUser}}\",\n  \"password\": \"{{employeePassword}}\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT-01 D-1 ke E5",
+      "description": "Butuh: akun PM aktif F-1; PM dan TL/TW tercatat sebagai anggota proyek (juga proyek DRAFT untuk INT-01e); E5 meneruskan X-Request-Id ke D-1 (belum ada di dev).",
+      "item": [
+        {
+          "name": "INT-01a D-1 langsung: proyek aktif",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT01a] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('projectId sama', () => pm.expect(j.projectId).to.eql(pm.variables.get('projectId')));",
+                  "pm.test('status REGISTERED', () => pm.expect(j.status).to.eql('REGISTERED'));",
+                  "pm.test('active true', () => pm.expect(j.active).to.eql(true));",
+                  "pm.test('D-1 mengembalikan X-Correlation-Id = requestId yang dikirim', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql(pm.variables.get('requestId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{d1}}/projects/{{projectId}}",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-01b E5: /me memuat proyek D-1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('role PM', () => pm.expect(j.role).to.eql('PM'));",
+                  "pm.test('projectIds memuat proyek D-1', () => pm.expect(j.projectIds).to.include(pm.variables.get('projectId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/me",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-01c E5: PM menjadwalkan rapat",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT01c] requestId=' + rid);",
+                  "pm.collectionVariables.set('scheduledAt', new Date(Date.now() + 2*24*3600*1000).toISOString().slice(0,19) + 'Z');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 201', () => pm.response.to.have.status(201));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('status SCHEDULED', () => pm.expect(j.status).to.eql('SCHEDULED'));",
+                  "pm.collectionVariables.set('meetingId', j.meetingId);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectId}}/meetings",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Rapat uji integrasi INT-01\",\n  \"scheduledAt\": \"{{scheduledAt}}\",\n  \"participants\": [\n    {\n      \"participantType\": \"INTERNAL\",\n      \"accountId\": \"{{tlId}}\"\n    },\n    {\n      \"participantType\": \"INTERNAL\",\n      \"accountId\": \"{{twId}}\"\n    },\n    {\n      \"participantType\": \"CLIENT\",\n      \"displayName\": \"Pak Klien\"\n    }\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "INT-01d E5: rapat terbaca ulang",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('rapat baru ada di daftar', () => pm.expect(pm.response.json().map(m => m.meetingId)).to.include(pm.variables.get('meetingId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectId}}/meetings",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-01e E5: proyek DRAFT di D-1 ditolak",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 409', () => pm.response.to.have.status(409));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('code PROJECT_INACTIVE', () => pm.expect(pm.response.json().code).to.eql('PROJECT_INACTIVE'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectDraft}}/meetings",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Tidak boleh\",\n  \"scheduledAt\": \"{{scheduledAt}}\",\n  \"participants\": [\n    {\n      \"participantType\": \"CLIENT\",\n      \"displayName\": \"X\"\n    }\n  ]\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT-06 ID tidak dikenal",
+      "description": "INT-06b memakai CR PENDING_ANALYSIS (jalankan sebelum INT-02b).",
+      "item": [
+        {
+          "name": "INT-06a E5: proyek tidak ada di D-1",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT06a] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 404', () => pm.response.to.have.status(404));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('code PROJECT_NOT_FOUND', () => pm.expect(pm.response.json().code).to.eql('PROJECT_NOT_FOUND'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{unknownProject}}/meetings",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-06b E5: baselineItemId tidak dikenal E-3",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT06b] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 400', () => pm.response.to.have.status(400));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('code VALIDATION_ERROR', () => pm.expect(pm.response.json().code).to.eql('VALIDATION_ERROR'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tlToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/change-requests/{{crId}}/analysis",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"impact\": \"Uji ID tidak dikenal\",\n  \"baselineItemId\": \"019a0000-e301-7000-8000-00000000dead\",\n  \"affectedTaskIds\": []\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT-02 E-3 ke E5",
+      "description": "Menunggu adapter E-3 live (isu #71). crId = CR berstatus PENDING_ANALYSIS pada proyek yang sama.",
+      "item": [
+        {
+          "name": "INT-02a E-3 langsung: planning-references (TL)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT02a] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = (pm.response.json().data || pm.response.json());",
+                  "pm.test('ada baselineId dan baselineVersion', () => { pm.expect(j.baselineId).to.exist; pm.expect(j.baselineVersion).to.exist; });",
+                  "const item = (j.baselineItems || []).find(i => i.type === 'SCOPE') || (j.baselineItems || [])[0];",
+                  "pm.test('ada baselineItem', () => pm.expect(item).to.exist);",
+                  "pm.collectionVariables.set('baselineItemId', item.baselineItemId);",
+                  "pm.collectionVariables.set('baselineVersion', j.baselineVersion);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tlToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e3}}/projects/{{projectId}}/planning-references",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-02b E5: TL menganalisis CR memakai baselineItemId E-3",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT02b] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('status ANALYZED', () => pm.expect(j.status).to.eql('ANALYZED'));",
+                  "pm.test('baselineItemId sama dengan E-3', () => pm.expect(j.baselineItemId).to.eql(pm.variables.get('baselineItemId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{tlToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/change-requests/{{crId}}/analysis",
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"impact\": \"Dampak jadwal rendah\",\n  \"baselineItemId\": \"{{baselineItemId}}\",\n  \"affectedTaskIds\": []\n}"
+            }
+          }
+        },
+        {
+          "name": "INT-02c E5: change-log memuat rujukan baseline",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const cr = pm.response.json().find(c => c.changeRequestId === pm.variables.get('crId'));",
+                  "pm.test('CR ada di change-log', () => pm.expect(cr).to.exist);",
+                  "pm.test('baselineItemId tersimpan', () => pm.expect(cr.baselineItemId).to.eql(pm.variables.get('baselineItemId')));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectId}}/change-log",
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT-03 E-4 ke E5",
+      "description": "Menunggu adapter E-4 live (isu #72) dan endpoint E-4 untuk menyelesaikan tugas.",
+      "item": [
+        {
+          "name": "INT-03a E5: indikator sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT03a] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('actualSebelum', j.actualProgress);",
+                  "pm.collectionVariables.set('indikatorSebelum', j.indicator);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectId}}/indicator",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-03b E-4 langsung: progres sebelum",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json().data;",
+                  "pm.collectionVariables.set('progresE4Sebelum', j.progressPercentage);",
+                  "pm.test('progressPercentage ada', () => pm.expect(j.progressPercentage).to.be.a('number'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e4}}/projects/{{projectId}}/deliverable-progress",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-03c E-4 langsung: daftar tugas (pilih satu untuk diselesaikan)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e4}}/projects/{{projectId}}/tasks",
+            "description": "LANGKAH MANUAL: selesaikan satu tugas di E-4 lewat endpoint/halaman E-4 yang disepakati (konfirmasi E-4), lalu lanjut ke INT-03d."
+          }
+        },
+        {
+          "name": "INT-03d E5: indikator sesudah",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT03d] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('progres aktual berubah', () => pm.expect(j.actualProgress).to.not.eql(Number(pm.variables.get('actualSebelum'))));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectId}}/indicator",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-03e E-4 langsung: progres sesudah (cocokkan dengan E5)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "const e4 = pm.response.json().data.progressPercentage;",
+                  "pm.collectionVariables.set('progresE4Sesudah', e4);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e4}}/projects/{{projectId}}/deliverable-progress",
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT-04 E5 ke D-3",
+      "description": "Sisi D-3 (konsumsi dan tampilan laporan) dijalankan oleh D-3; catat respons D-3 pada kartu. control-data tidak memuat daftar MoM.",
+      "item": [
+        {
+          "name": "INT-04a E5: control-data periode",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT04a] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('riwayat ada', () => { pm.expect(j.riskIssues).to.be.an('array'); pm.expect(j.changeLog).to.be.an('array'); });",
+                  "pm.collectionVariables.set('jumlahRisiko', j.riskIssues.length);",
+                  "pm.collectionVariables.set('jumlahChangeLog', j.changeLog.length);"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectId}}/control-data?periodStart={{periodStart}}&periodEnd={{periodEnd}}",
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT-05 token dan peran",
+      "description": "",
+      "item": [
+        {
+          "name": "INT-05a E5: akun EMPLOYEE ditolak",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT05a] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 401', () => pm.response.to.have.status(401));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('code UNAUTHORIZED', () => pm.expect(pm.response.json().code).to.eql('UNAUTHORIZED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{employeeToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/me",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-05b E5: TW membaca audit ditolak",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT05b] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 403', () => pm.response.to.have.status(403));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('code FORBIDDEN', () => pm.expect(pm.response.json().code).to.eql('FORBIDDEN'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{twToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectId}}/audit-events",
+            "description": ""
+          }
+        },
+        {
+          "name": "INT-05c E-3 langsung: TW ditolak plan.read",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT05c] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 403', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{twToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e3}}/projects/{{projectId}}/planning-references",
+            "description": "Bukti provider. Sisi E5 (data tidak tersedia, bukan baseline kosong) menunggu isu #71."
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT-07 layanan mati (manual)",
+      "description": "Matikan layanan sebelum menjalankan folder ini; rekam durasi dan log.",
+      "item": [
+        {
+          "name": "INT-07a E5 saat D-1 dimatikan",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT07a] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                  "pm.test('menyebut D-1', () => pm.expect(j.message).to.include('D-1'));",
+                  "pm.test('jawaban dalam batas waktu 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/me",
+            "description": "LANGKAH MANUAL: matikan D-1, lalu jalankan folder ini."
+          }
+        },
+        {
+          "name": "INT-07b E5 saat E-3/E-4 dimatikan",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT07b] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 503', () => pm.response.to.have.status(503));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "const j = pm.response.json();",
+                  "pm.test('code UPSTREAM_UNAVAILABLE', () => pm.expect(j.code).to.eql('UPSTREAM_UNAVAILABLE'));",
+                  "pm.test('pesan menyebut E-3 atau E-4 (bukan D-1)', () => pm.expect(j.message).to.match(/E-3|E-4/));",
+                  "pm.test('dalam 3 detik (+toleransi)', () => pm.expect(pm.response.responseTime).to.be.below(3500));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/projects/{{projectId}}/indicator",
+            "description": "Menunggu adapter E-3/E-4 (isu #71, #72). LANGKAH MANUAL: D-1 harus HIDUP, matikan hanya E-3 atau E-4."
+          }
+        }
+      ]
+    },
+    {
+      "name": "INT-08 (opsional) keputusan CR ke E-3/E-4",
+      "description": "Opsional; bergantung pada API revisi baseline E-3 dan API perubahan aktif E-4.",
+      "item": [
+        {
+          "name": "INT-08a E5: PM memutuskan CR",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const rid = pm.variables.replaceIn('{{$guid}}');",
+                  "pm.collectionVariables.set('requestId', rid);",
+                  "pm.request.headers.upsert({ key: 'X-Request-Id', value: rid });",
+                  "console.log('[INT08a] requestId=' + rid);"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Status HTTP 200', () => pm.response.to.have.status(200));",
+                  "",
+                  "pm.test('X-Request-Id respons E5 sama dengan yang dikirim', () =>",
+                  "  pm.expect(pm.response.headers.get('X-Request-Id')).to.eql(pm.variables.get('requestId')));",
+                  "if (pm.response.headers.get('X-E5-Version')) pm.collectionVariables.set('version', pm.response.headers.get('X-E5-Version'));",
+                  "pm.test('X-E5-Version tercatat', () => pm.expect(pm.response.headers.get('X-E5-Version')).to.be.a('string').that.is.not.empty);",
+                  "pm.test('status APPROVED', () => pm.expect(pm.response.json().status).to.eql('APPROVED'));"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{pmToken}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{e5}}/change-requests/{{crId}}/decision",
+            "description": "Sisi E-3 (versi baseline naik) dan E-4 (dampak tugas) belum punya kontrak penerapan; konfirmasi E-3/E-4.",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"decision\": \"APPROVED\",\n  \"decisionNote\": \"Disetujui untuk uji integrasi\"\n}"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
