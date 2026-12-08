@@ -1,0 +1,20 @@
+{
+    "projectId": "019a0000-d101-7000-8000-000000000014",
+    "indicator": "ON_TRACK",
+    "targetProgress": 45.0,
+    "actualProgress": 48.0,
+    "tolerance": 0.0,
+    "asOf": "2026-09-20",
+    "sources": {
+        "target": {
+            "service": "E-3",
+            "mode": "mock",
+            "fetchedAt": "2026-09-20T09:00:00Z"
+        },
+        "actual": {
+            "service": "E-4",
+            "mode": "mock",
+            "fetchedAt": "2026-09-20T09:00:00Z"
+        }
+    }
+}

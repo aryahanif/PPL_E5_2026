@@ -14,6 +14,7 @@ use App\Integrations\Http\Hs256Verifier;
 use App\Integrations\Http\HttpBaselineDirectory;
 use App\Integrations\Http\HttpIdentityProvider;
 use App\Integrations\Http\HttpProjectDirectory;
+use App\Integrations\Http\HttpTaskDirectory;
 use App\Integrations\Mock\MockBaselineDirectory;
 use App\Integrations\Mock\MockIdentityProvider;
 use App\Integrations\Mock\MockProjectDirectory;
@@ -80,10 +81,15 @@ class AppServiceProvider extends ServiceProvider
             };
         });
 
-        $this->app->singleton(TaskDirectory::class, function () {
+        $this->app->scoped(TaskDirectory::class, function ($app) {
             return match (config('e5.modes.e4')) {
                 'mock' => new MockTaskDirectory(config('e5.mocks.tasks')),
-                default => throw new RuntimeException('E4_MODE=live is not implemented yet (needs E-4 API).'),
+                'live' => new HttpTaskDirectory(
+                    $this->required('e5.live.e4.base_url', 'E4_BASE_URL'),
+                    config('e5.live.timeout'),
+                    fn () => $app->bound('request') ? $app['request']->bearerToken() : null,
+                ),
+                default => throw new RuntimeException('E4_MODE must be mock or live.'),
             };
         });
     }

@@ -113,7 +113,7 @@ class ChangeRequestStatusService
         }
 
         foreach ($taskIds as $index => $taskId) {
-            $task = $this->tasks->find($taskId);
+            $task = $this->tasks->find($changeRequest->project_id, $taskId);
 
             if (! $task || $task->projectId !== $changeRequest->project_id) {
                 throw ValidationException::withMessages(["affectedTaskIds.{$index}" => 'Task tidak ditemukan untuk proyek ini']);

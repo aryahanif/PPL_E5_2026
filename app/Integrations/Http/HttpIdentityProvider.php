@@ -19,6 +19,11 @@ use Illuminate\Support\Facades\Log;
  *   (EMPLOYEE, SPECIALIST, ...) gives null. F-1 has no TL/TW role yet, see doc/INTEGRASI_LIVE.md.
  * - Credentials: the caller's own bearer token (F-1 accepts any valid token for any account),
  *   otherwise the optional service token. With neither, nothing is sent and null is returned.
+ * - F-1 refusing the credential (401/403) means two different things:
+ *   - find(): E-5 reads account data with a token F-1 should accept. A refusal is a failing
+ *     dependency: 503 UPSTREAM_UNAVAILABLE (UpstreamCall), never "account not found".
+ *   - resolve() with the token being authenticated: F-1 refuses the user's own token (e.g. revoked
+ *     after logout). That user is not logged in: null, which the guard turns into 401 UNAUTHORIZED.
  */
 class HttpIdentityProvider implements IdentityProvider
 {
@@ -58,6 +63,8 @@ class HttpIdentityProvider implements IdentityProvider
             return $this->memo[$accountId];
         }
 
+        // An explicit token is the user's own credential under test: F-1 refusing it is "not logged in".
+        $authenticating = $token !== null;
         $token ??= ($this->currentToken)() ?: $this->serviceToken;
 
         if (! $token) {
@@ -66,14 +73,14 @@ class HttpIdentityProvider implements IdentityProvider
             return null;
         }
 
-        $response = UpstreamCall::get('F-1', rtrim($this->baseUrl, '/').'/identity/accounts/'.rawurlencode($accountId), [], $token, $this->timeout);
+        $response = UpstreamCall::get('F-1', rtrim($this->baseUrl, '/').'/identity/accounts/'.rawurlencode($accountId), [], $token, $this->timeout, passRefusal: $authenticating);
 
         if ($response->status() === 404 || $response->status() === 400) {
             return $this->memo[$accountId] = null;
         }
 
         if ($response->status() === 401 || $response->status() === 403) {
-            Log::warning("F-1 refused the credential while looking up account {$accountId} ({$response->status()}).");
+            Log::warning("F-1 refused the token being authenticated for account {$accountId} ({$response->status()}).");
 
             return null;
         }
