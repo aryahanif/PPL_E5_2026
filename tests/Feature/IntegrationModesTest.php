@@ -10,9 +10,11 @@ use App\Integrations\Http\BearerTokenAuthenticator;
 use App\Integrations\Http\HttpBaselineDirectory;
 use App\Integrations\Http\HttpIdentityProvider;
 use App\Integrations\Http\HttpProjectDirectory;
+use App\Integrations\Http\HttpTaskDirectory;
 use App\Integrations\Mock\MockBaselineDirectory;
 use App\Integrations\Mock\MockIdentityProvider;
 use App\Integrations\Mock\MockProjectDirectory;
+use App\Integrations\Mock\MockTaskDirectory;
 use RuntimeException;
 use Tests\Support\LiveIntegration;
 use Tests\TestCase;
@@ -97,12 +99,41 @@ class IntegrationModesTest extends TestCase
         $this->app->make(BaselineDirectory::class);
     }
 
-    public function test_e4_live_is_still_not_implemented(): void
+    public function test_tasks_are_mock_by_default(): void
     {
-        config(['e5.modes.e4' => 'live']);
+        $this->assertInstanceOf(
+            MockTaskDirectory::class,
+            $this->app->make(TaskDirectory::class)
+        );
+    }
+
+    public function test_e4_can_go_live(): void
+    {
+        config([
+            'e5.modes.e4' => 'live',
+            'e5.live.e4.base_url' => 'http://e4.test/api/v1',
+        ]);
+
         $this->app->forgetInstance(TaskDirectory::class);
 
-        $this->expectExceptionMessage('E4_MODE=live is not implemented yet');
+        $this->assertInstanceOf(
+            HttpTaskDirectory::class,
+            $this->app->make(TaskDirectory::class)
+        );
+    }
+
+    public function test_live_without_an_e4_base_url_fails(): void
+    {
+        config([
+            'e5.modes.e4' => 'live',
+            'e5.live.e4.base_url' => '',
+        ]);
+
+        $this->app->forgetInstance(TaskDirectory::class);
+
+        $this->expectException(RuntimeException::class);
+        $this->expectExceptionMessage('E4_BASE_URL');
+
         $this->app->make(TaskDirectory::class);
     }
 }

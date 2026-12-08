@@ -7,6 +7,7 @@ use App\Exceptions\ApiException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Http\Client\Request;
 use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Str;
 use Tests\Support\LiveIntegration;
 use Tests\TestCase;
 
@@ -18,6 +19,9 @@ class HttpProjectDirectoryTest extends TestCase
     private const A = '01924b1e-7f32-7a81-9b12-45e8a1234567';
 
     private const B = '01924b1e-7f32-7a81-9b12-45e8a1234002';
+
+    // Mock F-1 account (F-1 stays mock in the endpoint tests, like the d1 profile).
+    private const MOCK_PM = '019a0000-f101-7000-8000-000000000007';
 
     private function directory(): ProjectDirectory
     {
@@ -198,7 +202,75 @@ class HttpProjectDirectoryTest extends TestCase
         $e = $this->thrown(fn () => $this->directory()->find(self::A));
 
         $this->assertSame(503, $e->status);
-        $this->assertSame('UPSTREAM_REJECTED', $e->errorCode);
+        $this->assertSame('UPSTREAM_UNAVAILABLE', $e->errorCode);
+        $this->assertSame('Layanan D-1 menolak kredensial E-5', $e->getMessage());
+    }
+
+    public function test_d1_401_and_403_are_503_naming_d1_not_a_missing_project(): void
+    {
+        $this->useLiveProjects([]);
+        $this->asCaller('uji-e5');
+
+        foreach ([401 => 'UNAUTHORIZED', 403 => 'FORBIDDEN'] as $status => $code) {
+            $this->fakeHttp(['d1.test/*' => Http::response(['code' => $code, 'message' => 'Akses ditolak', 'details' => []], $status)]);
+            $this->resetAdapters();
+
+            $e = $this->thrown(fn () => $this->directory()->find(self::A));
+
+            $this->assertSame(503, $e->status, (string) $status);
+            $this->assertSame('UPSTREAM_UNAVAILABLE', $e->errorCode, (string) $status);
+            $this->assertSame('Layanan D-1 menolak kredensial E-5', $e->getMessage());
+        }
+    }
+
+    public function test_d1_400_and_404_are_still_not_found(): void
+    {
+        $this->useLiveProjects([]);
+        $this->asCaller();
+
+        foreach ([400 => 'INVALID_PROJECT_ID_FORMAT', 404 => 'PROJECT_NOT_FOUND'] as $status => $code) {
+            $this->fakeHttp(['d1.test/*' => Http::response(['code' => $code, 'message' => 'x', 'details' => []], $status)]);
+            $this->resetAdapters();
+
+            $this->assertNull($this->directory()->find(self::A), (string) $status);
+        }
+    }
+
+    /** AC1 automated: d1 profile with a token D-1 does not accept (D1_TOKEN=uji-e5). */
+    public function test_meetings_endpoint_is_503_not_404_when_d1_refuses_the_token(): void
+    {
+        $this->useLiveProjects([self::A => [self::MOCK_PM]]);
+        config(['e5.live.d1.token' => 'uji-e5']);
+        $this->resetAdapters();
+        $this->fakeHttp(['d1.test/*' => Http::response(['code' => 'UNAUTHORIZED', 'message' => 'Akses ditolak', 'details' => []], 401)]);
+
+        $response = $this->withToken('mock-'.self::MOCK_PM)->getJson('/api/v1/projects/'.self::A.'/meetings');
+
+        $response->assertStatus(503)
+            ->assertExactJson(['code' => 'UPSTREAM_UNAVAILABLE', 'message' => 'Layanan D-1 menolak kredensial E-5']);
+
+        $requestId = $response->headers->get('X-Request-Id');
+        $this->assertTrue(Str::isUuid($requestId));
+        Http::assertSent(fn (Request $r) => str_ends_with($r->url(), '/projects/'.self::A)
+            && $r->header('Authorization') === ['Bearer uji-e5']
+            && $r->header('X-Request-Id') === [$requestId]);
+    }
+
+    public function test_meetings_endpoint_is_still_404_when_d1_does_not_know_the_project(): void
+    {
+        $requestId = '550e8400-e29b-41d4-a716-446655440000';
+        $this->useLiveProjects([]);
+        config(['e5.live.d1.token' => 'd1-demo-token']);
+        $this->resetAdapters();
+        $this->fakeD1([]);
+
+        $this->withHeader('X-Request-Id', $requestId)->withToken('mock-'.self::MOCK_PM)
+            ->getJson('/api/v1/projects/'.self::A.'/meetings')
+            ->assertStatus(404)
+            ->assertJsonPath('code', 'PROJECT_NOT_FOUND')
+            ->assertHeader('X-Request-Id', $requestId);
+
+        Http::assertSent(fn (Request $r) => $r->header('X-Request-Id') === [$requestId]);
     }
 
     public function test_d1_down_is_a_503(): void

@@ -331,7 +331,7 @@
                 @yield('content')
             </main>
             <footer class="app-footer">
-                <strong>E5 {{ config('e5.version') }}</strong>
+                <strong>E5 {{ config('app.version') }}</strong>
                 <span>Mode:
                     @foreach (['D-1' => 'd1', 'F-1' => 'f1', 'E-3' => 'e3', 'E-4' => 'e4'] as $dependency => $mode)
                         {{ $dependency }} {{ config('e5.modes.'.$mode) }}{{ ! $loop->last ? ' · ' : '' }}
@@ -348,7 +348,7 @@
     <main class="guest">
         @yield('content')
         <footer class="app-footer">
-            <strong>E5 {{ config('e5.version') }}</strong>
+            <strong>E5 {{ config('app.version') }}</strong>
             <span>Mode:
                 @foreach (['D-1' => 'd1', 'F-1' => 'f1', 'E-3' => 'e3', 'E-4' => 'e4'] as $dependency => $mode)
                     {{ $dependency }} {{ config('e5.modes.'.$mode) }}{{ ! $loop->last ? ' · ' : '' }}

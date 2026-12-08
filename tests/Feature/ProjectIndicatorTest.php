@@ -34,6 +34,18 @@ class ProjectIndicatorTest extends TestCase
             'actualProgress' => 48.0,
             'tolerance' => 0.0,
             'asOf' => '2026-09-20',
+            'sources' => [
+                'target' => [
+                    'service' => 'E-3',
+                    'mode' => 'mock',
+                    'fetchedAt' => '2026-09-20T09:00:00Z',
+                ],
+                'actual' => [
+                    'service' => 'E-4',
+                    'mode' => 'mock',
+                    'fetchedAt' => '2026-09-20T09:00:00Z',
+                ],
+            ],
         ]);
     }
 
@@ -72,6 +84,18 @@ class ProjectIndicatorTest extends TestCase
             'actualProgress' => null,
             'tolerance' => 0.0,
             'asOf' => '2026-09-20',
+            'sources' => [
+                'target' => [
+                    'service' => 'E-3',
+                    'mode' => 'mock',
+                    'fetchedAt' => '2026-09-20T09:00:00Z',
+                ],
+                'actual' => [
+                    'service' => 'E-4',
+                    'mode' => 'mock',
+                    'fetchedAt' => '2026-09-20T09:00:00Z',
+                ],
+            ],
         ]);
     }
 

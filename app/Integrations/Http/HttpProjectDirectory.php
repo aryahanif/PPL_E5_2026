@@ -17,7 +17,8 @@ use Illuminate\Http\Client\Response;
  * - Members: D-1's `memberAccountIds` when the answer has them (requested as T-D1-02, not delivered
  *   yet). Otherwise the ProjectMemberSource (interim file) is used.
  * - Credential: the detail endpoint demands a Bearer token. D1_TOKEN if configured, otherwise the
- *   F-1 token of the user being served. A refused credential is a 503, never "project not found".
+ *   F-1 token of the user being served. A refused credential (401/403) is a 503 UPSTREAM_UNAVAILABLE
+ *   (UpstreamCall), never "project not found".
  * - E-5 keys all its data by D-1's UUID; anything else (400 INVALID_PROJECT_ID_FORMAT, 404, or an
  *   answer about another id) is "not found".
  * - The list endpoint returns raw rows (with indicativeValue and auditLogs). They are only used to
@@ -150,14 +151,10 @@ class HttpProjectDirectory implements ProjectDirectory
         return $this->members->memberAccountIds($projectId);
     }
 
-    /** One GET to D-1. Network failure and 5xx are 503 (UpstreamCall); a refused credential is too. */
+    /** One GET to D-1. Network failure, 5xx and a refused credential are 503 (UpstreamCall). */
     private function get(string $path, array $query = []): Response
     {
         $response = UpstreamCall::get('D-1', rtrim($this->baseUrl, '/').$path, $query, $this->token ?: ($this->currentToken)() ?: null, $this->timeout);
-
-        if (in_array($response->status(), [401, 403], true)) {
-            throw new ApiException(503, 'UPSTREAM_REJECTED', 'Layanan D-1 menolak kredensial E-5');
-        }
 
         if (! $response->successful() && ! in_array($response->status(), [400, 404], true)) {
             throw new ApiException(503, 'UPSTREAM_INVALID_RESPONSE', 'Jawaban D-1 tidak sesuai kontrak');
