@@ -55,18 +55,46 @@
                     </div>
 
                     @if ($reading = $indicators[$item->projectId] ?? null)
+                        @php
+                            $targetSource = $reading->sources['target'];
+                            $actualSource = $reading->sources['actual'];
+                            $hasUnavailableSource = isset($targetSource['error']) || isset($actualSource['error']);
+                        @endphp
                         <div class="sub" style="margin-top:6px"><x-icon name="layers" size="14" />
                             Indikator:
-                            <x-status-badge :value="$reading->indicator?->value ?? '—'" />
+                            @if ($hasUnavailableSource)
+                                <span class="badge warning"><i></i>Belum lengkap</span>
+                            @else
+                                <x-status-badge :value="$reading->indicator?->value ?? '—'" />
+                            @endif
                             <span class="muted" style="font-size:12px">
                                 @if ($reading->indicator)
                                     progres {{ rtrim(rtrim(number_format($reading->actualProgress, 1), '0'), '.') }}% dari target {{ rtrim(rtrim(number_format($reading->targetProgress, 1), '0'), '.') }}%
-                                @else
+                                @elseif (! $hasUnavailableSource)
                                     belum ada target atau tugas
+                                @else
+                                    data sumber belum lengkap
                                 @endif
                             </span>
                         </div>
-                        <div class="sub" style="font-size:12px">Target E-3 dan progres E-4: mock</div>
+                        <div class="sub" style="font-size:12px">
+                            @if (isset($targetSource['error']))
+                                Target E-3 tidak tersedia ({{ $targetSource['error']['status'] }}) · mode {{ $targetSource['mode'] }}
+                            @else
+                                Target: E-3 ({{ $targetSource['mode'] }}) ·
+                                {{ $reading->targetProgress === null ? 'belum tersedia' : rtrim(rtrim(number_format($reading->targetProgress, 1), '0'), '.') . '%' }}
+                            @endif
+                            · diperbarui {{ \Illuminate\Support\Carbon::parse($targetSource['fetchedAt'])->timezone(config('e5.display_timezone'))->locale('id')->translatedFormat('d M Y H:i') }} WIB
+                        </div>
+                        <div class="sub" style="font-size:12px">
+                            @if (isset($actualSource['error']))
+                                Progres E-4 tidak tersedia ({{ $actualSource['error']['status'] }}) · mode {{ $actualSource['mode'] }}
+                            @else
+                                Progres: E-4 ({{ $actualSource['mode'] }}) ·
+                                {{ $reading->actualProgress === null ? 'belum tersedia' : rtrim(rtrim(number_format($reading->actualProgress, 1), '0'), '.') . '%' }}
+                            @endif
+                            · diperbarui {{ \Illuminate\Support\Carbon::parse($actualSource['fetchedAt'])->timezone(config('e5.display_timezone'))->locale('id')->translatedFormat('d M Y H:i') }} WIB
+                        </div>
                     @endif
 
                     <div class="card-foot" style="justify-content:space-between">

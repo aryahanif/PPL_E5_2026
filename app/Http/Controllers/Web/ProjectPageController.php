@@ -33,7 +33,7 @@ class ProjectPageController extends Controller
         // BL-12: the safe/late indicator is shown to the PM only (ProjectPolicy::viewIndicator).
         $indicators = collect($projects)
             ->filter(fn ($project) => Gate::forUser($request->user())->allows('viewIndicator', $project))
-            ->mapWithKeys(fn ($project) => [$project->projectId => $calculator->forProject($project->projectId)]);
+            ->mapWithKeys(fn ($project) => [$project->projectId => $calculator->forProjectForDisplay($project->projectId)]);
 
         return view('projects.index', compact('projects', 'members', 'meetings', 'indicators'));
     }
