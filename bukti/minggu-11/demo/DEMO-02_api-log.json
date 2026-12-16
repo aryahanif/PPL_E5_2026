@@ -1,0 +1,378 @@
+[
+  {
+    "demo": "DEMO-02",
+    "step": 1,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "GET /api/v1/action-items",
+    "query": {
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "mine": "true"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***TW",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "dd7e00f9-061a-4d2c-937c-894e89ce0865",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000003",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Susun dokumen kebutuhan modul autentikasi",
+        "picAccountId": "019a0000-f101-7000-8000-000000000091",
+        "dueDate": "2026-12-26",
+        "status": "TODO",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:54Z",
+        "updatedAt": "2026-12-16T02:08:54Z"
+      }
+    ],
+    "catatan": "daftar tindak lanjut milik TW"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 2,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "PATCH /api/v1/action-items/019a0001-3333-7333-8333-000000000003/status",
+    "query": null,
+    "body": {
+      "status": "IN_PROGRESS"
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "dfd17e51-da80-403d-8777-febd12f1f771",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "actionItemId": "019a0001-3333-7333-8333-000000000003",
+      "momId": "019a0001-2222-7222-8222-000000000004",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "description": "Susun dokumen kebutuhan modul autentikasi",
+      "picAccountId": "019a0000-f101-7000-8000-000000000091",
+      "dueDate": "2026-12-26",
+      "status": "IN_PROGRESS",
+      "overdue": false,
+      "completedAt": null,
+      "createdAt": "2026-12-16T02:08:54Z",
+      "updatedAt": "2026-12-16T02:08:55Z"
+    },
+    "catatan": "PIC TW mengubah miliknya"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 3,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/action-items",
+    "query": {
+      "projectId": "019a0000-d101-7000-8000-000000000014"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "da209812-a13f-44c9-ab03-078e6dcdf7f5",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "actionItemId": "01a27c9c-1d82-718a-98e2-0879fab4cabb",
+        "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Siapkan server uji baru",
+        "picAccountId": "019a0000-f101-7000-8000-000000000042",
+        "dueDate": "2026-12-19",
+        "status": "TODO",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:55Z",
+        "updatedAt": "2026-12-16T02:08:55Z"
+      },
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000001",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Kirim jadwal rapat mingguan ke seluruh peserta",
+        "picAccountId": "019a0000-f101-7000-8000-000000000007",
+        "dueDate": "2026-12-21",
+        "status": "TODO",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:54Z",
+        "updatedAt": "2026-12-16T02:08:54Z"
+      },
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000002",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Siapkan lingkungan server uji",
+        "picAccountId": "019a0000-f101-7000-8000-000000000042",
+        "dueDate": "2026-12-23",
+        "status": "TODO",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:54Z",
+        "updatedAt": "2026-12-16T02:08:54Z"
+      },
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000003",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Susun dokumen kebutuhan modul autentikasi",
+        "picAccountId": "019a0000-f101-7000-8000-000000000091",
+        "dueDate": "2026-12-26",
+        "status": "IN_PROGRESS",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:54Z",
+        "updatedAt": "2026-12-16T02:08:55Z"
+      }
+    ],
+    "catatan": "daftar PM ikut berubah"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 4,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TW",
+    "request": "PATCH /api/v1/action-items/019a0001-3333-7333-8333-000000000003/status",
+    "query": null,
+    "body": {
+      "status": "SELESAI"
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "32a037ac-3684-4fdf-84f7-0b375cf73f12",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: status"
+    },
+    "catatan": "status tidak dikenali",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar action item proyek"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 5,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TW",
+    "request": "PATCH /api/v1/action-items/019a0001-3333-7333-8333-000000000003/status",
+    "query": null,
+    "body": {},
+    "authorization": "Bearer mock-***TW",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "b64e1edb-13f1-40ec-aa00-096f3b6809ba",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: status"
+    },
+    "catatan": "status kosong",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar action item proyek"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 6,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TL",
+    "request": "PATCH /api/v1/action-items/019a0001-3333-7333-8333-000000000003/status",
+    "query": null,
+    "body": {
+      "status": "DONE"
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "e15576bc-1dd7-4ad5-980d-c7e71240ed5b",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PIC yang dapat mengubah status action item"
+    },
+    "catatan": "TL (bukan PIC) ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar action item proyek"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 7,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "PATCH /api/v1/action-items/019a0001-3333-7333-8333-000000000003/status",
+    "query": null,
+    "body": {
+      "status": "DONE"
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "e5b58783-278a-41f5-9bd9-38ad99565d20",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PIC yang dapat mengubah status action item"
+    },
+    "catatan": "PM (bukan PIC) ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar action item proyek"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 8,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TW",
+    "request": "PATCH /api/v1/action-items/019a0001-3333-7333-8333-000000000003/status",
+    "query": null,
+    "body": {
+      "status": "DONE"
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "fa374e14-7590-48ab-8b86-ab11d14c38b6",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "actionItemId": "019a0001-3333-7333-8333-000000000003",
+      "momId": "019a0001-2222-7222-8222-000000000004",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "description": "Susun dokumen kebutuhan modul autentikasi",
+      "picAccountId": "019a0000-f101-7000-8000-000000000091",
+      "dueDate": "2026-12-26",
+      "status": "DONE",
+      "overdue": false,
+      "completedAt": "2026-12-16T02:08:56Z",
+      "createdAt": "2026-12-16T02:08:54Z",
+      "updatedAt": "2026-12-16T02:08:56Z"
+    },
+    "catatan": "PIC menyelesaikan item"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 9,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "(penyiapan data)",
+    "request": "UPDATE action_items SET due_date='2026-12-15' WHERE id='019a0001-3333-7333-8333-000000000002'",
+    "catatan": "Data uji: tenggat item PIC TL dimundurkan satu hari agar lewat deadline."
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 10,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/action-items",
+    "query": {
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "overdue": "true"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "c0da377c-b811-48da-9a9b-acd73cf64be4",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000002",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Siapkan lingkungan server uji",
+        "picAccountId": "019a0000-f101-7000-8000-000000000042",
+        "dueDate": "2026-12-15",
+        "status": "TODO",
+        "overdue": true,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:54Z",
+        "updatedAt": "2026-12-16T02:08:54Z"
+      }
+    ],
+    "catatan": "hanya item lewat deadline dan belum DONE"
+  },
+  {
+    "demo": "DEMO-02",
+    "step": 11,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/action-items",
+    "query": {
+      "projectId": "019a0000-d101-7000-8000-000000000014"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "15a59768-e20f-4a18-a5bb-425f5d6bff81",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000002",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Siapkan lingkungan server uji",
+        "picAccountId": "019a0000-f101-7000-8000-000000000042",
+        "dueDate": "2026-12-15",
+        "status": "TODO",
+        "overdue": true,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:54Z",
+        "updatedAt": "2026-12-16T02:08:54Z"
+      },
+      {
+        "actionItemId": "01a27c9c-1d82-718a-98e2-0879fab4cabb",
+        "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Siapkan server uji baru",
+        "picAccountId": "019a0000-f101-7000-8000-000000000042",
+        "dueDate": "2026-12-19",
+        "status": "TODO",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:55Z",
+        "updatedAt": "2026-12-16T02:08:55Z"
+      },
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000001",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Kirim jadwal rapat mingguan ke seluruh peserta",
+        "picAccountId": "019a0000-f101-7000-8000-000000000007",
+        "dueDate": "2026-12-21",
+        "status": "TODO",
+        "overdue": false,
+        "completedAt": null,
+        "createdAt": "2026-12-16T02:08:54Z",
+        "updatedAt": "2026-12-16T02:08:54Z"
+      },
+      {
+        "actionItemId": "019a0001-3333-7333-8333-000000000003",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "description": "Susun dokumen kebutuhan modul autentikasi",
+        "picAccountId": "019a0000-f101-7000-8000-000000000091",
+        "dueDate": "2026-12-26",
+        "status": "DONE",
+        "overdue": false,
+        "completedAt": "2026-12-16T02:08:56Z",
+        "createdAt": "2026-12-16T02:08:54Z",
+        "updatedAt": "2026-12-16T02:08:56Z"
+      }
+    ],
+    "catatan": "daftar penuh dengan penanda overdue"
+  }
+]
