@@ -242,10 +242,20 @@ php artisan config:clear
 Saat F-1 menggunakan mode live, gunakan Bearer token yang sah
 dari F-1 untuk mengakses API.
 
+Halaman web masuk melalui `/login` memakai email/username dan
+password akun F-1. E-5 meneruskannya ke `POST /auth/login` milik
+F-1, memverifikasi JWT dengan `F1_JWT_SECRET`, dan hanya menerima
+akun aktif berperan PM, TL, atau TW. Langkah mencoba secara lokal:
+
+1. Jalankan demo server F-1 (`node demo/local-server.js` di repo
+   PPL_F1) pada `http://127.0.0.1:4100`.
+2. Isi `F1_JWT_SECRET` di `.env` E-5 dengan nilai `JWT_SECRET`
+   F-1 yang sama persis, lalu `php artisan config:clear`.
+3. Jalankan `php artisan serve` dan buka `http://127.0.0.1:8000/login`.
+4. Masuk dengan akun demo F-1 berperan PM, TL, atau TW.
+
 Halaman `/dev-login` hanya tersedia ketika F-1 menggunakan
-mode mock. Halaman web E-5 belum mendukung autentikasi sesi
-F-1 live, sehingga pengujian integrasi live dilakukan melalui
-API menggunakan Bearer token yang sah.
+mode mock; saat itu `/login` dialihkan ke `/dev-login`.
 
 Konfigurasi profil live di atas merupakan panduan konfigurasi,
 bukan bukti keberhasilan pengujian seluruh layanan secara live.

@@ -9,7 +9,8 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
 /**
- * One GET to another group's service (F-1, D-1, E-3, later E-4).
+ * One call to another group's service (F-1, D-1, E-3, later E-4): a GET, or a POST with a JSON body
+ * (only F-1's POST /auth/login so far). Request bodies are never logged: they may hold a password.
  *
  * - Network failures, 5xx and a refused credential (401/403) become 503 UPSTREAM_UNAVAILABLE,
  *   never "not found": a down or refusing service must not look like a missing record.
@@ -23,6 +24,17 @@ final class UpstreamCall
 {
     public static function get(string $service, string $url, array $query = [], ?string $token = null, int $timeout = 3, bool $passRefusal = false): Response
     {
+        return self::send($service, 'GET', $url, $query, $token, $timeout, $passRefusal);
+    }
+
+    /** @param array<string, mixed> $body sent as JSON */
+    public static function post(string $service, string $url, array $body = [], ?string $token = null, int $timeout = 3, bool $passRefusal = false): Response
+    {
+        return self::send($service, 'POST', $url, $body, $token, $timeout, $passRefusal);
+    }
+
+    private static function send(string $service, string $method, string $url, array $data, ?string $token, int $timeout, bool $passRefusal): Response
+    {
         $request = Http::acceptJson()->timeout($timeout)->connectTimeout(min($timeout, 2));
 
         if ($token) {
@@ -34,7 +46,7 @@ final class UpstreamCall
         }
 
         try {
-            $response = $request->get($url, $query);
+            $response = $method === 'POST' ? $request->asJson()->post($url, $data) : $request->get($url, $data);
         } catch (ConnectionException $e) {
             Log::warning("{$service} unreachable: {$url}", ['error' => $e->getMessage()]);
 

@@ -4,6 +4,7 @@ use App\Http\Controllers\Web\ActionItemPageController;
 use App\Http\Controllers\Web\AuditPageController;
 use App\Http\Controllers\Web\ChangeRequestPageController;
 use App\Http\Controllers\Web\DevLoginController;
+use App\Http\Controllers\Web\F1LoginController;
 use App\Http\Controllers\Web\MeetingPageController;
 use App\Http\Controllers\Web\MomPageController;
 use App\Http\Controllers\Web\ProjectPageController;
@@ -12,7 +13,11 @@ use Illuminate\Support\Facades\Route;
 
 Route::get('/dev-login', [DevLoginController::class, 'show']);
 Route::post('/dev-login', [DevLoginController::class, 'store']);
-Route::post('/logout', [DevLoginController::class, 'destroy']);
+
+// Screen 1 with F-1 live: email/username + password checked by F-1. In mock mode it redirects to /dev-login.
+Route::get('/login', [F1LoginController::class, 'show']);
+Route::post('/login', [F1LoginController::class, 'store'])->middleware('throttle:f1-login');
+Route::post('/logout', [F1LoginController::class, 'destroy']);
 
 Route::middleware('auth:web')->group(function () {
     Route::redirect('/', '/projects');

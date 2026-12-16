@@ -25,7 +25,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        $middleware->redirectGuestsTo('/dev-login');
+        // Pages: F-1 login when F-1 is live, the mock account picker otherwise.
+        $middleware->redirectGuestsTo(fn () => config('e5.modes.f1') === 'live' ? '/login' : '/dev-login');
 
         $middleware->append(AssignRequestId::class);
     })

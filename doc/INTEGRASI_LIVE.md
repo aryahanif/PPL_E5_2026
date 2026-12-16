@@ -38,14 +38,31 @@ pertama dengan nama variabelnya.
   perannya langsung berlaku.
 - Hanya akun `status: active` dengan peran terpetakan yang dikenali. Akun `inactive`/`locked` dan peran
   yang tidak dipakai E-5 (CEO, COO, CTO, CFO, ADMIN, AM, EMPLOYEE, SPECIALIST) dianggap tidak ada.
-- Token `mock-<id>` ditolak (401) dan `/dev-login` menjadi 404 saat F-1 live. **Halaman web belum bisa
-  dipakai saat F-1 live** (butuh halaman login F-1).
+- Token `mock-<id>` ditolak (401) dan `/dev-login` menjadi 404 saat F-1 live. Halaman web memakai login F-1
+  di `/login` (lihat **Login halaman web** di bawah).
 - F-1 mati atau 5xx: 503 `UPSTREAM_UNAVAILABLE`, bukan "akun tidak ditemukan".
 - F-1 menolak kredensial (401/403) dibedakan menurut tujuannya:
   - **Autentikasi**: F-1 menolak JWT milik pengguna itu sendiri (mis. sudah dicabut). Pengguna dianggap
     belum login: 401 `UNAUTHORIZED`.
   - **Membaca data akun** (peserta, PIC, daftar anggota) dengan token pengguna atau `F1_SERVICE_TOKEN`:
     503 `UPSTREAM_UNAVAILABLE` "Layanan F-1 menolak kredensial E-5", bukan "akun tidak ditemukan".
+
+**Login halaman web** (`Web\F1LoginController`, `/login`)
+- Hanya aktif saat `F1_MODE=live`. Saat mock, `/login` dialihkan ke `/dev-login`; pengunjung yang belum
+  login dialihkan ke `/login` (live) atau `/dev-login` (mock).
+- Form email/username + password dikirim ke F-1 `POST {F1_BASE_URL}/auth/login` (meneruskan `X-Request-Id`).
+  `accessToken` diverifikasi dengan `F1_JWT_SECRET`, lalu akun dibaca dari `GET /identity/accounts/{id}`
+  dengan token itu: hanya akun `active` berperan PM, TL, atau TW (`F1_ROLE_MAP`) yang boleh masuk.
+- Berhasil: session dibuat ulang, `accountId` dan `f1Token` disimpan, diarahkan ke `/projects`.
+- Pesan galat: 401 F-1 "Email/username atau password salah" (tidak menyebut mana yang salah); 403 F-1
+  pesan dari F-1 (akun terkunci/nonaktif); peran lain "Akun ini tidak memiliki akses ke E-5"; F-1 mati,
+  timeout, 5xx, atau token tidak dapat diverifikasi (biasanya `F1_JWT_SECRET` berbeda) "Layanan F-1 tidak
+  tersedia, coba lagi nanti". Password tidak pernah dicatat ke log, token juga tidak.
+- Maksimal 5 percobaan per menit per IP + username; selebihnya "Terlalu banyak percobaan masuk".
+- Setiap request halaman memverifikasi ulang `f1Token` seperti token API (tanda tangan, `exp`, status dan
+  peran terbaru dari F-1). Token kedaluwarsa, dicabut, atau akun dinonaktifkan: kembali ke `/login`.
+- Token di session diteruskan ke F-1, D-1, E-3, dan E-4 seperti Bearer token pada API.
+- `POST /logout` mengakhiri session, membuat ulang token CSRF, dan kembali ke halaman login sesuai mode.
 
 **D-1** (`HttpProjectDirectory`)
 - `GET /projects/{projectId}` **wajib Bearer token** (D-1 memeriksa keberadaannya). E-5 mengirim `D1_TOKEN`
