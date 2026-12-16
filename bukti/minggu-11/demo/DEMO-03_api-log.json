@@ -1,0 +1,374 @@
+[
+  {
+    "demo": "DEMO-03",
+    "step": 1,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TW",
+    "request": "POST /api/v1/change-requests",
+    "query": null,
+    "body": {
+      "momId": "019a0001-2222-7222-8222-000000000004",
+      "changeDescription": "Tambah ekspor laporan ke PDF",
+      "source": "USER",
+      "changeType": "SCOPE",
+      "isFormalCr": true
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "91e84a45-570d-46fd-903e-6aaeecf31f04",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PM atau TL yang dapat mencatat perubahan"
+    },
+    "catatan": "TW mencatat CR ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "change log"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 2,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "POST /api/v1/change-requests",
+    "query": null,
+    "body": {
+      "changeDescription": "Tambah ekspor laporan ke PDF",
+      "source": "USER",
+      "changeType": "SCOPE",
+      "isFormalCr": true
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "17b99ea3-e849-4bc1-b9fa-38f0c2d0da72",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: momId"
+    },
+    "catatan": "tanpa MoM asal ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "change log"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 3,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "POST /api/v1/change-requests",
+    "query": null,
+    "body": {
+      "momId": "019a0001-2222-7222-8222-000000000004",
+      "changeDescription": "Tambah ekspor laporan ke PDF",
+      "source": "USER",
+      "changeType": "SCOPE",
+      "isFormalCr": true
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 201,
+    "diharapkan": 201,
+    "sesuai": true,
+    "xRequestId": "a9afe158-54d0-4609-8f85-bcf008e98b6f",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "changeRequestId": "01a27c9c-205b-738b-b4a3-aa796e928e49",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "momId": "019a0001-2222-7222-8222-000000000004",
+      "changeDescription": "Tambah ekspor laporan ke PDF",
+      "source": "USER",
+      "changeType": "SCOPE",
+      "isFormalCr": true,
+      "baselineItemId": null,
+      "impact": null,
+      "affectedTaskIds": [],
+      "analyzedBy": null,
+      "status": "PENDING_ANALYSIS",
+      "decisionNote": null,
+      "decidedBy": null,
+      "decidedAt": null,
+      "createdBy": "019a0000-f101-7000-8000-000000000007",
+      "createdAt": "2026-12-16T02:08:56Z",
+      "updatedAt": "2026-12-16T02:08:56Z"
+    },
+    "catatan": "PM mencatat CR formal"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 4,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "PATCH /api/v1/change-requests/01a27c9c-205b-738b-b4a3-aa796e928e49/analysis",
+    "query": null,
+    "body": {
+      "impact": "Perlu 2 hari tambahan untuk modul laporan.",
+      "baselineItemId": "019a0000-e301-7000-8000-000000014002",
+      "affectedTaskIds": [
+        "019a0000-e401-7000-8000-000000014002"
+      ]
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "94eb8a39-f905-4548-8506-aea82c03b43d",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya TL yang dapat menganalisis change request"
+    },
+    "catatan": "PM mengisi impact ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "change log"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 5,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TW",
+    "request": "PATCH /api/v1/change-requests/01a27c9c-205b-738b-b4a3-aa796e928e49/analysis",
+    "query": null,
+    "body": {
+      "impact": "Perlu 2 hari tambahan untuk modul laporan.",
+      "baselineItemId": "019a0000-e301-7000-8000-000000014002",
+      "affectedTaskIds": [
+        "019a0000-e401-7000-8000-000000014002"
+      ]
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "82b9a993-c5bf-40d0-8f3a-72fed38cfbb2",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya TL yang dapat menganalisis change request"
+    },
+    "catatan": "TW mengisi impact ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "change log"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 6,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TL",
+    "request": "PATCH /api/v1/change-requests/01a27c9c-205b-738b-b4a3-aa796e928e49/analysis",
+    "query": null,
+    "body": {
+      "impact": "",
+      "affectedTaskIds": []
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "352807bb-9539-4b68-88d5-9c06f9a780e4",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: impact"
+    },
+    "catatan": "impact kosong ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "change log"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 7,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TL",
+    "request": "PATCH /api/v1/change-requests/01a27c9c-205b-738b-b4a3-aa796e928e49/analysis",
+    "query": null,
+    "body": {
+      "impact": "Perlu 2 hari tambahan untuk modul laporan.",
+      "baselineItemId": "019a0000-e301-7000-8000-000000014002",
+      "affectedTaskIds": [
+        "019a0000-e401-7000-8000-000000014002"
+      ]
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "5a8c13c1-d802-4a37-8bd5-68e9692c64b1",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "changeRequestId": "01a27c9c-205b-738b-b4a3-aa796e928e49",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "momId": "019a0001-2222-7222-8222-000000000004",
+      "changeDescription": "Tambah ekspor laporan ke PDF",
+      "source": "USER",
+      "changeType": "SCOPE",
+      "isFormalCr": true,
+      "baselineItemId": "019a0000-e301-7000-8000-000000014002",
+      "impact": "Perlu 2 hari tambahan untuk modul laporan.",
+      "affectedTaskIds": [
+        "019a0000-e401-7000-8000-000000014002"
+      ],
+      "analyzedBy": "019a0000-f101-7000-8000-000000000042",
+      "status": "ANALYZED",
+      "decisionNote": null,
+      "decidedBy": null,
+      "decidedAt": null,
+      "createdBy": "019a0000-f101-7000-8000-000000000007",
+      "createdAt": "2026-12-16T02:08:56Z",
+      "updatedAt": "2026-12-16T02:08:56Z"
+    },
+    "catatan": "TL mengisi impact + baseline + tugas (ANALYZED)"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 8,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TW",
+    "request": "PATCH /api/v1/change-requests/01a27c9c-205b-738b-b4a3-aa796e928e49/decision",
+    "query": null,
+    "body": {
+      "decision": "APPROVED",
+      "decisionNote": "setuju"
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "c6acc6e4-8de2-4daf-9e74-e35d6e220210",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PM atau TL yang dapat memutuskan change request"
+    },
+    "catatan": "TW menyetujui CR ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "change log"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 9,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "PATCH /api/v1/change-requests/01a27c9c-205b-738b-b4a3-aa796e928e49/decision",
+    "query": null,
+    "body": {
+      "decision": "APPROVED"
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "a20f663b-7684-4f1f-b30b-7d42f4f9841d",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: decisionNote"
+    },
+    "catatan": "tanpa alasan ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "change log"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 10,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "PATCH /api/v1/change-requests/01a27c9c-205b-738b-b4a3-aa796e928e49/decision",
+    "query": null,
+    "body": {
+      "decision": "APPROVED",
+      "decisionNote": "Sesuai prioritas klien."
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "b47b9010-5209-4b34-ad37-f8c4d1ece307",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "changeRequestId": "01a27c9c-205b-738b-b4a3-aa796e928e49",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "momId": "019a0001-2222-7222-8222-000000000004",
+      "changeDescription": "Tambah ekspor laporan ke PDF",
+      "source": "USER",
+      "changeType": "SCOPE",
+      "isFormalCr": true,
+      "baselineItemId": "019a0000-e301-7000-8000-000000014002",
+      "impact": "Perlu 2 hari tambahan untuk modul laporan.",
+      "affectedTaskIds": [
+        "019a0000-e401-7000-8000-000000014002"
+      ],
+      "analyzedBy": "019a0000-f101-7000-8000-000000000042",
+      "status": "APPROVED",
+      "decisionNote": "Sesuai prioritas klien.",
+      "decidedBy": "019a0000-f101-7000-8000-000000000007",
+      "decidedAt": "2026-12-16T02:08:56Z",
+      "createdBy": "019a0000-f101-7000-8000-000000000007",
+      "createdAt": "2026-12-16T02:08:56Z",
+      "updatedAt": "2026-12-16T02:08:56Z"
+    },
+    "catatan": "PM menyetujui CR (APPROVED)"
+  },
+  {
+    "demo": "DEMO-03",
+    "step": 11,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/change-log",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "3f8df58c-4e8c-4007-b7cf-b4df3377e5f0",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "changeRequestId": "01a27c9c-205b-738b-b4a3-aa796e928e49",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "changeDescription": "Tambah ekspor laporan ke PDF",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "019a0000-e301-7000-8000-000000014002",
+        "impact": "Perlu 2 hari tambahan untuk modul laporan.",
+        "affectedTaskIds": [
+          "019a0000-e401-7000-8000-000000014002"
+        ],
+        "analyzedBy": "019a0000-f101-7000-8000-000000000042",
+        "status": "APPROVED",
+        "decisionNote": "Sesuai prioritas klien.",
+        "decidedBy": "019a0000-f101-7000-8000-000000000007",
+        "decidedAt": "2026-12-16T02:08:56Z",
+        "createdBy": "019a0000-f101-7000-8000-000000000007",
+        "createdAt": "2026-12-16T02:08:56Z",
+        "updatedAt": "2026-12-16T02:08:56Z"
+      },
+      {
+        "changeRequestId": "019a0001-6666-7666-8666-000000000001",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "changeDescription": "Tambah fitur ekspor laporan ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": null,
+        "impact": null,
+        "affectedTaskIds": [],
+        "analyzedBy": null,
+        "status": "PENDING_ANALYSIS",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "019a0000-f101-7000-8000-000000000007",
+        "createdAt": "2026-12-10T09:00:00Z",
+        "updatedAt": "2026-12-10T09:00:00Z"
+      }
+    ],
+    "catatan": "entri masuk change log dengan pemutus dan waktu"
+  }
+]

@@ -1,0 +1,438 @@
+[
+  {
+    "demo": "DEMO-04",
+    "step": 1,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/risk-issues",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "b786462c-9f05-4bbe-ac4c-12ed310971b9",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "riskIssueId": "019a0001-5555-7555-8555-000000000001",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "type": "RISK",
+        "title": "Data uji dari klien bisa terlambat",
+        "description": "Klien belum mengirim contoh data, pengujian modul laporan bisa mundur.",
+        "impactLevel": "MEDIUM",
+        "mitigation": null,
+        "status": "OPEN",
+        "picAccountId": "019a0000-f101-7000-8000-000000000042",
+        "sourceMomId": "019a0001-2222-7222-8222-000000000004",
+        "resolutionNote": null,
+        "reportedBy": "019a0000-f101-7000-8000-000000000007",
+        "closedAt": null,
+        "createdAt": "2026-12-11T02:00:00Z",
+        "updatedAt": "2026-12-11T02:00:00Z"
+      },
+      {
+        "riskIssueId": "019a0001-5555-7555-8555-000000000002",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "type": "ISSUE",
+        "title": "Akses VPN klien belum diberikan",
+        "description": "Tim belum bisa mengakses server klien untuk instalasi awal.",
+        "impactLevel": "HIGH",
+        "mitigation": null,
+        "status": "OPEN",
+        "picAccountId": "019a0000-f101-7000-8000-000000000007",
+        "sourceMomId": "019a0001-2222-7222-8222-000000000004",
+        "resolutionNote": null,
+        "reportedBy": "019a0000-f101-7000-8000-000000000007",
+        "closedAt": null,
+        "createdAt": "2026-12-11T02:00:00Z",
+        "updatedAt": "2026-12-11T02:00:00Z"
+      }
+    ],
+    "catatan": "daftar risiko awal"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 2,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "POST /api/v1/projects/019a0000-d101-7000-8000-000000000014/risk-issues",
+    "query": null,
+    "body": {
+      "type": "RISK",
+      "title": "",
+      "description": "Server produksi belum siap, rilis tahap 1 bisa mundur.",
+      "impactLevel": "HIGH",
+      "picAccountId": "019a0000-f101-7000-8000-000000000042"
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "6430a8d9-1abf-4bfd-9387-42fa249d5992",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: title"
+    },
+    "catatan": "tanpa judul ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar risiko/isu"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 3,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "POST /api/v1/projects/019a0000-d101-7000-8000-000000000014/risk-issues",
+    "query": null,
+    "body": {
+      "type": "RISK",
+      "title": "Vendor hosting terlambat menyediakan server",
+      "description": "Server produksi belum siap, rilis tahap 1 bisa mundur.",
+      "impactLevel": "HIGH"
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "a8165b03-9384-4ef6-acc0-e876fef0e9dc",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: picAccountId"
+    },
+    "catatan": "tanpa PIC ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar risiko/isu"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 4,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TL",
+    "request": "POST /api/v1/projects/019a0000-d101-7000-8000-000000000014/risk-issues",
+    "query": null,
+    "body": {
+      "type": "RISK",
+      "title": "Vendor hosting terlambat menyediakan server",
+      "description": "Server produksi belum siap, rilis tahap 1 bisa mundur.",
+      "impactLevel": "HIGH",
+      "picAccountId": "019a0000-f101-7000-8000-000000000042"
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "80d5555c-96e1-46b1-a1b5-9ccac35ec267",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PM yang dapat mencatat risiko/isu"
+    },
+    "catatan": "TL mencatat risiko ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar risiko/isu"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 5,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "POST /api/v1/projects/019a0000-d101-7000-8000-000000000014/risk-issues",
+    "query": null,
+    "body": {
+      "type": "RISK",
+      "title": "Vendor hosting terlambat menyediakan server",
+      "description": "Server produksi belum siap, rilis tahap 1 bisa mundur.",
+      "impactLevel": "HIGH",
+      "picAccountId": "019a0000-f101-7000-8000-000000000042"
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 201,
+    "diharapkan": 201,
+    "sesuai": true,
+    "xRequestId": "6dccfb2d-b2e9-42ba-9684-f40b456b712e",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "riskIssueId": "01a27c9c-2233-7328-aebc-cbda50d11b3d",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "type": "RISK",
+      "title": "Vendor hosting terlambat menyediakan server",
+      "description": "Server produksi belum siap, rilis tahap 1 bisa mundur.",
+      "impactLevel": "HIGH",
+      "mitigation": null,
+      "status": "OPEN",
+      "picAccountId": "019a0000-f101-7000-8000-000000000042",
+      "sourceMomId": null,
+      "resolutionNote": null,
+      "reportedBy": "019a0000-f101-7000-8000-000000000007",
+      "closedAt": null,
+      "createdAt": "2026-12-16T02:08:56Z",
+      "updatedAt": "2026-12-16T02:08:56Z"
+    },
+    "catatan": "PM mencatat risiko (OPEN)"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 6,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/risk-issues",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "26c6a1e6-6241-462d-a1ae-e9cf733c09b7",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "riskIssueId": "01a27c9c-2233-7328-aebc-cbda50d11b3d",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "type": "RISK",
+        "title": "Vendor hosting terlambat menyediakan server",
+        "description": "Server produksi belum siap, rilis tahap 1 bisa mundur.",
+        "impactLevel": "HIGH",
+        "mitigation": null,
+        "status": "OPEN",
+        "picAccountId": "019a0000-f101-7000-8000-000000000042",
+        "sourceMomId": null,
+        "resolutionNote": null,
+        "reportedBy": "019a0000-f101-7000-8000-000000000007",
+        "closedAt": null,
+        "createdAt": "2026-12-16T02:08:56Z",
+        "updatedAt": "2026-12-16T02:08:56Z"
+      },
+      {
+        "riskIssueId": "019a0001-5555-7555-8555-000000000001",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "type": "RISK",
+        "title": "Data uji dari klien bisa terlambat",
+        "description": "Klien belum mengirim contoh data, pengujian modul laporan bisa mundur.",
+        "impactLevel": "MEDIUM",
+        "mitigation": null,
+        "status": "OPEN",
+        "picAccountId": "019a0000-f101-7000-8000-000000000042",
+        "sourceMomId": "019a0001-2222-7222-8222-000000000004",
+        "resolutionNote": null,
+        "reportedBy": "019a0000-f101-7000-8000-000000000007",
+        "closedAt": null,
+        "createdAt": "2026-12-11T02:00:00Z",
+        "updatedAt": "2026-12-11T02:00:00Z"
+      },
+      {
+        "riskIssueId": "019a0001-5555-7555-8555-000000000002",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "type": "ISSUE",
+        "title": "Akses VPN klien belum diberikan",
+        "description": "Tim belum bisa mengakses server klien untuk instalasi awal.",
+        "impactLevel": "HIGH",
+        "mitigation": null,
+        "status": "OPEN",
+        "picAccountId": "019a0000-f101-7000-8000-000000000007",
+        "sourceMomId": "019a0001-2222-7222-8222-000000000004",
+        "resolutionNote": null,
+        "reportedBy": "019a0000-f101-7000-8000-000000000007",
+        "closedAt": null,
+        "createdAt": "2026-12-11T02:00:00Z",
+        "updatedAt": "2026-12-11T02:00:00Z"
+      }
+    ],
+    "catatan": "risiko baru tampil di daftar"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 7,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TL",
+    "request": "PATCH /api/v1/risk-issues/019a0001-5555-7555-8555-000000000002",
+    "query": null,
+    "body": {
+      "status": "IN_PROGRESS"
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "c44040e7-8c74-4f75-b41f-835e019b45df",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "TL hanya dapat mengubah risiko/isu yang PIC-nya dirinya"
+    },
+    "catatan": "TL mengubah isu milik PM ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar risiko/isu"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 8,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TL",
+    "request": "PATCH /api/v1/risk-issues/019a0001-5555-7555-8555-000000000001",
+    "query": null,
+    "body": {
+      "status": "IN_PROGRESS"
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "a5e63745-e882-4cfe-8dd6-78d45565d6d0",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "riskIssueId": "019a0001-5555-7555-8555-000000000001",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "type": "RISK",
+      "title": "Data uji dari klien bisa terlambat",
+      "description": "Klien belum mengirim contoh data, pengujian modul laporan bisa mundur.",
+      "impactLevel": "MEDIUM",
+      "mitigation": null,
+      "status": "IN_PROGRESS",
+      "picAccountId": "019a0000-f101-7000-8000-000000000042",
+      "sourceMomId": "019a0001-2222-7222-8222-000000000004",
+      "resolutionNote": null,
+      "reportedBy": "019a0000-f101-7000-8000-000000000007",
+      "closedAt": null,
+      "createdAt": "2026-12-11T02:00:00Z",
+      "updatedAt": "2026-12-16T02:08:56Z"
+    },
+    "catatan": "TL mengubah risiko miliknya"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 9,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/indicator",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "553acb45-ab12-4229-9223-622cfae19a16",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "indicator": "ON_TRACK",
+      "targetProgress": 45,
+      "actualProgress": 48,
+      "tolerance": 0,
+      "asOf": "2026-12-16",
+      "sources": {
+        "target": {
+          "service": "E-3",
+          "mode": "mock",
+          "fetchedAt": "2026-12-16T02:08:56Z"
+        },
+        "actual": {
+          "service": "E-4",
+          "mode": "mock",
+          "fetchedAt": "2026-12-16T02:08:56Z"
+        }
+      }
+    },
+    "catatan": "indikator proyek utama"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 10,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000016/indicator",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "b7921831-b03b-477c-94c7-484aabb1632f",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "projectId": "019a0000-d101-7000-8000-000000000016",
+      "indicator": "DELAYED",
+      "targetProgress": 60,
+      "actualProgress": 40,
+      "tolerance": 0,
+      "asOf": "2026-12-16",
+      "sources": {
+        "target": {
+          "service": "E-3",
+          "mode": "mock",
+          "fetchedAt": "2026-12-16T02:08:56Z"
+        },
+        "actual": {
+          "service": "E-4",
+          "mode": "mock",
+          "fetchedAt": "2026-12-16T02:08:56Z"
+        }
+      }
+    },
+    "catatan": "indikator proyek terlambat"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 11,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TL",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/indicator",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***TL",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "a505cd08-0964-41f3-a482-3586f77555f7",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Indikator proyek hanya dapat diakses oleh PM"
+    },
+    "catatan": "TL membuka indikator ditolak"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 12,
+    "waktu": "2026-12-16 09:08:56 WIB",
+    "peran": "TW",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/indicator",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***TW",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "bb714a6f-ef3e-49db-8623-daf3bcb534af",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Indikator proyek hanya dapat diakses oleh PM"
+    },
+    "catatan": "TW membuka indikator ditolak"
+  },
+  {
+    "demo": "DEMO-04",
+    "step": 13,
+    "waktu": "2026-12-16 09:08:57 WIB",
+    "peran": "PM",
+    "request": "PATCH /api/v1/projects/019a0000-d101-7000-8000-000000000014/indicator",
+    "query": null,
+    "body": {
+      "indicator": "ON_TRACK"
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 405,
+    "diharapkan": null,
+    "sesuai": null,
+    "xRequestId": "9be12628-cee3-45b3-a063-b49b2776349b",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "METHOD_NOT_ALLOWED",
+      "message": "Metode HTTP tidak didukung"
+    },
+    "catatan": "ubah indikator manual (tidak ada rute PATCH)"
+  }
+]

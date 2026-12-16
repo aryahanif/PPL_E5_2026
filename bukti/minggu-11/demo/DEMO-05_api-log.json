@@ -1,0 +1,239 @@
+[
+  {
+    "demo": "DEMO-05",
+    "step": 1,
+    "waktu": "2026-12-16 09:08:57 WIB",
+    "peran": "TW",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/control-data",
+    "query": {
+      "periodStart": "2026-11-16",
+      "periodEnd": "2026-12-17"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***TW",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "1a43bea2-46bd-4a1b-9617-0092e02bde27",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "periodStart": "2026-11-16",
+      "periodEnd": "2026-12-17",
+      "generatedAt": "2026-12-16T02:08:57Z",
+      "riskIssues": [
+        {
+          "riskIssueId": "019a0001-5555-7555-8555-000000000001",
+          "type": "RISK",
+          "title": "Data uji dari klien bisa terlambat",
+          "description": "Klien belum mengirim contoh data, pengujian modul laporan bisa mundur.",
+          "impactLevel": "MEDIUM",
+          "status": "IN_PROGRESS",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "createdAt": "2026-12-11T02:00:00Z",
+          "closedAt": null,
+          "resolutionNote": null
+        },
+        {
+          "riskIssueId": "019a0001-5555-7555-8555-000000000002",
+          "type": "ISSUE",
+          "title": "Akses VPN klien belum diberikan",
+          "description": "Tim belum bisa mengakses server klien untuk instalasi awal.",
+          "impactLevel": "HIGH",
+          "status": "OPEN",
+          "picAccountId": "019a0000-f101-7000-8000-000000000007",
+          "createdAt": "2026-12-11T02:00:00Z",
+          "closedAt": null,
+          "resolutionNote": null
+        },
+        {
+          "riskIssueId": "01a27c9c-2233-7328-aebc-cbda50d11b3d",
+          "type": "RISK",
+          "title": "Vendor hosting terlambat menyediakan server",
+          "description": "Server produksi belum siap, rilis tahap 1 bisa mundur.",
+          "impactLevel": "HIGH",
+          "status": "OPEN",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "createdAt": "2026-12-16T02:08:56Z",
+          "closedAt": null,
+          "resolutionNote": null
+        }
+      ],
+      "changeLog": [
+        {
+          "changeRequestId": "01a27c9c-205b-738b-b4a3-aa796e928e49",
+          "changeDescription": "Tambah ekspor laporan ke PDF",
+          "source": "USER",
+          "changeType": "SCOPE",
+          "isFormalCr": true,
+          "impact": "Perlu 2 hari tambahan untuk modul laporan.",
+          "status": "APPROVED",
+          "decisionNote": "Sesuai prioritas klien.",
+          "createdAt": "2026-12-16T02:08:56Z",
+          "decidedAt": "2026-12-16T02:08:56Z",
+          "baselineItemId": "019a0000-e301-7000-8000-000000014002",
+          "affectedTaskIds": [
+            "019a0000-e401-7000-8000-000000014002"
+          ]
+        }
+      ]
+    },
+    "catatan": "data pengendalian periode valid"
+  },
+  {
+    "demo": "DEMO-05",
+    "step": 2,
+    "waktu": "2026-12-16 09:08:57 WIB",
+    "peran": "TW",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/control-data",
+    "query": {
+      "periodStart": "2026-12-17",
+      "periodEnd": "2026-11-16"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***TW",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "5319a959-32c5-47e1-9fd1-d4f43cf101c7",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "INVALID_PERIOD",
+      "message": "periodStart dan periodEnd wajib berformat YYYY-MM-DD, dan periodEnd tidak boleh sebelum periodStart"
+    },
+    "catatan": "periodEnd < periodStart"
+  },
+  {
+    "demo": "DEMO-05",
+    "step": 3,
+    "waktu": "2026-12-16 09:08:57 WIB",
+    "peran": "TW",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000999/control-data",
+    "query": {
+      "periodStart": "2026-11-16",
+      "periodEnd": "2026-12-17"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***TW",
+    "status": 404,
+    "diharapkan": 404,
+    "sesuai": true,
+    "xRequestId": "de823147-1c3c-43cc-8951-2fac92b4b334",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "PROJECT_NOT_FOUND",
+      "message": "Proyek 019a0000-d101-7000-8000-000000000999 tidak ditemukan"
+    },
+    "catatan": "proyek tidak terdaftar"
+  },
+  {
+    "demo": "DEMO-05",
+    "step": 4,
+    "waktu": "2026-12-16 09:08:57 WIB",
+    "peran": "TW2",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/control-data",
+    "query": {
+      "periodStart": "2026-11-16",
+      "periodEnd": "2026-12-17"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***TW2",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "365dda53-c34a-4be4-b5dd-aa25095fbf54",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Anda bukan anggota proyek ini"
+    },
+    "catatan": "bukan anggota proyek"
+  },
+  {
+    "demo": "DEMO-05",
+    "step": 5,
+    "waktu": "2026-12-16 09:08:57 WIB",
+    "peran": "(tanpa token)",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/control-data",
+    "query": {
+      "periodStart": "2026-11-16",
+      "periodEnd": "2026-12-17"
+    },
+    "body": null,
+    "authorization": null,
+    "status": 401,
+    "diharapkan": 401,
+    "sesuai": true,
+    "xRequestId": "352f5d09-5515-4436-bc49-de7879957c94",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "UNAUTHORIZED",
+      "message": "Token tidak ada atau tidak sah"
+    },
+    "catatan": "tanpa token"
+  },
+  {
+    "demo": "DEMO-05",
+    "step": 6,
+    "waktu": "2026-12-16 09:08:57 WIB",
+    "peran": "TW",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/control-data",
+    "query": {
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-01-31"
+    },
+    "body": null,
+    "authorization": "Bearer mock-***TW",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "e61d7477-a8c2-4a5a-9bd9-2a24e4abebb0",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "periodStart": "2020-01-01",
+      "periodEnd": "2020-01-31",
+      "generatedAt": "2026-12-16T02:08:57Z",
+      "riskIssues": [
+        {
+          "riskIssueId": "019a0001-5555-7555-8555-000000000001",
+          "type": "RISK",
+          "title": "Data uji dari klien bisa terlambat",
+          "description": "Klien belum mengirim contoh data, pengujian modul laporan bisa mundur.",
+          "impactLevel": "MEDIUM",
+          "status": "IN_PROGRESS",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "createdAt": "2026-12-11T02:00:00Z",
+          "closedAt": null,
+          "resolutionNote": null
+        },
+        {
+          "riskIssueId": "019a0001-5555-7555-8555-000000000002",
+          "type": "ISSUE",
+          "title": "Akses VPN klien belum diberikan",
+          "description": "Tim belum bisa mengakses server klien untuk instalasi awal.",
+          "impactLevel": "HIGH",
+          "status": "OPEN",
+          "picAccountId": "019a0000-f101-7000-8000-000000000007",
+          "createdAt": "2026-12-11T02:00:00Z",
+          "closedAt": null,
+          "resolutionNote": null
+        },
+        {
+          "riskIssueId": "01a27c9c-2233-7328-aebc-cbda50d11b3d",
+          "type": "RISK",
+          "title": "Vendor hosting terlambat menyediakan server",
+          "description": "Server produksi belum siap, rilis tahap 1 bisa mundur.",
+          "impactLevel": "HIGH",
+          "status": "OPEN",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "createdAt": "2026-12-16T02:08:56Z",
+          "closedAt": null,
+          "resolutionNote": null
+        }
+      ],
+      "changeLog": []
+    },
+    "catatan": "periode kosong"
+  }
+]
