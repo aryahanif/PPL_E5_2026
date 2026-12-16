@@ -19,9 +19,14 @@ use App\Integrations\Mock\MockBaselineDirectory;
 use App\Integrations\Mock\MockIdentityProvider;
 use App\Integrations\Mock\MockProjectDirectory;
 use App\Integrations\Mock\MockTaskDirectory;
+use Closure;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Contracts\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Support\ServiceProvider;
 use RuntimeException;
 
@@ -41,7 +46,7 @@ class AppServiceProvider extends ServiceProvider
                     config('e5.live.timeout'),
                     config('e5.live.f1.service_token') ?: null,
                     config('e5.live.f1.role_map'),
-                    fn () => $app->bound('request') ? $app['request']->bearerToken() : null,
+                    $this->currentToken($app),
                     $app->make(ProjectMemberSource::class),
                 ),
                 default => throw new RuntimeException('F1_MODE must be mock or live.'),
@@ -62,7 +67,7 @@ class AppServiceProvider extends ServiceProvider
                     config('e5.live.d1.token') ?: null,
                     config('e5.live.d1.active_statuses'),
                     $app->make(ProjectMemberSource::class),
-                    fn () => $app->bound('request') ? $app['request']->bearerToken() : null,
+                    $this->currentToken($app),
                 ),
                 default => throw new RuntimeException('D1_MODE must be mock or live.'),
             };
@@ -75,7 +80,7 @@ class AppServiceProvider extends ServiceProvider
                     $this->required('e5.live.e3.base_url', 'E3_BASE_URL'),
                     config('e5.live.timeout'),
                     config('e5.live.e3.token') ?: null,
-                    fn () => $app->bound('request') ? $app['request']->bearerToken() : null,
+                    $this->currentToken($app),
                 ),
                 default => throw new RuntimeException('E3_MODE must be mock or live.'),
             };
@@ -87,11 +92,31 @@ class AppServiceProvider extends ServiceProvider
                 'live' => new HttpTaskDirectory(
                     $this->required('e5.live.e4.base_url', 'E4_BASE_URL'),
                     config('e5.live.timeout'),
-                    fn () => $app->bound('request') ? $app['request']->bearerToken() : null,
+                    $this->currentToken($app),
                 ),
                 default => throw new RuntimeException('E4_MODE must be mock or live.'),
             };
         });
+    }
+
+    /**
+     * The F-1 JWT of the user being served, forwarded to F-1, D-1, E-3 and E-4: the Bearer token on
+     * API calls, the token kept in the session after the web login (F1LoginController) on pages.
+     *
+     * @return Closure(): ?string
+     */
+    private function currentToken(Application $app): Closure
+    {
+        return function () use ($app): ?string {
+            if (! $app->bound('request')) {
+                return null;
+            }
+
+            $request = $app['request'];
+            $sessionToken = $request->hasSession() ? $request->session()->get('f1Token') : null;
+
+            return $request->bearerToken() ?? (is_string($sessionToken) ? $sessionToken : null);
+        };
     }
 
     /** A live setting that must be present; fail at first use with the variable to fill in. */
@@ -121,16 +146,34 @@ class AppServiceProvider extends ServiceProvider
             return app(IdentityProvider::class)->find(substr($token, 5));
         });
 
-        // Pages: account chosen on the dev-login screen, kept in the session.
-        // In live mode there is no page login yet (needs F-1's login), so no session is accepted.
+        // Pages. mock: account chosen on /dev-login, its id kept in the session.
+        // live: the F-1 JWT kept in the session by /login, verified again on every request like an
+        // API token, so an expired, revoked or deactivated account is sent back to /login.
         Auth::viaRequest('mock-session', function (Request $request): ?Account {
             if (config('e5.modes.f1') === 'live') {
-                return null;
+                $token = $request->hasSession() ? $request->session()->get('f1Token') : null;
+
+                return is_string($token) && $token !== ''
+                    ? app(BearerTokenAuthenticator::class)->authenticateToken($token)
+                    : null;
             }
 
             $accountId = $request->hasSession() ? $request->session()->get('accountId') : null;
 
             return $accountId ? app(IdentityProvider::class)->find($accountId) : null;
+        });
+
+        // POST /login: 5 attempts a minute per IP and username, so passwords cannot be guessed quickly.
+        RateLimiter::for('f1-login', function (Request $request) {
+            $key = Str::lower((string) $request->input('emailOrUsername')).'|'.$request->ip();
+
+            return Limit::perMinute(5)->by($key)->response(function (Request $request, array $headers) {
+                $seconds = (int) ($headers['Retry-After'] ?? 60);
+
+                return redirect('/login')
+                    ->withInput($request->only('emailOrUsername'))
+                    ->withErrors(['login' => "Terlalu banyak percobaan masuk. Coba lagi dalam {$seconds} detik."]);
+            });
         });
     }
 }

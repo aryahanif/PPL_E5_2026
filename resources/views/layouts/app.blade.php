@@ -75,7 +75,9 @@
         .search kbd { margin-left:auto; font:600 11px Inter, sans-serif; padding:1px 6px; border:1px solid var(--line); border-radius:6px; background:#fff; }
         .bell { position:relative; display:grid; place-items:center; width:36px; height:36px; border-radius:8px; border:1px solid var(--line); background:#fff; color:var(--muted); }
         .bell::after { content:""; position:absolute; top:7px; right:8px; width:7px; height:7px; border-radius:50%; background:var(--danger); border:2px solid #fff; }
-        .content { padding:28px; max-width:1200px; width:100%; margin:0 auto; }
+        /* Column layout so the footer stays at the bottom of the screen even when the page is short. */
+        .main { display:flex; flex-direction:column; min-height:100vh; min-width:0; }
+        .content { flex:1 0 auto; padding:28px; max-width:1200px; width:100%; margin:0 auto; }
         .app-footer { display:flex; justify-content:space-between; gap:8px 20px; flex-wrap:wrap; padding:14px 28px; border-top:1px solid var(--line); color:var(--muted); font-size:11px; }
         #nav-toggle, .nav-open { display:none; }
 
@@ -211,8 +213,9 @@
         .hint { margin-top:6px; color:var(--muted); font-size:12px; }
         .input { position:relative; }
         .input .icon { position:absolute; left:12px; top:50%; transform:translateY(-50%); color:var(--muted); pointer-events:none; }
-        .input input { padding-left:38px; }
-        input[type=text], input[type=date], input[type=time], select, textarea {
+        /* :not() raises specificity above input[type=text] below, whose padding shorthand would hide the icon gap. */
+        .input input:not([type=checkbox]):not([type=radio]) { padding-left:38px; }
+        input[type=text], input[type=password], input[type=date], input[type=time], select, textarea {
             width:100%; font:inherit; padding:9px 12px; border:1px solid var(--line-strong); border-radius:8px; background:#fff; color:var(--ink); transition:border-color .15s, box-shadow .15s;
         }
         input:focus, select:focus, textarea:focus { outline:0; border-color:var(--accent); box-shadow:0 0 0 3px var(--accent-ring); }
@@ -250,8 +253,11 @@
         .actions { display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
         .actions form, .hero-side form, .page-head form { margin:0; }
 
-        /* Guest pages (dev login) */
-        .guest { min-height:100vh; display:grid; place-items:center; padding:24px 16px; background:var(--surface-2); }
+        /* Guest pages (dev login, F-1 login) */
+        /* The card is centred in the free space (margin:auto); the footer sits at the bottom, full width. */
+        .guest { min-height:100vh; display:flex; flex-direction:column; align-items:center; padding:24px 16px 0; background:var(--surface-2); }
+        .guest > :first-child { margin-top:auto; }
+        .guest > .app-footer { align-self:stretch; margin:auto -16px 0; padding-top:14px; }
         .guest-card { width:min(640px, 100%); }
         /* The brand is white on the navy sidebar; on the light login page it is navy. */
         .guest .brand { color:var(--ink); }
@@ -313,7 +319,7 @@
             </div>
         </aside>
 
-        <div>
+        <div class="main">
             <header class="topbar">
                 <label for="nav-toggle" class="nav-open" aria-label="Buka menu"><x-icon name="menu" /></label>
                 <nav class="crumbs">

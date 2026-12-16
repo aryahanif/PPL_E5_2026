@@ -163,8 +163,9 @@ class LiveAuthenticationTest extends TestCase
         $this->post('/dev-login', ['accountId' => 'acc-pm'])->assertNotFound();
     }
 
-    public function test_pages_do_not_accept_a_session_in_live_mode(): void
+    public function test_pages_do_not_accept_a_dev_login_session_in_live_mode(): void
     {
-        $this->withSession(['accountId' => 'acc-pm'])->get('/projects')->assertRedirect('/dev-login');
+        // Only a session made by the F-1 login (/login, with its F-1 token) counts in live mode.
+        $this->withSession(['accountId' => 'acc-pm'])->get('/projects')->assertRedirect('/login');
     }
 }

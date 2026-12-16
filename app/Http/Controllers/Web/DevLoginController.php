@@ -7,9 +7,9 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 
 /**
- * Screen 1: pick a mock F-1 account. Replaced by real F-1 login later.
+ * Screen 1 in mock mode: pick a mock F-1 account.
  * Not available when F-1 runs live: choosing an account without a password would let anyone
- * sign in as anyone.
+ * sign in as anyone. The live login is F1LoginController (/login), which also handles /logout.
  */
 class DevLoginController extends Controller
 {
@@ -34,13 +34,6 @@ class DevLoginController extends Controller
         $request->session()->put('accountId', $data['accountId']);
 
         return redirect('/projects');
-    }
-
-    public function destroy(Request $request)
-    {
-        $request->session()->invalidate();
-
-        return redirect('/dev-login');
     }
 
     private function abortIfLive(): void
