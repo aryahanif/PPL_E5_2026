@@ -1,0 +1,1452 @@
+[
+  {
+    "langkah": "UAT-03_00",
+    "waktu": "2026-12-23 23:06:37 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/meetings",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "af7eb56e-931a-46ea-a619-edd4c0c27eca",
+    "respons": [
+      {
+        "meetingId": "01a28348-4437-7357-a375-f3c1b8ef2908",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "title": "rapat nasgor",
+        "scheduledAt": "2026-12-17T09:20:00Z",
+        "location": "Ciparay",
+        "status": "DONE",
+        "participants": [
+          {
+            "participantId": "01a28348-44d5-7379-be4e-620276e02912",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Arya raihan hanif",
+            "attended": true
+          },
+          {
+            "participantId": "01a28348-44d3-70ae-b35f-90473f89ff73",
+            "participantType": "INTERNAL",
+            "accountId": "01929b4a-b234-7088-af45-3c4d5e6f7081",
+            "displayName": "Maelani (TW)",
+            "attended": true
+          },
+          {
+            "participantId": "01a28348-44d0-71e6-93da-13123984c087",
+            "participantType": "INTERNAL",
+            "accountId": "01929b4a-c345-7199-bf56-4d5e6f708192",
+            "displayName": "Amaliyah (TL)",
+            "attended": true
+          },
+          "... total 4"
+        ],
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "momStatus": "FINAL",
+        "createdAt": "2026-12-17T09:14:41Z",
+        "updatedAt": "2026-12-17T09:14:53Z"
+      },
+      {
+        "meetingId": "01a25a33-28f9-7312-9306-f04f7860bb3f",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "title": "Uji integrasi D-1",
+        "scheduledAt": "2026-12-15T02:46:00Z",
+        "location": "Ciparay",
+        "status": "DONE",
+        "participants": [
+          {
+            "participantId": "01a25a33-29b9-7029-8679-d8cc64bf52cd",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "019a0000-f101-7000-8000-000000000042",
+            "attended": false
+          }
+        ],
+        "momId": "01a25a8d-c000-73ae-a233-2b12939d5827",
+        "momStatus": "FINAL",
+        "createdAt": "2026-12-09T09:47:11Z",
+        "updatedAt": "2026-12-09T11:23:17Z"
+      }
+    ],
+    "catatan": "cari MoM FINAL"
+  },
+  {
+    "langkah": "UAT-03_00",
+    "waktu": "2026-12-23 23:06:37 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "POST /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/meetings",
+    "query": null,
+    "body": {
+      "title": "Rapat UAT minggu 12",
+      "scheduledAt": "2026-12-22T09:00:00+07:00",
+      "location": "Ruang Rapat 2",
+      "participants": [
+        {
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14"
+        },
+        {
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-c345-7199-bf56-4d5e6f708192"
+        },
+        {
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-b234-7088-af45-3c4d5e6f7081"
+        }
+      ]
+    },
+    "status": 201,
+    "xRequestId": "5af81b93-61c4-44de-acc3-fd6f31e07439",
+    "respons": {
+      "meetingId": "01a2a3a7-90a4-7047-bfb8-9b1ee0a1bcaa",
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+      "title": "Rapat UAT minggu 12",
+      "scheduledAt": "2026-12-22T02:00:00Z",
+      "location": "Ruang Rapat 2",
+      "status": "SCHEDULED",
+      "participants": [
+        {
+          "participantId": "01a2a3a7-90aa-72dd-a757-416148d7a239",
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-b234-7088-af45-3c4d5e6f7081",
+          "displayName": "Maelani (TW)",
+          "attended": false
+        },
+        {
+          "participantId": "01a2a3a7-90a9-733a-9073-562ddeeb1443",
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-c345-7199-bf56-4d5e6f708192",
+          "displayName": "Amaliyah (TL)",
+          "attended": false
+        },
+        {
+          "participantId": "01a2a3a7-90a7-7142-8c57-2ed3f2c5b19b",
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+          "displayName": "PM Uji (Demo)",
+          "attended": false
+        }
+      ],
+      "momId": null,
+      "momStatus": null,
+      "createdAt": "2026-12-23T16:06:37Z",
+      "updatedAt": "2026-12-23T16:06:37Z"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_00",
+    "waktu": "2026-12-23 23:06:37 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "PATCH /api/v1/meetings/01a2a3a7-90a4-7047-bfb8-9b1ee0a1bcaa/status",
+    "query": null,
+    "body": {
+      "status": "DONE"
+    },
+    "status": 200,
+    "xRequestId": "aa55ef60-4110-4353-b605-a1695f15999e",
+    "respons": {
+      "meetingId": "01a2a3a7-90a4-7047-bfb8-9b1ee0a1bcaa",
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+      "title": "Rapat UAT minggu 12",
+      "scheduledAt": "2026-12-22T02:00:00Z",
+      "location": "Ruang Rapat 2",
+      "status": "DONE",
+      "participants": [
+        {
+          "participantId": "01a2a3a7-90aa-72dd-a757-416148d7a239",
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-b234-7088-af45-3c4d5e6f7081",
+          "displayName": "Maelani (TW)",
+          "attended": false
+        },
+        {
+          "participantId": "01a2a3a7-90a9-733a-9073-562ddeeb1443",
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-c345-7199-bf56-4d5e6f708192",
+          "displayName": "Amaliyah (TL)",
+          "attended": false
+        },
+        {
+          "participantId": "01a2a3a7-90a7-7142-8c57-2ed3f2c5b19b",
+          "participantType": "INTERNAL",
+          "accountId": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+          "displayName": "PM Uji (Demo)",
+          "attended": false
+        }
+      ],
+      "momId": null,
+      "momStatus": null,
+      "createdAt": "2026-12-23T16:06:37Z",
+      "updatedAt": "2026-12-23T16:06:37Z"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_00",
+    "waktu": "2026-12-23 23:06:38 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TW",
+    "akun": "maelani.tw",
+    "authorization": "Bearer eyJ***",
+    "request": "POST /api/v1/meetings/01a2a3a7-90a4-7047-bfb8-9b1ee0a1bcaa/mom",
+    "query": null,
+    "body": {
+      "meetingDate": "2026-12-22",
+      "discussion": "Pembahasan uji UAT minggu 12.",
+      "decision": "Perubahan dicatat sebagai change request.",
+      "changeSummary": "Dua permintaan perubahan.",
+      "attendance": [],
+      "actionItems": []
+    },
+    "status": 201,
+    "xRequestId": "1be1a3b7-8f6e-4f63-b100-e8e15bad7921",
+    "respons": {
+      "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+      "meetingId": "01a2a3a7-90a4-7047-bfb8-9b1ee0a1bcaa",
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+      "meetingDate": "2026-12-22",
+      "discussion": "Pembahasan uji UAT minggu 12.",
+      "decision": "Perubahan dicatat sebagai change request.",
+      "changeSummary": "Dua permintaan perubahan.",
+      "status": "DRAFT",
+      "writtenBy": "01929b4a-b234-7088-af45-3c4d5e6f7081",
+      "reviewedBy": null,
+      "reviewNote": null,
+      "finalizedAt": null,
+      "actionItems": [],
+      "createdAt": "2026-12-23T16:06:38Z",
+      "updatedAt": "2026-12-23T16:06:38Z"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_00",
+    "waktu": "2026-12-23 23:06:38 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TW",
+    "akun": "maelani.tw",
+    "authorization": "Bearer eyJ***",
+    "request": "PATCH /api/v1/moms/01a2a3a7-92e3-72ba-a95b-f56830027e5f/status",
+    "query": null,
+    "body": {
+      "status": "IN_REVIEW"
+    },
+    "status": 200,
+    "xRequestId": "026ee1e2-7204-4c5f-9cd9-96075d823fe3",
+    "respons": {
+      "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+      "meetingId": "01a2a3a7-90a4-7047-bfb8-9b1ee0a1bcaa",
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+      "meetingDate": "2026-12-22",
+      "discussion": "Pembahasan uji UAT minggu 12.",
+      "decision": "Perubahan dicatat sebagai change request.",
+      "changeSummary": "Dua permintaan perubahan.",
+      "status": "IN_REVIEW",
+      "writtenBy": "01929b4a-b234-7088-af45-3c4d5e6f7081",
+      "reviewedBy": null,
+      "reviewNote": null,
+      "finalizedAt": null,
+      "actionItems": [],
+      "createdAt": "2026-12-23T16:06:38Z",
+      "updatedAt": "2026-12-23T16:06:38Z"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_00",
+    "waktu": "2026-12-23 23:06:38 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "PATCH /api/v1/moms/01a2a3a7-92e3-72ba-a95b-f56830027e5f/status",
+    "query": null,
+    "body": {
+      "status": "FINAL"
+    },
+    "status": 200,
+    "xRequestId": "a84013ca-27e1-433d-92a1-679aca61fa1a",
+    "respons": {
+      "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+      "meetingId": "01a2a3a7-90a4-7047-bfb8-9b1ee0a1bcaa",
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+      "meetingDate": "2026-12-22",
+      "discussion": "Pembahasan uji UAT minggu 12.",
+      "decision": "Perubahan dicatat sebagai change request.",
+      "changeSummary": "Dua permintaan perubahan.",
+      "status": "FINAL",
+      "writtenBy": "01929b4a-b234-7088-af45-3c4d5e6f7081",
+      "reviewedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+      "reviewNote": null,
+      "finalizedAt": "2026-12-23T16:06:38Z",
+      "actionItems": [],
+      "createdAt": "2026-12-23T16:06:38Z",
+      "updatedAt": "2026-12-23T16:06:38Z"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_07",
+    "waktu": "2026-12-23 23:06:38 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "385761d8-fcc9-4bf2-bcfc-23343d4c34b6",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      {
+        "changeRequestId": "01a25aa2-5fce-70e4-955e-915d43ed2cb2",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a25a8d-c000-73ae-a233-2b12939d5827",
+        "changeDescription": "Uji baseline E-3 saat revisi DRAFT (INT-03)",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": null,
+        "impact": null,
+        "affectedTaskIds": [],
+        "analyzedBy": null,
+        "status": "PENDING_ANALYSIS",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "019a0000-f101-7000-8000-000000000007",
+        "createdAt": "2026-12-09T11:48:40Z",
+        "updatedAt": "2026-12-09T11:48:40Z"
+      },
+      "... total 4"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_07",
+    "waktu": "2026-12-23 23:06:43 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TW",
+    "akun": "maelani.tw",
+    "authorization": "Bearer eyJ***",
+    "request": "POST /api/v1/change-requests",
+    "query": null,
+    "body": {
+      "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+      "changeDescription": "Percobaan TW (harus ditolak)",
+      "source": "USER",
+      "changeType": "TASK",
+      "isFormalCr": true
+    },
+    "status": 403,
+    "xRequestId": "b1101aa2-e51e-446a-a3de-bd682faa85e9",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PM atau TL yang dapat mencatat perubahan"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_07",
+    "waktu": "2026-12-23 23:06:44 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "3efd0aaf-afa4-4fbc-afd9-8cd99582a013",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      {
+        "changeRequestId": "01a25aa2-5fce-70e4-955e-915d43ed2cb2",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a25a8d-c000-73ae-a233-2b12939d5827",
+        "changeDescription": "Uji baseline E-3 saat revisi DRAFT (INT-03)",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": null,
+        "impact": null,
+        "affectedTaskIds": [],
+        "analyzedBy": null,
+        "status": "PENDING_ANALYSIS",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "019a0000-f101-7000-8000-000000000007",
+        "createdAt": "2026-12-09T11:48:40Z",
+        "updatedAt": "2026-12-09T11:48:40Z"
+      },
+      "... total 4"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_01",
+    "waktu": "2026-12-23 23:06:50 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "7df1c08d-b854-4415-95a1-ff628f4630a6",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": null,
+        "impact": null,
+        "affectedTaskIds": [],
+        "analyzedBy": null,
+        "status": "PENDING_ANALYSIS",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:06:48Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      "... total 5"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_09",
+    "waktu": "2026-12-23 23:06:50 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "ff5befdc-9b38-4bdd-82dd-6088c9831aa9",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": null,
+        "impact": null,
+        "affectedTaskIds": [],
+        "analyzedBy": null,
+        "status": "PENDING_ANALYSIS",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:06:48Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      "... total 5"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_09",
+    "waktu": "2026-12-23 23:06:55 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "PATCH /api/v1/change-requests/01a2a3a7-bc3f-726c-aed3-21f549858ba8/analysis",
+    "query": null,
+    "body": {
+      "impact": "Percobaan PM (harus ditolak)",
+      "affectedTaskIds": []
+    },
+    "status": 403,
+    "xRequestId": "87072933-d63b-42f5-8149-d6f87a701c87",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya TL yang dapat menganalisis change request"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_09",
+    "waktu": "2026-12-23 23:06:55 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "d970ceba-b576-436d-8d05-40f3f0db4f84",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": null,
+        "impact": null,
+        "affectedTaskIds": [],
+        "analyzedBy": null,
+        "status": "PENDING_ANALYSIS",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:06:48Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      "... total 5"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_02",
+    "waktu": "2026-12-23 23:06:58 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "aeb90e5d-417f-414d-a5f3-c936cd5ee4dd",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "ANALYZED",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:06:57Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      "... total 5"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_08",
+    "waktu": "2026-12-23 23:06:59 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "3afa344e-be66-4a99-adc2-503eddf8ada0",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "ANALYZED",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:06:57Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      "... total 5"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_08",
+    "waktu": "2026-12-23 23:07:00 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TW",
+    "akun": "maelani.tw",
+    "authorization": "Bearer eyJ***",
+    "request": "PATCH /api/v1/change-requests/01a2a3a7-bc3f-726c-aed3-21f549858ba8/decision",
+    "query": null,
+    "body": {
+      "decision": "APPROVED",
+      "decisionNote": "Percobaan TW (harus ditolak)"
+    },
+    "status": 403,
+    "xRequestId": "25b8dcf8-4007-45e6-b750-1589760dea6b",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PM atau TL yang dapat memutuskan change request"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_08",
+    "waktu": "2026-12-23 23:07:00 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "da855779-f12a-407f-96e9-47ae92a2552d",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "ANALYZED",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:06:57Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      "... total 5"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_10",
+    "waktu": "2026-12-23 23:07:03 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "PATCH /api/v1/change-requests/01a2a3a7-bc3f-726c-aed3-21f549858ba8/decision",
+    "query": null,
+    "body": {
+      "decision": "APPROVED"
+    },
+    "status": 400,
+    "xRequestId": "a3bfbbd4-ae10-4200-9358-81ffe5b5903b",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: decisionNote"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-03_10",
+    "waktu": "2026-12-23 23:07:03 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "98f61a58-f061-477e-8ae5-633ba50dd982",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "ANALYZED",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:06:57Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      "... total 5"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_03",
+    "waktu": "2026-12-23 23:07:06 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "0abefe91-3d75-4d99-a512-2d890b6f77b2",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:07:05Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:07:05Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-4ee6-730f-9b98-94e879ebc175",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 22:59): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:00:06Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T15:59:47Z",
+        "updatedAt": "2026-12-23T16:00:06Z"
+      },
+      "... total 5"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_04",
+    "waktu": "2026-12-23 23:07:12 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "9d2adfaf-56e3-4d72-af41-9698e437f785",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a8-082e-7369-9085-f80d215ba3f7",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 23:06): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "ANALYZED",
+        "decisionNote": null,
+        "decidedBy": null,
+        "decidedAt": null,
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:07:08Z",
+        "updatedAt": "2026-12-23T16:07:10Z"
+      },
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:07:05Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:07:05Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      "... total 6"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_05",
+    "waktu": "2026-12-23 23:07:15 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "TL",
+    "akun": "amaliyah.tl",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "92da6e10-bb1e-45ef-b343-a7e126b8e64a",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a8-082e-7369-9085-f80d215ba3f7",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 23:06): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:07:13Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:07:08Z",
+        "updatedAt": "2026-12-23T16:07:13Z"
+      },
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:07:05Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:07:05Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      "... total 6"
+    ],
+    "catatan": "pemeriksaan data"
+  },
+  {
+    "langkah": "UAT-03_06",
+    "waktu": "2026-12-23 23:07:15 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+    "query": null,
+    "body": null,
+    "status": 200,
+    "xRequestId": "d03bf0a7-e7ae-47a3-ad2b-d847b5e4f5d9",
+    "respons": [
+      {
+        "changeRequestId": "01a2a3a8-082e-7369-9085-f80d215ba3f7",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 23:06): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:07:13Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:07:08Z",
+        "updatedAt": "2026-12-23T16:07:13Z"
+      },
+      {
+        "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+        "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+        "source": "USER",
+        "changeType": "SCOPE",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+        "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "APPROVED",
+        "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+        "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+        "decidedAt": "2026-12-23T16:07:05Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:06:48Z",
+        "updatedAt": "2026-12-23T16:07:05Z"
+      },
+      {
+        "changeRequestId": "01a2a3a1-a357-7175-b705-ffdf10388933",
+        "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+        "momId": "01a28349-deaf-71bf-a68e-91a255f52603",
+        "changeDescription": "CR-B UAT minggu 12 (23/12 22:59): ganti pustaka grafik dashboard",
+        "source": "USER",
+        "changeType": "TASK",
+        "isFormalCr": true,
+        "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+        "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+        "affectedTaskIds": [
+          "01a282ee-069e-724b-a86e-722998638122"
+        ],
+        "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "status": "REJECTED",
+        "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+        "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "decidedAt": "2026-12-23T16:00:14Z",
+        "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+        "createdAt": "2026-12-23T16:00:09Z",
+        "updatedAt": "2026-12-23T16:00:14Z"
+      },
+      "... total 6"
+    ],
+    "catatan": "pemeriksaan data"
+  }
+]
