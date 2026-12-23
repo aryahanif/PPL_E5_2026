@@ -1,0 +1,540 @@
+Uji otomatis E-5 (PHPUnit) — dijalankan 23 Dec 2026 20:18:48 WIB
+Repo: https://github.com/aryahanif/PPL_E5_2026  commit: d2d75d4c4ee9cbe5941132438445f35e4b7be3e7 (tag minggu-11: d2d75d4)
+PHP: 8.3.6  Composer: 2.8.12
+Perintah: vendor/bin/phpunit --colors=never (seluruh suite), lalu --testdox untuk tes per fitur
+======================================================================
+............................................................... 630 / 644 ( 97%)
+..............                                                  644 / 644 (100%)
+
+Time: 00:38.268, Memory: 79.00 MB
+
+OK (644 tests, 2539 assertions)
+======================================================================
+Testdox per fitur (filter: Meeting|Mom|ActionItem|ChangeRequest|ChangeLog|RiskIssue|ProjectIndicator|ControlData|WebLogin):
+PHPUnit 12.5.39 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.6
+Configuration: /home/claude/aryahanif/ppl_e5_2026/phpunit.xml
+
+...............................................................  63 / 435 ( 14%)
+............................................................... 126 / 435 ( 28%)
+............................................................... 189 / 435 ( 43%)
+............................................................... 252 / 435 ( 57%)
+............................................................... 315 / 435 ( 72%)
+............................................................... 378 / 435 ( 86%)
+.........................................................       435 / 435 (100%)
+
+Time: 00:24.979, Memory: 75.00 MB
+
+Action Item List (Tests\Feature\ActionItemList)
+ ✔ Pm sees all items sorted by due date with exact shape
+ ✔ Tl sees all items
+ ✔ Tw sees only own items
+ ✔ Mine limits pm to own items
+ ✔ Overdue filter
+ ✔ Status filter
+ ✔ Project filter
+ ✔ Non member gets empty list
+ ✔ Item of non final mom is hidden
+ ✔ Invalid status is 400
+ ✔ Invalid overdue is 400
+ ✔ Without token is 401
+ ✔ Unknown project is 404
+ ✔ Project filter for non member is 403
+
+Action Item Overdue Boundary (Tests\Feature\ActionItemOverdueBoundary)
+ ✔ Due today is not overdue at the first second of the day in wib
+ ✔ Due today is not overdue at the last second of the day in wib
+ ✔ Item is overdue at midnight wib while utc is still the previous day
+ ✔ Overdue item can still be completed at the boundary
+
+Action Item Pages (Tests\Feature\ActionItemPages)
+ ✔ Tw sees only own items and no all tab
+ ✔ Tw cannot widen the list with tab all
+ ✔ Pm mine tab shows only own and all tab shows everything
+ ✔ Tl sees all tab and kpis
+ ✔ Overdue badge is separate and only for late items
+ ✔ Done item is not flagged overdue
+ ✔ Items of non final mom are hidden
+ ✔ Empty project shows empty state
+ ✔ Non member and unknown project are rejected
+ ✔ Sidebar links to action items
+ ✔ Pic sees status form only on own items
+ ✔ Done item has no status control only history link
+ ✔ Source mom shows meeting title and date not a code
+ ✔ Cross project list shows project column and filters
+ ✔ Kpis count the active tab only
+ ✔ Tw cross project list has no all tab and only own items
+ ✔ Cross project filter rejects other projects
+ ✔ Sidebar links to cross project list outside a project
+ ✔ Pm sees history of any item
+ ✔ Pic can move status forward from history page
+ ✔ Tw cannot see history of others items
+ ✔ History rejects non member draft mom and unknown item
+ ✔ Non member cannot see history
+ ✔ Tw pic sees form for own item
+ ✔ Pic moves overdue item forward and history is written
+ ✔ Pic starts todo item and sees toast
+ ✔ Skipping a step is 409
+ ✔ Going backwards is 409
+ ✔ Non pic status change is rejected
+ ✔ Pm cannot change status of item they do not own
+ ✔ Unknown or empty status is rejected and item keeps status
+ ✔ Item of non final mom cannot change status
+ ✔ Non member cannot change status
+ ✔ Unknown item is 404
+
+Action Item Status (Tests\Feature\ActionItemStatus)
+ ✔ Pic moves forward and history is recorded
+ ✔ Overdue item can still be completed
+ ✔ Invalid status value is 400
+ ✔ Without token is 401
+ ✔ Pm who is not pic is 403
+ ✔ Non member is 403
+ ✔ Unknown item is 404
+ ✔ Done to in progress is 409
+ ✔ Todo to done is 409
+ ✔ Item of non final mom is 409
+
+Audit Event (Tests\Feature\AuditEvent)
+ ✔ Mom finalization writes one mom finalized event
+
+Change Log (Tests\Feature\ChangeLog)
+ ✔ Member sees all entries newest first with links
+ ✔ Status filter
+ ✔ Invalid status is 400
+ ✔ Without token is 401
+ ✔ Non member is 403
+ ✔ Unknown project is 404
+
+Change Log Record Resource (Tests\Feature\ChangeLogRecordResource)
+ ✔ Returns exactly the contract fields and enum values
+ ✔ Recorded nullable fields remain present and empty tasks are an array
+ ✔ Rejected entry keeps its status and decision note
+ ✔ Timestamps are converted to utc with a z suffix
+ ✔ Affected task ids are a json array even when relation keys are not sequential
+ ✔ Unloaded tasks return an empty array without lazy loading
+ ✔ Collection uses loaded task relations without extra queries or a data wrapper
+ ✔ Empty collection is an empty json array without a data wrapper
+
+Change Request Analysis (Tests\Feature\ChangeRequestAnalysis)
+ ✔ Tl analyzes formal cr and links baseline tasks and history
+ ✔ Missing baseline for scope is 400
+ ✔ Baseline or task from another project is 400
+ ✔ Impact is required and task ids must be unique
+ ✔ Recorded entry cannot be analyzed
+ ✔ Without token is 401
+ ✔ Pm tw and non member are 403
+ ✔ Unknown change request is 404
+
+Change Request Create (Tests\Feature\ChangeRequestCreate)
+ ✔ Pm records non formal change and history
+ ✔ Tl records formal cr as pending analysis
+ ✔ Required fields and enum values are 400
+ ✔ Mom must be final
+ ✔ Inactive project is 409
+ ✔ Without token is 401
+ ✔ Tw and non member are 403
+ ✔ Unknown mom is 404
+
+Change Request Decision (Tests\Feature\ChangeRequestDecision)
+ ✔ Pm approves analyzed cr and history has note
+ ✔ Tl rejects analyzed cr
+ ✔ Missing note or bad decision is 400
+ ✔ Without token is 401
+ ✔ Tw is 403 with message and non member is 403
+ ✔ Unknown change request is 404
+ ✔ Pending and recorded cr cannot be decided
+ ✔ Decided cr cannot be decided again
+ ✔ Second decision changes nothing and adds no history
+
+Change Request Pages (Tests\Feature\ChangeRequestPages)
+ ✔ Pm sees change log and record button
+ ✔ Tw sees change log without record button
+ ✔ Status filter narrows the list
+ ✔ Non member is 403
+ ✔ Tl records formal cr as pending analysis
+ ✔ Pm records adjustment as recorded
+ ✔ Tw cannot record
+ ✔ Empty fields are rejected
+ ✔ Non final mom is rejected
+ ✔ Tl sees analysis form and saves it
+ ✔ Analysis choices are loaded from live e3 and e4
+ ✔ Analysis form disables submission when e3 is unavailable
+ ✔ Analysis form disables submission when e4 is unavailable
+ ✔ Scope cr without baseline is rejected
+ ✔ Pm cannot analyze
+ ✔ Pm approves analyzed cr
+ ✔ Decision needs a reason
+ ✔ Tw cannot decide
+ ✔ Recorded adjustment cannot be decided
+
+Control Data (Tests\Feature\ControlData)
+ ✔ Returns exact control data schema from database without internal fields or wrappers
+ ✔ Nullable fields remain present and tasks may be empty
+ ✔ Project filter applies to every risk and change log branch
+ ✔ Change log contains only recorded and decided entries in created at order
+ ✔ Change log uses recorded creation time and formal decision time
+ ✔ Non closed risks outside the period remain included in created at order
+ ✔ Wib boundaries filter all timestamp branches with data set "one second before 00:00 WIB"
+ ✔ Wib boundaries filter all timestamp branches with data set "first day at 00:00 WIB"
+ ✔ Wib boundaries filter all timestamp branches with data set "last day at 23:30 WIB"
+ ✔ Wib boundaries filter all timestamp branches with data set "last day at 23:59:59 WIB"
+ ✔ Wib boundaries filter all timestamp branches with data set "one second after the period"
+ ✔ Controller passes immutable utc boundaries independently of server timezone
+ ✔ Pm tl and tw project members can read control data with data set "PM"
+ ✔ Pm tl and tw project members can read control data with data set "TL"
+ ✔ Pm tl and tw project members can read control data with data set "TW"
+ ✔ Invalid period is 400 with data set "both missing"
+ ✔ Invalid period is 400 with data set "start missing"
+ ✔ Invalid period is 400 with data set "end missing"
+ ✔ Invalid period is 400 with data set "empty start"
+ ✔ Invalid period is 400 with data set "empty end"
+ ✔ Invalid period is 400 with data set "both empty"
+ ✔ Invalid period is 400 with data set "reversed"
+ ✔ Invalid period is 400 with data set "invalid start"
+ ✔ Invalid period is 400 with data set "invalid end"
+ ✔ Invalid period is 400 with data set "impossible date"
+ ✔ Invalid period is 400 with data set "short date"
+ ✔ Invalid period is 400 with data set "start timestamp"
+ ✔ Invalid period is 400 with data set "end timestamp"
+ ✔ Invalid period is 400 with data set "start array"
+ ✔ Invalid period is 400 with data set "end array"
+ ✔ Missing authentication is 401
+ ✔ Unknown token is 401
+ ✔ Non member is 403
+ ✔ Unknown project is 404
+ ✔ No matching data is 200 with empty arrays and no wrapper
+ ✔ Risks are returned when change log is empty
+ ✔ Change log is returned when risks are empty
+ ✔ Same day period and inactive project reads are allowed
+
+Control Data Aggregation (Tests\Feature\ControlDataAggregation)
+ ✔ Returns exactly two keys with matching model collections
+ ✔ Project and period parameters are applied to both collections
+ ✔ Returns two empty eloquent collections when neither query matches
+ ✔ Returns risk issues when the change log is empty
+ ✔ Returns the change log when risk issues are empty
+ ✔ Preserves created at ascending order in each collection
+ ✔ Preserves loaded affected tasks without extra queries
+
+Control Data Change Log (Tests\Feature\ControlDataChangeLog)
+ ✔ Recorded entry created in the period is included
+ ✔ Recorded entries created outside the period are excluded
+ ✔ Recorded entry created inside the period is included when updated outside
+ ✔ Recorded entry created outside the period is excluded when updated inside
+ ✔ Approved and rejected entries are included by decided at
+ ✔ Decisions outside the period are excluded even when created inside with data set "approved"
+ ✔ Decisions outside the period are excluded even when created inside with data set "rejected"
+ ✔ Approved and rejected entries without decided at are excluded
+ ✔ Pending analysis and analyzed entries are excluded
+ ✔ Pending analysis and analyzed entries with decided at in the period are excluded
+ ✔ Other project entries are excluded from all status branches
+ ✔ Results are ordered by created at ascending
+ ✔ Recorded period boundaries are inclusive
+ ✔ Decision period boundaries are inclusive with data set "approved"
+ ✔ Decision period boundaries are inclusive with data set "rejected"
+ ✔ Period without data returns an empty collection
+ ✔ Affected tasks are eager loaded for each entry
+
+Control Data Risk Issues (Tests\Feature\ControlDataRiskIssues)
+ ✔ Open risk is included when unchanged before the period
+ ✔ In progress issue is included when updated after the period
+ ✔ Non closed records created after the period are included
+ ✔ Closed risks are filtered by updated at
+ ✔ Other project records are excluded from both query branches
+ ✔ Project parameter is used for each query
+ ✔ Results are ordered by created at ascending
+ ✔ Period boundaries are inclusive for closed records
+ ✔ Returns an empty result when the project has no matching records
+
+Http Project Directory (Tests\Feature\HttpProjectDirectory)
+ ✔ Meetings endpoint is 503 not 404 when d1 refuses the token
+ ✔ Meetings endpoint is still 404 when d1 does not know the project
+
+Meeting Create (Tests\Feature\MeetingCreate)
+ ✔ Pm creates meeting and history row
+ ✔ Validation errors are 400
+ ✔ Internal participant outside project is 400
+ ✔ Without token is 401
+ ✔ Tl is 403
+ ✔ Tw is 403
+ ✔ Non member is 403
+ ✔ Unknown project is 404
+ ✔ Inactive project is 409
+
+Meeting List (Tests\Feature\MeetingList)
+ ✔ Member gets meetings newest first without wrapper
+ ✔ Status filter
+ ✔ Invalid status is 400
+ ✔ Missing or unknown token is 401
+ ✔ Non member is 403
+ ✔ Unknown project is 404
+
+Meeting Pages (Tests\Feature\MeetingPages)
+ ✔ Pm sees schedule button and form
+ ✔ Status tab filters meeting list
+ ✔ Tw does not see schedule button and form is 403
+ ✔ Pm schedules meeting with internal and client participants
+ ✔ Schedule with empty fields shows indonesian errors
+ ✔ Schedule with non member participant is rejected
+ ✔ Inactive project shows message and post is 409
+ ✔ Tw cannot post schedule
+ ✔ Pm sees status buttons on scheduled meeting and marks done
+ ✔ Pm cancels scheduled meeting
+ ✔ Done meeting cannot change status again
+ ✔ Tl sees detail without buttons and patch is 403
+ ✔ Non member meeting detail is 403
+ ✔ Unknown meeting is 404
+
+Meeting Show (Tests\Feature\MeetingShow)
+ ✔ Member gets detail with mom
+ ✔ Without token is 401
+ ✔ Non member is 403
+ ✔ Unknown meeting is 404
+
+Meeting Status (Tests\Feature\MeetingStatus)
+ ✔ Pm marks scheduled meeting done and history is written
+ ✔ Pm cancels scheduled meeting
+ ✔ Invalid status value is 400
+ ✔ Without token is 401
+ ✔ Tl is 403
+ ✔ Tw is 403
+ ✔ Non member is 403
+ ✔ Unknown meeting is 404
+ ✔ Transition from done is 409
+
+Mom List Page (Tests\Feature\MomListPage)
+ ✔ Member sees moms of the project
+ ✔ Every role can open the list
+ ✔ Status filter narrows the table
+ ✔ Project without mom shows empty state
+ ✔ Sidebar links to the list
+ ✔ Guest is sent to dev login
+ ✔ Non member is 403
+ ✔ Unknown project is 404
+
+Mom Pages (Tests\Feature\MomPages)
+ ✔ Tw sees write mom on done meeting without mom
+ ✔ Pm does not see write mom button
+ ✔ Meeting with mom shows view link and badge
+ ✔ Scheduled meeting has no write mom button
+ ✔ Tw sees editor with wi05 sections
+ ✔ Pm and tl get 403 on editor
+ ✔ Non member is rejected
+ ✔ Editor for meeting that is not done is 409
+ ✔ Saving mom in inactive project is 409
+ ✔ Editor for meeting with mom redirects to view
+ ✔ Tw saves draft with two todo items and attendance
+ ✔ Tw submits for review in one step
+ ✔ Save with empty fields returns indonesian errors and keeps input
+ ✔ Editor shows errors and old input after failed save
+ ✔ Due date before meeting date is rejected
+ ✔ Pic outside project is rejected
+ ✔ Save without attendance or action items is allowed
+ ✔ Tw edits draft updates removes and adds rows
+ ✔ Revision shows review note and tw resubmits
+ ✔ Editor is closed for in review and final
+ ✔ Non tw cannot open or save edit
+ ✔ Tw sees edit button on draft and revision only
+ ✔ Final mom view shows all content
+ ✔ Tl sees review buttons only when in review
+ ✔ Tl does not see review buttons on draft
+ ✔ Tl finalizes in review mom
+ ✔ Tl request revision without note fails
+ ✔ Tl request revision with note
+ ✔ Review of mom not in review is 409
+ ✔ Invalid review status is rejected
+ ✔ Tw cannot see or use review actions
+ ✔ Pm cannot see or use review actions
+ ✔ Unknown mom is 404
+ ✔ Full flow write submit revise resubmit finalize
+
+Mom Show (Tests\Feature\MomShow)
+ ✔ Member reads mom with action items
+ ✔ Pm can read mom
+ ✔ Overdue is computed
+ ✔ Without token is 401
+ ✔ Non member is 403
+ ✔ Unknown mom is 404
+
+Mom Status (Tests\Feature\MomStatus)
+ ✔ Full review flow records history
+ ✔ Revision without note is 400
+ ✔ Invalid status value is 400
+ ✔ Without token is 401
+ ✔ Tw cannot finalize is 403
+ ✔ Tl cannot submit is 403
+ ✔ Non member is 403
+ ✔ Unknown mom is 404
+ ✔ Final to in review is 409
+ ✔ Draft to final is 409
+
+Mom Write (Tests\Feature\MomWrite)
+ ✔ Tw creates draft mom with todo items attendance and history
+ ✔ Create with empty action items is allowed
+ ✔ Missing required fields is 400
+ ✔ Due date before meeting date is 400
+ ✔ Attendance of another meeting is 400
+ ✔ Pic outside project is 400
+ ✔ Without token is 401
+ ✔ Pm is 403
+ ✔ Tl is 403
+ ✔ Non member is 403
+ ✔ Unknown meeting is 404
+ ✔ Meeting not done is 409
+ ✔ Second mom for a meeting is 409
+ ✔ Mom in inactive project is 409
+ ✔ Update replaces content and syncs action items
+ ✔ Update with foreign action item id is 400
+ ✔ Update invalid body is 400
+ ✔ Update without token is 401
+ ✔ Update by tl is 403
+ ✔ Update by non member is 403
+ ✔ Update unknown mom is 404
+ ✔ Update final mom is 409
+
+Project Indicator (Tests\Feature\ProjectIndicator)
+ ✔ Pm sees on track project
+ ✔ Pm sees delayed project
+ ✔ Indicator follows the date
+ ✔ Tolerance setting changes the result
+ ✔ Project without target or tasks has null indicator
+ ✔ Tl is 403
+ ✔ Tw is 403
+ ✔ Non member is 403
+ ✔ Missing token is 401
+ ✔ Unknown project is 404
+ ✔ Indicator cannot be edited
+
+Project Indicator Calculator (Tests\Feature\ProjectIndicatorCalculator)
+ ✔ 014 is on track and 016 is delayed with fixtures
+ ✔ Target follows the date
+ ✔ Actual equal to target is on track
+ ✔ Actual just below target is delayed with zero tolerance
+ ✔ Tolerance is inclusive
+ ✔ Exact tolerance boundary with fixture numbers
+ ✔ Ahead of target is on track
+ ✔ No target yet gives null indicator
+ ✔ No tasks gives null indicator
+
+Project Indicator Pages (Tests\Feature\ProjectIndicatorPages)
+ ✔ Pm sees indicator on each project card
+ ✔ Live source and mock source are labeled on project cards
+ ✔ E3 unavailable marks indicator incomplete without status result
+ ✔ E4 unavailable marks indicator incomplete without status result
+ ✔ Web 503 page shows failed service and request id
+ ✔ Tl does not see the indicator
+ ✔ Tw does not see the indicator
+
+Project Indicator Sources (Tests\Feature\ProjectIndicatorSources)
+ ✔ Both live sources are reported
+ ✔ Live target and mock actual
+ ✔ Mock target and live actual
+ ✔ Zero progress is not null
+ ✔ No tasks keeps null progress
+ ✔ E3 failure does not return partial indicator with data set "unauthorized"
+ ✔ E3 failure does not return partial indicator with data set "forbidden"
+ ✔ E3 failure does not return partial indicator with data set "server error"
+ ✔ E4 failure does not return partial indicator with data set "unauthorized"
+ ✔ E4 failure does not return partial indicator with data set "forbidden"
+ ✔ E4 failure does not return partial indicator with data set "server error"
+ ✔ Each source has its own reading time
+ ✔ Memoized target reports current reading time
+
+Risk Issue Create (Tests\Feature\RiskIssueCreate)
+ ✔ Pm creates item open with reporter and history
+ ✔ Optional fields are saved
+ ✔ Missing required fields is 400 and nothing is saved
+ ✔ Invalid values are 400
+ ✔ Pic outside project is 400
+ ✔ Source mom of other project is 400
+ ✔ Missing token is 401
+ ✔ Tl is 403
+ ✔ Tw is 403
+ ✔ Non member is 403
+ ✔ Unknown project is 404
+ ✔ Inactive project is 409
+
+Risk Issue List (Tests\Feature\RiskIssueList)
+ ✔ Member gets items newest first without wrapper
+ ✔ Tl and tw can read
+ ✔ Filters
+ ✔ Inactive project can still be read
+ ✔ Invalid filter is 400
+ ✔ Missing token is 401
+ ✔ Non member is 403
+ ✔ Unknown project is 404
+
+Risk Issue Pages (Tests\Feature\RiskIssuePages)
+ ✔ Pm sees list kpis and record button
+ ✔ Tw sees list without record button
+ ✔ Status and type filters narrow the list
+ ✔ Non member and unknown project are rejected
+ ✔ Sidebar links to risk issues
+ ✔ Pm records a risk and history is written
+ ✔ Record shows errors for missing and invalid fields
+ ✔ Tl cannot record
+ ✔ Inactive project rejects new items
+ ✔ Detail shows full form to pm and lock to tw
+ ✔ Tw sees detail read only
+ ✔ Tl pic sees limited form and closes issue
+ ✔ Closing without resolution note is rejected
+ ✔ Tl who is not pic cannot update
+ ✔ Pm updates fields and pic
+ ✔ Unknown item is 404
+
+Risk Issue Record Resource (Tests\Feature\RiskIssueRecordResource)
+ ✔ Returns exactly the contract fields and enum values
+ ✔ Nullable fields remain present as null
+ ✔ Timestamps are converted to utc with a z suffix
+
+Risk Issue Update (Tests\Feature\RiskIssueUpdate)
+ ✔ Pm changes every field and pic change is recorded
+ ✔ Pm closes open item directly
+ ✔ Tl pic updates status mitigation and resolution note
+ ✔ Sending current status is not a change
+ ✔ Closing without resolution note is 400
+ ✔ Invalid body is 400
+ ✔ Invalid transitions are 409
+ ✔ Missing token is 401
+ ✔ Tw is 403
+ ✔ Tl on item of someone else is 403
+ ✔ Tl changing other fields is 403
+ ✔ Non member is 403
+ ✔ Unknown id is 404
+
+Shared Stubs (Tests\Feature\SharedStubs)
+ ✔ Mom resource matches openapi mom schema
+ ✔ Mom policy roles
+
+Web Login (Tests\Feature\WebLogin)
+ ✔ Login page is shown in live mode
+ ✔ Pm logs in and lands on projects
+ ✔ Tl logs in with email
+ ✔ Tw logs in
+ ✔ Login sends the credentials and request id to f1
+ ✔ Wrong password returns to the form with a generic message
+ ✔ Unknown user gets the same generic message
+ ✔ Locked account shows the message from f1
+ ✔ Inactive account shows the message from f1
+ ✔ A role e5 does not use is refused
+ ✔ Empty fields are rejected without calling f1
+ ✔ F1 down is not a 500
+ ✔ F1 5xx is not a 500
+ ✔ A token signed with another secret is refused
+ ✔ The password and token are never logged
+ ✔ An expired token in the session sends the user to login
+ ✔ A session without an f1 token sends the user to login
+ ✔ A deactivated account is logged out on the next page
+ ✔ Pages forward the session token to f1
+ ✔ Login attempts are limited to five a minute
+ ✔ Logout ends the session and returns to login
+ ✔ Dev login stays closed in live mode
+ ✔ Mock mode is unchanged
+
+Web Pages (Tests\Feature\WebPages)
+ ✔ Dev login then projects and meetings pages
+ ✔ Meetings page for non member is 403
+
+OK (435 tests, 1824 assertions)
