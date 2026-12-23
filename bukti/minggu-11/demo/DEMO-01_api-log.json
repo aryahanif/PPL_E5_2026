@@ -1,0 +1,1091 @@
+[
+  {
+    "demo": "DEMO-01",
+    "step": 1,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/meetings",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "0b3edd3d-1e96-4753-9140-959bccc4a8cb",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "meetingId": "019a0001-1111-7111-8111-000000000002",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Demo Prototipe ke Klien",
+        "scheduledAt": "2026-12-22T06:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "SCHEDULED",
+        "participants": [
+          {
+            "participantId": "019a0001-4444-7444-8444-000002000004",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000002000001",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000002000002",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000002000003",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": false
+          }
+        ],
+        "momId": null,
+        "momStatus": null,
+        "createdAt": "2026-12-15T02:00:00Z",
+        "updatedAt": "2026-12-15T02:00:00Z"
+      },
+      {
+        "meetingId": "019a0001-1111-7111-8111-000000000001",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Weekly Meeting Minggu 3",
+        "scheduledAt": "2026-12-18T02:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "SCHEDULED",
+        "participants": [
+          {
+            "participantId": "019a0001-4444-7444-8444-000001000004",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000001000001",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000001000002",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000001000003",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": false
+          }
+        ],
+        "momId": null,
+        "momStatus": null,
+        "createdAt": "2026-12-15T02:00:00Z",
+        "updatedAt": "2026-12-15T02:00:00Z"
+      },
+      {
+        "meetingId": "019a0001-1111-7111-8111-000000000003",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Weekly Meeting Minggu 2",
+        "scheduledAt": "2026-12-15T02:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "DONE",
+        "participants": [
+          {
+            "participantId": "019a0001-4444-7444-8444-000003000004",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000003000001",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000003000002",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000003000003",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": false
+          }
+        ],
+        "momId": null,
+        "momStatus": null,
+        "createdAt": "2026-12-10T02:00:00Z",
+        "updatedAt": "2026-12-10T02:00:00Z"
+      },
+      {
+        "meetingId": "019a0001-1111-7111-8111-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Kickoff Proyek",
+        "scheduledAt": "2026-12-09T02:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "DONE",
+        "participants": [
+          {
+            "participantId": "019a0001-4444-7444-8444-000004000004",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": true
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000004000001",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": true
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000004000002",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": true
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000004000003",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": true
+          }
+        ],
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "momStatus": "FINAL",
+        "createdAt": "2026-12-04T02:00:00Z",
+        "updatedAt": "2026-12-04T02:00:00Z"
+      }
+    ],
+    "catatan": "daftar rapat awal"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 2,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "PM",
+    "request": "POST /api/v1/projects/019a0000-d101-7000-8000-000000000014/meetings",
+    "query": null,
+    "body": {
+      "title": "Weekly Meeting Minggu 4 (demo m11)",
+      "scheduledAt": "2026-12-20T09:00:00+07:00",
+      "location": "Ruang Rapat 2",
+      "participants": [
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000007"
+        },
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000042"
+        },
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000091"
+        },
+        {
+          "participantType": "CLIENT",
+          "displayName": "Perwakilan Klien"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 201,
+    "diharapkan": 201,
+    "sesuai": true,
+    "xRequestId": "2dc68760-a223-4604-819e-a9f823856abf",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "meetingId": "01a27c9c-1c15-7300-8231-7f4bc3150ef7",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "title": "Weekly Meeting Minggu 4 (demo m11)",
+      "scheduledAt": "2026-12-20T02:00:00Z",
+      "location": "Ruang Rapat 2",
+      "status": "SCHEDULED",
+      "participants": [
+        {
+          "participantId": "01a27c9c-1c1d-73e5-8c15-3c12e3497246",
+          "participantType": "CLIENT",
+          "accountId": null,
+          "displayName": "Perwakilan Klien",
+          "attended": false
+        },
+        {
+          "participantId": "01a27c9c-1c1c-71bf-ba19-d90b5daab3a3",
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000007",
+          "displayName": "PM Contoh",
+          "attended": false
+        },
+        {
+          "participantId": "01a27c9c-1c1c-71bf-ba19-d90b5e69bf9c",
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000042",
+          "displayName": "TL Contoh",
+          "attended": false
+        },
+        {
+          "participantId": "01a27c9c-1c1d-73e5-8c15-3c12e270cb1f",
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000091",
+          "displayName": "TW Contoh",
+          "attended": false
+        }
+      ],
+      "momId": null,
+      "momStatus": null,
+      "createdAt": "2026-12-16T02:08:55Z",
+      "updatedAt": "2026-12-16T02:08:55Z"
+    },
+    "catatan": "PM menjadwalkan rapat"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 3,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "PM",
+    "request": "GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/meetings",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***PM",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "561c0d1f-7448-4ec0-8c1f-45e5ffc87040",
+    "xE5Version": "a50ea5d",
+    "respons": [
+      {
+        "meetingId": "019a0001-1111-7111-8111-000000000002",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Demo Prototipe ke Klien",
+        "scheduledAt": "2026-12-22T06:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "SCHEDULED",
+        "participants": [
+          {
+            "participantId": "019a0001-4444-7444-8444-000002000004",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000002000001",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000002000002",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000002000003",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": false
+          }
+        ],
+        "momId": null,
+        "momStatus": null,
+        "createdAt": "2026-12-15T02:00:00Z",
+        "updatedAt": "2026-12-15T02:00:00Z"
+      },
+      {
+        "meetingId": "01a27c9c-1c15-7300-8231-7f4bc3150ef7",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Weekly Meeting Minggu 4 (demo m11)",
+        "scheduledAt": "2026-12-20T02:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "SCHEDULED",
+        "participants": [
+          {
+            "participantId": "01a27c9c-1c1d-73e5-8c15-3c12e3497246",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": false
+          },
+          {
+            "participantId": "01a27c9c-1c1c-71bf-ba19-d90b5daab3a3",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "01a27c9c-1c1c-71bf-ba19-d90b5e69bf9c",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "01a27c9c-1c1d-73e5-8c15-3c12e270cb1f",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": false
+          }
+        ],
+        "momId": null,
+        "momStatus": null,
+        "createdAt": "2026-12-16T02:08:55Z",
+        "updatedAt": "2026-12-16T02:08:55Z"
+      },
+      {
+        "meetingId": "019a0001-1111-7111-8111-000000000001",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Weekly Meeting Minggu 3",
+        "scheduledAt": "2026-12-18T02:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "SCHEDULED",
+        "participants": [
+          {
+            "participantId": "019a0001-4444-7444-8444-000001000004",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000001000001",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000001000002",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000001000003",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": false
+          }
+        ],
+        "momId": null,
+        "momStatus": null,
+        "createdAt": "2026-12-15T02:00:00Z",
+        "updatedAt": "2026-12-15T02:00:00Z"
+      },
+      {
+        "meetingId": "019a0001-1111-7111-8111-000000000003",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Weekly Meeting Minggu 2",
+        "scheduledAt": "2026-12-15T02:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "DONE",
+        "participants": [
+          {
+            "participantId": "019a0001-4444-7444-8444-000003000004",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000003000001",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000003000002",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": false
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000003000003",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": false
+          }
+        ],
+        "momId": null,
+        "momStatus": null,
+        "createdAt": "2026-12-10T02:00:00Z",
+        "updatedAt": "2026-12-10T02:00:00Z"
+      },
+      {
+        "meetingId": "019a0001-1111-7111-8111-000000000004",
+        "projectId": "019a0000-d101-7000-8000-000000000014",
+        "title": "Kickoff Proyek",
+        "scheduledAt": "2026-12-09T02:00:00Z",
+        "location": "Ruang Rapat 2",
+        "status": "DONE",
+        "participants": [
+          {
+            "participantId": "019a0001-4444-7444-8444-000004000004",
+            "participantType": "CLIENT",
+            "accountId": null,
+            "displayName": "Perwakilan Klien",
+            "attended": true
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000004000001",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000007",
+            "displayName": "PM Contoh",
+            "attended": true
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000004000002",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000042",
+            "displayName": "TL Contoh",
+            "attended": true
+          },
+          {
+            "participantId": "019a0001-4444-7444-8444-000004000003",
+            "participantType": "INTERNAL",
+            "accountId": "019a0000-f101-7000-8000-000000000091",
+            "displayName": "TW Contoh",
+            "attended": true
+          }
+        ],
+        "momId": "019a0001-2222-7222-8222-000000000004",
+        "momStatus": "FINAL",
+        "createdAt": "2026-12-04T02:00:00Z",
+        "updatedAt": "2026-12-04T02:00:00Z"
+      }
+    ],
+    "catatan": "rapat baru tampil di daftar"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 4,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TL",
+    "request": "POST /api/v1/projects/019a0000-d101-7000-8000-000000000014/meetings",
+    "query": null,
+    "body": {
+      "title": "Rapat oleh TL",
+      "scheduledAt": "2026-12-20T09:00:00+07:00",
+      "participants": [
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000007"
+        },
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000042"
+        },
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000091"
+        },
+        {
+          "participantType": "CLIENT",
+          "displayName": "Perwakilan Klien"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "a824ab0f-7d5f-42c5-823e-7a98cbd64362",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PM yang dapat menjadwalkan rapat"
+    },
+    "catatan": "TL membuat rapat ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar rapat proyek"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 5,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "POST /api/v1/projects/019a0000-d101-7000-8000-000000000014/meetings",
+    "query": null,
+    "body": {
+      "title": "Rapat oleh TW",
+      "scheduledAt": "2026-12-20T09:00:00+07:00",
+      "participants": [
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000007"
+        },
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000042"
+        },
+        {
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000091"
+        },
+        {
+          "participantType": "CLIENT",
+          "displayName": "Perwakilan Klien"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "fd6fa974-c865-48c1-906e-386af8f0a0bc",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya PM yang dapat menjadwalkan rapat"
+    },
+    "catatan": "TW membuat rapat ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "daftar rapat proyek"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 6,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "GET /api/v1/meetings/019a0001-1111-7111-8111-000000000003",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***TW",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "01e74f7c-13d5-43d9-b594-72cd20a1c1cb",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "meetingId": "019a0001-1111-7111-8111-000000000003",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "title": "Weekly Meeting Minggu 2",
+      "scheduledAt": "2026-12-15T02:00:00Z",
+      "location": "Ruang Rapat 2",
+      "status": "DONE",
+      "participants": [
+        {
+          "participantId": "019a0001-4444-7444-8444-000003000004",
+          "participantType": "CLIENT",
+          "accountId": null,
+          "displayName": "Perwakilan Klien",
+          "attended": false
+        },
+        {
+          "participantId": "019a0001-4444-7444-8444-000003000001",
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000007",
+          "displayName": "PM Contoh",
+          "attended": false
+        },
+        {
+          "participantId": "019a0001-4444-7444-8444-000003000002",
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000042",
+          "displayName": "TL Contoh",
+          "attended": false
+        },
+        {
+          "participantId": "019a0001-4444-7444-8444-000003000003",
+          "participantType": "INTERNAL",
+          "accountId": "019a0000-f101-7000-8000-000000000091",
+          "displayName": "TW Contoh",
+          "attended": false
+        }
+      ],
+      "momId": null,
+      "momStatus": null,
+      "createdAt": "2026-12-10T02:00:00Z",
+      "updatedAt": "2026-12-10T02:00:00Z"
+    },
+    "catatan": "detail rapat DONE tanpa MoM"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 7,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "PM",
+    "request": "POST /api/v1/meetings/019a0001-1111-7111-8111-000000000003/mom",
+    "query": null,
+    "body": {
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Server uji dipindah ke lingkungan baru.",
+      "changeSummary": null,
+      "attendance": [
+        "019a0001-4444-7444-8444-000003000001",
+        "019a0001-4444-7444-8444-000003000002",
+        "019a0001-4444-7444-8444-000003000003"
+      ],
+      "actionItems": [
+        {
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "6639e3c4-1aa5-438b-90d6-e8f2dda21423",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya TW yang dapat menulis MoM"
+    },
+    "catatan": "PM menulis MoM ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "MoM pada rapat"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 8,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TL",
+    "request": "POST /api/v1/meetings/019a0001-1111-7111-8111-000000000003/mom",
+    "query": null,
+    "body": {
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Server uji dipindah ke lingkungan baru.",
+      "changeSummary": null,
+      "attendance": [
+        "019a0001-4444-7444-8444-000003000001",
+        "019a0001-4444-7444-8444-000003000002",
+        "019a0001-4444-7444-8444-000003000003"
+      ],
+      "actionItems": [
+        {
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "3ae751b2-696f-4ef8-8876-9629ef9f804f",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya TW yang dapat menulis MoM"
+    },
+    "catatan": "TL menulis MoM ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "MoM pada rapat"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 9,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "POST /api/v1/meetings/019a0001-1111-7111-8111-000000000003/mom",
+    "query": null,
+    "body": {
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "",
+      "changeSummary": null,
+      "attendance": [
+        "019a0001-4444-7444-8444-000003000001",
+        "019a0001-4444-7444-8444-000003000002",
+        "019a0001-4444-7444-8444-000003000003"
+      ],
+      "actionItems": [
+        {
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "db8cf82a-f465-4581-8178-8c0b83f2adff",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: decision"
+    },
+    "catatan": "keputusan kosong ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "MoM pada rapat"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 10,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "POST /api/v1/meetings/019a0001-1111-7111-8111-000000000003/mom",
+    "query": null,
+    "body": {
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Server uji dipindah ke lingkungan baru.",
+      "changeSummary": null,
+      "attendance": [
+        "019a0001-4444-7444-8444-000003000001",
+        "019a0001-4444-7444-8444-000003000002",
+        "019a0001-4444-7444-8444-000003000003"
+      ],
+      "actionItems": [
+        {
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 400,
+    "diharapkan": 400,
+    "sesuai": true,
+    "xRequestId": "3238706e-42fd-4401-87a1-5b698f7288a1",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "VALIDATION_ERROR",
+      "message": "Data tidak valid: meetingDate"
+    },
+    "catatan": "tanggal kosong ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "MoM pada rapat"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 11,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "POST /api/v1/meetings/019a0001-1111-7111-8111-000000000003/mom",
+    "query": null,
+    "body": {
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Server uji dipindah ke lingkungan baru.",
+      "changeSummary": null,
+      "attendance": [
+        "019a0001-4444-7444-8444-000003000001",
+        "019a0001-4444-7444-8444-000003000002",
+        "019a0001-4444-7444-8444-000003000003"
+      ],
+      "actionItems": [
+        {
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 201,
+    "diharapkan": 201,
+    "sesuai": true,
+    "xRequestId": "aac0a781-40f2-48a6-8133-596cea7228d3",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+      "meetingId": "019a0001-1111-7111-8111-000000000003",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Server uji dipindah ke lingkungan baru.",
+      "changeSummary": null,
+      "status": "DRAFT",
+      "writtenBy": "019a0000-f101-7000-8000-000000000091",
+      "reviewedBy": null,
+      "reviewNote": null,
+      "finalizedAt": null,
+      "actionItems": [
+        {
+          "actionItemId": "01a27c9c-1d82-718a-98e2-0879fab4cabb",
+          "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+          "projectId": "019a0000-d101-7000-8000-000000000014",
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19",
+          "status": "TODO",
+          "overdue": false,
+          "completedAt": null,
+          "createdAt": "2026-12-16T02:08:55Z",
+          "updatedAt": "2026-12-16T02:08:55Z"
+        }
+      ],
+      "createdAt": "2026-12-16T02:08:55Z",
+      "updatedAt": "2026-12-16T02:08:55Z"
+    },
+    "catatan": "TW menyimpan MoM (DRAFT)"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 12,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "PATCH /api/v1/moms/01a27c9c-1d80-7371-be43-a1e180bc98dd/status",
+    "query": null,
+    "body": {
+      "status": "IN_REVIEW"
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "f08f9c92-9840-4efa-9ded-9074682eda30",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+      "meetingId": "019a0001-1111-7111-8111-000000000003",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Server uji dipindah ke lingkungan baru.",
+      "changeSummary": null,
+      "status": "IN_REVIEW",
+      "writtenBy": "019a0000-f101-7000-8000-000000000091",
+      "reviewedBy": null,
+      "reviewNote": null,
+      "finalizedAt": null,
+      "actionItems": [
+        {
+          "actionItemId": "01a27c9c-1d82-718a-98e2-0879fab4cabb",
+          "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+          "projectId": "019a0000-d101-7000-8000-000000000014",
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19",
+          "status": "TODO",
+          "overdue": false,
+          "completedAt": null,
+          "createdAt": "2026-12-16T02:08:55Z",
+          "updatedAt": "2026-12-16T02:08:55Z"
+        }
+      ],
+      "createdAt": "2026-12-16T02:08:55Z",
+      "updatedAt": "2026-12-16T02:08:55Z"
+    },
+    "catatan": "TW mengajukan review"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 13,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "PATCH /api/v1/moms/01a27c9c-1d80-7371-be43-a1e180bc98dd/status",
+    "query": null,
+    "body": {
+      "status": "FINAL"
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "604c3ae7-da6c-4fc5-899f-d16749bc3d68",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya TL yang dapat mereview MoM"
+    },
+    "catatan": "TW memfinalkan MoM ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "MoM"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 14,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "PM",
+    "request": "PATCH /api/v1/moms/01a27c9c-1d80-7371-be43-a1e180bc98dd/status",
+    "query": null,
+    "body": {
+      "status": "FINAL"
+    },
+    "authorization": "Bearer mock-***PM",
+    "status": 403,
+    "diharapkan": 403,
+    "sesuai": true,
+    "xRequestId": "466c6337-8ad3-4349-9844-873cd7c50552",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Hanya TL yang dapat mereview MoM"
+    },
+    "catatan": "PM memfinalkan MoM ditolak",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "MoM"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 15,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TL",
+    "request": "PATCH /api/v1/moms/01a27c9c-1d80-7371-be43-a1e180bc98dd/status",
+    "query": null,
+    "body": {
+      "status": "FINAL"
+    },
+    "authorization": "Bearer mock-***TL",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "cea6631d-8fbf-4f4e-915b-ccd0108a743d",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+      "meetingId": "019a0001-1111-7111-8111-000000000003",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Server uji dipindah ke lingkungan baru.",
+      "changeSummary": null,
+      "status": "FINAL",
+      "writtenBy": "019a0000-f101-7000-8000-000000000091",
+      "reviewedBy": "019a0000-f101-7000-8000-000000000042",
+      "reviewNote": null,
+      "finalizedAt": "2026-12-16T02:08:55Z",
+      "actionItems": [
+        {
+          "actionItemId": "01a27c9c-1d82-718a-98e2-0879fab4cabb",
+          "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+          "projectId": "019a0000-d101-7000-8000-000000000014",
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19",
+          "status": "TODO",
+          "overdue": false,
+          "completedAt": null,
+          "createdAt": "2026-12-16T02:08:55Z",
+          "updatedAt": "2026-12-16T02:08:55Z"
+        }
+      ],
+      "createdAt": "2026-12-16T02:08:55Z",
+      "updatedAt": "2026-12-16T02:08:55Z"
+    },
+    "catatan": "TL memfinalkan MoM"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 16,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TL",
+    "request": "GET /api/v1/moms/01a27c9c-1d80-7371-be43-a1e180bc98dd",
+    "query": null,
+    "body": null,
+    "authorization": "Bearer mock-***TL",
+    "status": 200,
+    "diharapkan": 200,
+    "sesuai": true,
+    "xRequestId": "d5e5c22a-6705-4fa0-ad8f-b20d33ae283f",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+      "meetingId": "019a0001-1111-7111-8111-000000000003",
+      "projectId": "019a0000-d101-7000-8000-000000000014",
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Server uji dipindah ke lingkungan baru.",
+      "changeSummary": null,
+      "status": "FINAL",
+      "writtenBy": "019a0000-f101-7000-8000-000000000091",
+      "reviewedBy": "019a0000-f101-7000-8000-000000000042",
+      "reviewNote": null,
+      "finalizedAt": "2026-12-16T02:08:55Z",
+      "actionItems": [
+        {
+          "actionItemId": "01a27c9c-1d82-718a-98e2-0879fab4cabb",
+          "momId": "01a27c9c-1d80-7371-be43-a1e180bc98dd",
+          "projectId": "019a0000-d101-7000-8000-000000000014",
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19",
+          "status": "TODO",
+          "overdue": false,
+          "completedAt": null,
+          "createdAt": "2026-12-16T02:08:55Z",
+          "updatedAt": "2026-12-16T02:08:55Z"
+        }
+      ],
+      "createdAt": "2026-12-16T02:08:55Z",
+      "updatedAt": "2026-12-16T02:08:55Z"
+    },
+    "catatan": "status FINAL, tertaut ke rapat asal"
+  },
+  {
+    "demo": "DEMO-01",
+    "step": 17,
+    "waktu": "2026-12-16 09:08:55 WIB",
+    "peran": "TW",
+    "request": "PUT /api/v1/moms/01a27c9c-1d80-7371-be43-a1e180bc98dd",
+    "query": null,
+    "body": {
+      "meetingDate": "2026-12-16",
+      "discussion": "Progres modul login 70%, server uji bermasalah.",
+      "decision": "Diubah setelah FINAL",
+      "changeSummary": null,
+      "attendance": [
+        "019a0001-4444-7444-8444-000003000001",
+        "019a0001-4444-7444-8444-000003000002",
+        "019a0001-4444-7444-8444-000003000003"
+      ],
+      "actionItems": [
+        {
+          "description": "Siapkan server uji baru",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "dueDate": "2026-12-19"
+        }
+      ]
+    },
+    "authorization": "Bearer mock-***TW",
+    "status": 409,
+    "diharapkan": 409,
+    "sesuai": true,
+    "xRequestId": "cee0b53c-ee90-4ed6-a6e2-e06e0307cbb7",
+    "xE5Version": "a50ea5d",
+    "respons": {
+      "code": "MOM_NOT_EDITABLE",
+      "message": "MoM berstatus FINAL tidak dapat diubah"
+    },
+    "catatan": "MoM FINAL tidak dapat diedit",
+    "dataTidakBerubah": true,
+    "pemeriksaanData": "MoM"
+  }
+]
