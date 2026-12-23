@@ -153,6 +153,11 @@ class WebPagesTest extends TestCase
             {
                 return [new Project('019a0000-d101-7000-8000-000000000014', 'Proyek Tunggal', true, ['019a0000-f101-7000-8000-000000000091'], 'REGISTERED')];
             }
+
+            public function inactiveForAccount(string $accountId): array
+            {
+                return [];
+            }
         });
 
         $this->post('/dev-login', ['accountId' => '019a0000-f101-7000-8000-000000000091']);

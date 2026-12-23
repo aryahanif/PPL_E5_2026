@@ -11,4 +11,7 @@ interface ProjectDirectory
 
     /** Active projects the account is a member of. @return list<Project> */
     public function activeForAccount(string $accountId): array;
+
+    /** Projects the account is a member of that are not active (yet) in D-1. @return list<Project> */
+    public function inactiveForAccount(string $accountId): array;
 }
