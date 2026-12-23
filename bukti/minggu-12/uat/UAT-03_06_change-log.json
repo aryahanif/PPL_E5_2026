@@ -1,0 +1,55 @@
+{
+  "waktu": "2026-12-23 23:07:15 WIB",
+  "versi": "minggu-11-dirty",
+  "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/change-log",
+  "akun": "pm.uji",
+  "authorization": "Bearer eyJ***",
+  "status": 200,
+  "jumlah": 6,
+  "crUat": {
+    "A": {
+      "changeRequestId": "01a2a3a7-bc3f-726c-aed3-21f549858ba8",
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+      "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+      "changeDescription": "CR-A UAT minggu 12 (23/12 23:06): tambah ekspor laporan settlement ke Excel",
+      "source": "USER",
+      "changeType": "SCOPE",
+      "isFormalCr": true,
+      "baselineItemId": "01a25aa7-ecb0-7000-bf64-08189786c47f",
+      "impact": "Menambah satu layar ekspor; estimasi 3 hari kerja.",
+      "affectedTaskIds": [
+        "01a282ee-069e-724b-a86e-722998638122"
+      ],
+      "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+      "status": "APPROVED",
+      "decisionNote": "Disetujui: dampak kecil dan dibutuhkan klien.",
+      "decidedBy": "01929b4a-e567-73bb-8c78-6a7b8c9d0e14",
+      "decidedAt": "2026-12-23T16:07:05Z",
+      "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+      "createdAt": "2026-12-23T16:06:48Z",
+      "updatedAt": "2026-12-23T16:07:05Z"
+    },
+    "B": {
+      "changeRequestId": "01a2a3a8-082e-7369-9085-f80d215ba3f7",
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+      "momId": "01a2a3a7-92e3-72ba-a95b-f56830027e5f",
+      "changeDescription": "CR-B UAT minggu 12 (23/12 23:06): ganti pustaka grafik dashboard",
+      "source": "USER",
+      "changeType": "TASK",
+      "isFormalCr": true,
+      "baselineItemId": "01a25aa7-ecbb-7216-b8bf-55045c1ac9ef",
+      "impact": "Mengubah semua grafik; estimasi 10 hari kerja.",
+      "affectedTaskIds": [
+        "01a282ee-069e-724b-a86e-722998638122"
+      ],
+      "analyzedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+      "status": "REJECTED",
+      "decisionNote": "Ditolak: biaya tidak sebanding dengan manfaat.",
+      "decidedBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+      "decidedAt": "2026-12-23T16:07:13Z",
+      "createdBy": "01929b4a-c345-7199-bf56-4d5e6f708192",
+      "createdAt": "2026-12-23T16:07:08Z",
+      "updatedAt": "2026-12-23T16:07:13Z"
+    }
+  }
+}
