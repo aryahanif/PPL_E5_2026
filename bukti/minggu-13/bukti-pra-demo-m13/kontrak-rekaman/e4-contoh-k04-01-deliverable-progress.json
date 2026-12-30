@@ -1,0 +1,26 @@
+{
+  "status": "success",
+  "message": "Progres deliverable proyek berhasil dihitung.",
+  "data": {
+    "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+    "totalTasks": 4,
+    "completedTasks": 1,
+    "cancelledTasks": 1,
+    "totalEstimatedManHours": 30.0,
+    "completedManHours": 10.0,
+    "progressPercentage": 33.33,
+    "moduleBreakdown": [
+      {
+        "moduleId": "01924b1e-7f32-7a81-9b12-000000000001",
+        "moduleCode": "MOD-E4",
+        "moduleName": "Tasklist dan Eksekusi Agile",
+        "totalTasks": 4,
+        "completedTasks": 1,
+        "cancelledTasks": 1,
+        "totalEstimatedManHours": 30.0,
+        "completedManHours": 10.0,
+        "progressPercentage": 33.33
+      }
+    ]
+  }
+}

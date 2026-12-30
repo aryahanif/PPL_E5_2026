@@ -1,0 +1,26 @@
+Pemeriksaan kontrak E5 dengan respons rekaman kelompok pasangan — bukti minggu 13 (sebelum demo)
+Waktu      : Rabu, 30 Desember 2026 18:02:42 WIB
+Versi E5   : minggu-12 (3fbc865309cff2a5d3e852fed2a420c9e56c0597), branch dev, ditambah satu berkas uji di salinan lokal (tidak di-commit)
+Berkas uji : tests/Feature/M13KontrakRekamanPasanganTest.php (dilampirkan)
+Data uji   : respons yang direkam pasangan di repo mereka, diputar ulang dengan Http::fake:
+             - D-1 main 8ecac02, bukti/minggu13/B-06a (proyek 202604, 29 Des 2026)
+             - E-3 branch docs/bukti-minggu-13 893fe2c, DEMO-03B/server/10 (planning-references 202604, 30 Des 2026)
+             - E-3 893fe2c, DEMO-03C/server_C1 (planning-references ...4002 tanpa baseline, 30 Des 2026)
+             - E-4 main 2645940, docs/api/examples/api-k04-01 (CONTOH kontrak, bukan rekaman)
+Catatan    : ini BUKAN panggilan ke API nyata. Demo dengan API nyata tetap perlu dijalankan.
+------------------------------------------------------------
+PHPUnit 12.5.39 by Sebastian Bergmann and contributors.
+
+Runtime:       PHP 8.3.6
+Configuration: /home/claude/w13/run/dev/phpunit.xml
+
+Time: 00:00.361, Memory: 48.50 MB
+
+M13Kontrak Rekaman Pasangan (Tests\Feature\M13KontrakRekamanPasangan)
+ ✔ D1 202604 rekaman 29 des dibaca aktif registered dengan anggota dari berkas
+ ✔ E3 202604 rekaman 30 des diterima 9 item tetapi target progres kosong
+ ✔ E3 4002 tanpa baseline approved adalah data kosong bukan kegagalan
+ ✔ Contoh kontrak e4 k04 01 terbaca sebagai progres aktual
+
+OK (4 tests, 13 assertions)
+{"tool":"phpunit","result":"passed","tests":4,"passed":4,"assertions":13,"duration_ms":362}

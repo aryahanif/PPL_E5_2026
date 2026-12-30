@@ -1,0 +1,9 @@
+Uji otomatis E5 (PHPUnit) — bukti minggu 13
+Waktu      : Rabu, 30 Desember 2026 17:59:51 WIB
+Repo       : https://github.com/aryahanif/ppl_e5_2026
+Versi      : branch fabregas, 0bec50b95097672a864de381a3d3ace805c2a4bc (belum di-merge ke dev; merge-base dengan dev: d2d75d4)
+Lingkungan : PHP 8.3.6; DB uji SQLite in-memory (phpunit.xml)
+Perintah   : php artisan test
+Catatan    : uji otomatis memakai Http::fake untuk layanan pasangan; ini BUKAN demo dengan API nyata.
+------------------------------------------------------------
+{"tool":"phpunit","result":"passed","tests":668,"passed":668,"assertions":2702,"duration_ms":41391}
