@@ -1,0 +1,164 @@
+[
+  {
+    "langkah": "UAT-06_01",
+    "waktu": "2026-12-23 22:59:31 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/control-data",
+    "query": {
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31"
+    },
+    "body": null,
+    "status": 200,
+    "xRequestId": "9fe8f5f8-297e-4b30-bf7b-73c9f347d7a5",
+    "respons": {
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234567",
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31",
+      "generatedAt": "2026-12-23T15:59:31Z",
+      "riskIssues": [
+        {
+          "riskIssueId": "01a25a45-f9aa-7208-87bf-37f9fd43f12a",
+          "type": "RISK",
+          "title": "Uji integrasi D-1",
+          "description": "Menguji D1 mode live",
+          "impactLevel": null,
+          "status": "OPEN",
+          "picAccountId": "019a0000-f101-7000-8000-000000000042",
+          "createdAt": "2026-12-09T10:07:45Z",
+          "closedAt": null,
+          "resolutionNote": null
+        }
+      ],
+      "changeLog": [
+        {
+          "changeRequestId": "01a25a90-564d-7149-a102-accd20c3a169",
+          "changeDescription": "Uji baseline E-3 (INT-01)",
+          "source": "USER",
+          "changeType": "SCOPE",
+          "isFormalCr": true,
+          "impact": "Penambahan fitur pada modul registrasi; acuan baseline E-3 versi 1",
+          "status": "APPROVED",
+          "decisionNote": "Disetujui untuk revisi baseline E-3",
+          "createdAt": "2026-12-09T11:28:58Z",
+          "decidedAt": "2026-12-09T11:47:29Z",
+          "baselineItemId": "01924b1e-7f32-7b01-8c01-111111111111",
+          "affectedTaskIds": []
+        }
+      ]
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-06_02",
+    "waktu": "2026-12-23 22:59:31 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/control-data",
+    "query": {
+      "periodStart": "2026-12-31",
+      "periodEnd": "2026-12-01"
+    },
+    "body": null,
+    "status": 400,
+    "xRequestId": "572cfdea-b914-49c0-9524-62dd2d7f5c2e",
+    "respons": {
+      "code": "INVALID_PERIOD",
+      "message": "periodStart dan periodEnd wajib berformat YYYY-MM-DD, dan periodEnd tidak boleh sebelum periodStart"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-06_03a",
+    "waktu": "2026-12-23 22:59:31 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234004/control-data",
+    "query": {
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31"
+    },
+    "body": null,
+    "status": 200,
+    "xRequestId": "b3645a4d-9467-479f-a6ea-cfbffd0fdcc4",
+    "respons": {
+      "projectId": "01924b1e-7f32-7a81-9b12-45e8a1234004",
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31",
+      "generatedAt": "2026-12-23T15:59:31Z",
+      "riskIssues": [],
+      "changeLog": []
+    },
+    "catatan": "pemeriksaan proyek ...4004"
+  },
+  {
+    "langkah": "UAT-06_03",
+    "waktu": "2026-12-23 22:59:34 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234003/control-data",
+    "query": {
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31"
+    },
+    "body": null,
+    "status": 403,
+    "xRequestId": "6ccc8099-7843-42ac-aeac-70e84f522f4d",
+    "respons": {
+      "code": "FORBIDDEN",
+      "message": "Anda bukan anggota proyek ini"
+    },
+    "catatan": "proyek 01924b1e-7f32-7a81-9b12-45e8a1234003"
+  },
+  {
+    "langkah": "UAT-06_04",
+    "waktu": "2026-12-23 22:59:34 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "(tanpa token)",
+    "akun": null,
+    "authorization": null,
+    "request": "GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/control-data",
+    "query": {
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31"
+    },
+    "body": null,
+    "status": 401,
+    "xRequestId": "455b25f9-afe8-4985-9536-57fa0f10317d",
+    "respons": {
+      "code": "UNAUTHORIZED",
+      "message": "Token tidak ada atau tidak sah"
+    },
+    "catatan": ""
+  },
+  {
+    "langkah": "UAT-06_05",
+    "waktu": "2026-12-23 22:59:34 WIB",
+    "versi": "minggu-11-dirty",
+    "peran": "PM",
+    "akun": "pm.uji",
+    "authorization": "Bearer eyJ***",
+    "request": "GET /api/v1/projects/01924b1e-0000-7000-8000-000000000999/control-data",
+    "query": {
+      "periodStart": "2026-12-01",
+      "periodEnd": "2026-12-31"
+    },
+    "body": null,
+    "status": 404,
+    "xRequestId": "d2b8f229-8945-4d94-982c-54c0741df1d2",
+    "respons": {
+      "code": "PROJECT_NOT_FOUND",
+      "message": "Proyek 01924b1e-0000-7000-8000-000000000999 tidak ditemukan"
+    },
+    "catatan": ""
+  }
+]

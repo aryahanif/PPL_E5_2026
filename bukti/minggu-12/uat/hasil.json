@@ -1,0 +1,228 @@
+{
+  "kasus": {
+    "UAT-07_01": {
+      "lulus": true,
+      "aktual": "Masuk ke /projects; sidebar: PU PM Uji (Demo) Project Manager",
+      "bukti": [
+        "UAT-07_01_pm-masuk.png"
+      ],
+      "waktu": "2026-12-23 22:57:50 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-07_02": {
+      "lulus": true,
+      "aktual": "Masuk ke /projects; sidebar: AT Amaliyah (TL) Technical Lead",
+      "bukti": [
+        "UAT-07_02_tl-masuk.png"
+      ],
+      "waktu": "2026-12-23 22:57:53 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-07_03": {
+      "lulus": true,
+      "aktual": "Masuk ke /projects; sidebar: MT Maelani (TW) Technical Writer",
+      "bukti": [
+        "UAT-07_03_tw-masuk.png"
+      ],
+      "waktu": "2026-12-23 22:57:57 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-07_04": {
+      "lulus": true,
+      "aktual": "Halaman /login; pesan: Akun ini tidak memiliki akses ke E-5",
+      "bukti": [
+        "UAT-07_04_employee-ditolak.png"
+      ],
+      "waktu": "2026-12-23 22:57:59 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-05_01": {
+      "lulus": true,
+      "aktual": "Badge DELAYED; Target: E-3 (live) · 100%; diperbarui 23 Des 2026 22:57 WIB; Progres: E-4 (live) · 43.5%; diperbarui 23 Des 2026 22:57 WIB",
+      "bukti": [
+        "UAT-05_01_pm-lihat-indikator.png"
+      ],
+      "waktu": "2026-12-23 22:58:01 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-05_02": {
+      "lulus": true,
+      "aktual": "Halaman terbuka, indikator tidak tampil",
+      "bukti": [
+        "UAT-05_02_tl-tanpa-indikator.png"
+      ],
+      "waktu": "2026-12-23 22:58:02 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-05_03": {
+      "lulus": true,
+      "aktual": "Halaman terbuka, indikator tidak tampil",
+      "bukti": [
+        "UAT-05_03_tw-tanpa-indikator.png"
+      ],
+      "waktu": "2026-12-23 22:58:03 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-05_04": {
+      "lulus": true,
+      "aktual": "Progres E-4 tidak tersedia (503); badge Belum lengkap",
+      "bukti": [
+        "UAT-05_04_e4-mati.png"
+      ],
+      "waktu": "2026-12-23 22:59:02 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-06_01": {
+      "lulus": true,
+      "aktual": "HTTP 200 , riskIssues 1, changeLog 1",
+      "bukti": [
+        "UAT-06_api-log.json"
+      ],
+      "waktu": "2026-12-23 22:59:31 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-06_02": {
+      "lulus": true,
+      "aktual": "HTTP 400 INVALID_PERIOD · periodStart dan periodEnd wajib berformat YYYY-MM-DD, dan periodEnd tidak boleh sebelum periodStart",
+      "bukti": [
+        "UAT-06_api-log.json"
+      ],
+      "waktu": "2026-12-23 22:59:31 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-06_03": {
+      "lulus": true,
+      "aktual": "HTTP 403 FORBIDDEN · Anda bukan anggota proyek ini",
+      "bukti": [
+        "UAT-06_api-log.json"
+      ],
+      "waktu": "2026-12-23 22:59:34 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-06_04": {
+      "lulus": true,
+      "aktual": "HTTP 401 UNAUTHORIZED · Token tidak ada atau tidak sah",
+      "bukti": [
+        "UAT-06_api-log.json"
+      ],
+      "waktu": "2026-12-23 22:59:34 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-06_05": {
+      "lulus": true,
+      "aktual": "HTTP 404 PROJECT_NOT_FOUND · Proyek 01924b1e-0000-7000-8000-000000000999 tidak ditemukan",
+      "bukti": [
+        "UAT-06_api-log.json"
+      ],
+      "waktu": "2026-12-23 22:59:34 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_07": {
+      "lulus": true,
+      "aktual": "UI HTTP 403; API HTTP 403 FORBIDDEN \"Hanya PM atau TL yang dapat mencatat perubahan\"; jumlah CR tetap",
+      "bukti": [
+        "UAT-03_07_tw-catat-ditolak.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:06:44 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_01": {
+      "lulus": true,
+      "aktual": "Status PENDING_ANALYSIS",
+      "bukti": [
+        "UAT-03_01_cr-a-dibuat.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:06:50 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_09": {
+      "lulus": true,
+      "aktual": "UI HTTP 200, form tidak ada; API HTTP 403 FORBIDDEN \"Hanya TL yang dapat menganalisis change request\"; status PENDING_ANALYSIS",
+      "bukti": [
+        "UAT-03_09_pm-analisis-ditolak.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:06:55 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_02": {
+      "lulus": true,
+      "aktual": "Status ANALYZED; baseline 01a25aa7-ecb0-7000-bf64-08189786c47f; task 01a282ee-069e-724b-a86e-722998638122",
+      "bukti": [
+        "UAT-03_02_cr-a-analisis.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:06:58 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_08": {
+      "lulus": true,
+      "aktual": "UI HTTP 200, form tidak ada; API HTTP 403 FORBIDDEN \"Hanya PM atau TL yang dapat memutuskan change request\"; status ANALYZED",
+      "bukti": [
+        "UAT-03_08_tw-putuskan-ditolak.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:07:00 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_10": {
+      "lulus": true,
+      "aktual": "UI: Alasan keputusan wajib diisi; API HTTP 400 VALIDATION_ERROR \"Data tidak valid: decisionNote\"; status ANALYZED",
+      "bukti": [
+        "UAT-03_10_keputusan-tanpa-alasan.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:07:03 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_03": {
+      "lulus": true,
+      "aktual": "Status APPROVED; baseline 01a25aa7-ecb0-7000-bf64-08189786c47f; task 01a282ee-069e-724b-a86e-722998638122; alasan: Disetujui: dampak kecil dan dibutuhkan klien.",
+      "bukti": [
+        "UAT-03_03_cr-a-disetujui.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:07:06 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_04": {
+      "lulus": true,
+      "aktual": "Status ANALYZED; baseline 01a25aa7-ecbb-7216-b8bf-55045c1ac9ef; task 01a282ee-069e-724b-a86e-722998638122",
+      "bukti": [
+        "UAT-03_04_cr-b-analisis.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:07:12 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_05": {
+      "lulus": true,
+      "aktual": "Status REJECTED; baseline 01a25aa7-ecbb-7216-b8bf-55045c1ac9ef; task 01a282ee-069e-724b-a86e-722998638122; alasan: Ditolak: biaya tidak sebanding dengan manfaat.",
+      "bukti": [
+        "UAT-03_05_cr-b-ditolak.png",
+        "UAT-03_api-log.json"
+      ],
+      "waktu": "2026-12-23 23:07:15 WIB",
+      "sha": "d2d75d4-dirty"
+    },
+    "UAT-03_06": {
+      "lulus": true,
+      "aktual": "HTTP 200, 6 entri; CR-A APPROVED, CR-B REJECTED",
+      "bukti": [
+        "UAT-03_06_change-log.png",
+        "UAT-03_06_change-log.json"
+      ],
+      "waktu": "2026-12-23 23:07:16 WIB",
+      "sha": "d2d75d4-dirty"
+    }
+  },
+  "temuan": {
+    "bukan-anggota": "Proyek ...4004 menjawab HTTP 200, bukan 403: pm.uji ternyata terdaftar sebagai anggota di storage/app/project_members.json. UAT-06_03 memakai proyek D-1 lain, `01924b1e-7f32-7a81-9b12-45e8a1234003`.",
+    "anggota-mock": "Tiga dari enam anggota proyek ...4567 di `storage/app/project_members.json` adalah ID akun mock (`019a0000-f101-...`) yang tidak dikenal F-1. Di halaman detail tampil \"Akun tidak aktif atau tidak dikenal di F-1\" (UAT-05_01), dan dua CR lama menampilkan ID, bukan nama (UAT-03_06). Tidak memengaruhi hasil uji.",
+    "target": "Indikator yang terbukti hanya DELAYED: target E-3 terakhir bertanggal 17 Nov 2026 (100%), sedangkan progres E-4 43,5%. Kondisi ON_TRACK belum diuji pada UAT ini.",
+    "mom": "UAT-03 diuji ulang dengan data yang disiapkan lewat API E-5: \"Rapat UAT minggu 12\" (22 Des 2026) dibuat PM, MoM ditulis TW dan difinalkan TL. Rapat `01a2a3a7-90a4-7047-bfb8-9b1ee0a1bcaa`, MoM `01a2a3a7-92e3-72ba-a95b-f56830027e5f`; langkahnya tercatat sebagai UAT-03_00 di `UAT-03_api-log.json`.",
+    "mom-sumber": "Baris CR lama di daftar CR (UAT-03_06) bersumber dari rapat uji sebelumnya. Baris itu sengaja tidak dihapus supaya jejak audit utuh. CR-A dan CR-B pada UAT ini bersumber dari \"Rapat UAT minggu 12\"."
+  }
+}

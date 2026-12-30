@@ -1,0 +1,55 @@
+{
+  "projectId": "01a2c114-6e16-75b5-aa9f-91065d29de55",
+  "baselineId": "01a2c5fc-6626-7025-9de6-96a15bbe1f95",
+  "baselineVersion": 1,
+  "approvedAt": "2026-12-30T15:07:50+07:00",
+  "planId": "01a2c5fe-59b2-71e1-a20e-603665589a88",
+  "baselineItems": [
+    {
+      "baselineItemId": "01a2c5fd-beb5-72f1-9797-a18f2c247383",
+      "name": "MOD-01 Portal & Autentikasi",
+      "type": "SCOPE"
+    },
+    {
+      "baselineItemId": "01a2c5fd-beb7-72e6-8271-0120c69e9d4e",
+      "name": "MOD-02 Integrasi Proyek D-1",
+      "type": "SCOPE"
+    },
+    {
+      "baselineItemId": "01a2c5fd-beb9-7266-a7c6-f1bce979755a",
+      "name": "MOD-03 Kesiapan Eksekusi",
+      "type": "SCOPE"
+    },
+    {
+      "baselineItemId": "01a2c5fd-bebb-7258-a62f-71e1ebccb035",
+      "name": "DEL-01 Dokumen Baseline",
+      "type": "DELIVERABLE"
+    },
+    {
+      "baselineItemId": "01a2c5fd-bebd-73d9-af73-2cc88771b4bb",
+      "name": "DEL-02 Integrasi API E2E",
+      "type": "DELIVERABLE"
+    },
+    {
+      "baselineItemId": "01a2c5fd-bebf-705f-aa76-976cc1dcaee0",
+      "name": "DEL-03 MoM & Berita Acara Kickoff",
+      "type": "DELIVERABLE"
+    },
+    {
+      "baselineItemId": "01a2c5fd-bec1-7039-bcdc-31ff6091e037",
+      "name": "TL-01 Desain & Penyiapan Integrasi",
+      "type": "TIMELINE"
+    },
+    {
+      "baselineItemId": "01a2c5fd-bec3-7252-b0f8-63223b21ef9f",
+      "name": "TL-02 Implementasi & Uji E2E",
+      "type": "TIMELINE"
+    },
+    {
+      "baselineItemId": "01a2c5fd-bec4-73ec-a942-9b3125e14e64",
+      "name": "TL-03 UAT & Serah Terima",
+      "type": "TIMELINE"
+    }
+  ],
+  "targetProgress": []
+}

@@ -1,0 +1,58 @@
+Uji lokal E5 — token D-3 dan pemasok yang tidak bisa dihubungi (bukti minggu 13, sebelum demo)
+Waktu      : Rabu, 30 Desember 2026 18:07:16 WIB
+Versi E5   : minggu-12 (3fbc865309cff2a5d3e852fed2a420c9e56c0597), branch dev; instans lokal 127.0.0.1 (php -S), SQLite berisi data seed mock E5
+Skrip      : uji_lokal.sh (dilampirkan). Hanya pemasok yang diuji gagal yang diset live ke alamat mati 127.0.0.1:9;
+             F1_JWT_SECRET pada kasus 2 adalah nilai uji lokal acak, BUKAN secret F-1.
+Catatan    : ini BUKAN demo dengan API nyata pasangan.
+------------------------------------------------------------
+
+Kasus 1 — E5 mode mock (INTEGRATION_MODE=mock): GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/control-data?periodStart=2026-12-01&periodEnd=2026-12-31
+  1a. token D-3 'mock-acc-pm-0007':
+    HTTP/1.1 401 Unauthorized
+    X-Request-Id: c7266335-a20c-42fe-9662-327c8dc859f9
+    X-E5-Version: minggu-12
+    {"code":"UNAUTHORIZED","message":"Token tidak ada atau tidak sah"}
+  1b. token mock E5 'mock-019a0000-f101-7000-8000-000000000007':
+    HTTP/1.1 200 OK
+    X-Request-Id: 3412a91a-b130-4dc3-8cdb-38c7b81b6793
+    X-E5-Version: minggu-12
+    {"projectId":"019a0000-d101-7000-8000-000000000014","periodStart":"2026-12-01","periodEnd":"2026-12-31","generatedAt":"2026-12-30T11:07:18Z","riskIssues":[{"riskIssueId":"019a0000-5555-7555-8555-000000000001","type":"RISK","title":"Klien terlambat memberi data uji","description":"Data uji dari klien
+
+Kasus 2 — E5 dengan F-1 live (F1_MODE=live), endpoint yang sama
+  2a. token D-3 'mock-acc-pm-0007':
+    HTTP/1.1 401 Unauthorized
+    X-Request-Id: 7aaba1f9-aba6-4727-bea3-ceddb8834353
+    X-E5-Version: minggu-12
+    {"code":"UNAUTHORIZED","message":"Token tidak ada atau tidak sah"}
+  2b. token mock E5 'mock-019a0000-f101-7000-8000-000000000007':
+    HTTP/1.1 401 Unauthorized
+    X-Request-Id: ee4833a8-9ce2-430a-94d0-810dc66e74e9
+    X-E5-Version: minggu-12
+    {"code":"UNAUTHORIZED","message":"Token tidak ada atau tidak sah"}
+  2c. tanpa token:
+    HTTP/1.1 401 Unauthorized
+    X-Request-Id: c47d2d60-9240-4921-8438-e14034eeaa08
+    X-E5-Version: minggu-12
+    {"code":"UNAUTHORIZED","message":"Token tidak ada atau tidak sah"}
+
+Kasus 3 — E-3 tidak bisa dihubungi (E3_MODE=live, E3_BASE_URL=http://127.0.0.1:9/api/v1), token mock PM
+  3a. GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/indicator (butuh target E-3):
+    HTTP/1.1 503 Service Unavailable
+    X-Request-Id: fda98cb4-96e5-467a-9fec-72f561c6cfe8
+    X-E5-Version: minggu-12
+    {"code":"UPSTREAM_UNAVAILABLE","message":"Layanan E-3 tidak dapat dihubungi"}
+  3b. GET /api/v1/projects/019a0000-d101-7000-8000-000000000014/meetings (tidak butuh E-3):
+    HTTP/1.1 200 OK
+    X-Request-Id: 9b388d3a-ba53-4d82-a592-86d81736f2ac
+    X-E5-Version: minggu-12
+
+Kasus 4 — D-1 tidak bisa dihubungi (D1_MODE=live, D1_BASE_URL=http://127.0.0.1:9/api/v1), token mock PM
+  4a. GET /api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567/meetings:
+    HTTP/1.1 503 Service Unavailable
+    X-Request-Id: 69b2fe01-dcd3-469d-8f70-22c325e253d7
+    X-E5-Version: minggu-12
+    {"code":"UPSTREAM_UNAVAILABLE","message":"Layanan D-1 tidak dapat dihubungi"}
+
+Log E5 untuk kasus 3 dan 4 (storage/logs/laravel.log, baris WARNING, waktu log dalam UTC; requestId sama dengan header X-Request-Id):
+    [2026-12-30 11:07:25] local.WARNING: E-3 unreachable: http://127.0.0.1:9/api/v1/projects/019a0000-d101-7000-8000-000000000014/planning-references {"requestId":"fda98cb4-96e5-467a-9fec-72f561c6cfe8","error":"cURL error 7: koneksi ditolak"} 
+    [2026-12-30 11:07:28] local.WARNING: D-1 unreachable: http://127.0.0.1:9/api/v1/projects/01924b1e-7f32-7a81-9b12-45e8a1234567 {"requestId":"69b2fe01-dcd3-469d-8f70-22c325e253d7","error":"cURL error 7: koneksi ditolak"} 

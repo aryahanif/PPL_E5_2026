@@ -1,0 +1,21 @@
+Bukti pra-demo minggu 13 E-5 (dibuat Rabu, 30 Desember 2026, 17.54–18.07 WIB)
+Semua dibuat di salinan repo E-5 terpisah (dev 3fbc865 = tag minggu-12, dan branch fabregas 0bec50b).
+Repo E-5 dan laptop tidak diubah. Ini BUKAN demo dengan API nyata pasangan.
+
+B-01  uji-otomatis-3fbc865.txt                 semua tes E-5 di dev 3fbc865: 644 lulus, 2539 asersi
+B-02  uji-otomatis-0bec50b.txt                 semua tes di branch fabregas 0bec50b: 668 lulus, 2702 asersi
+B-03  uji-jalur-integrasi-3fbc865.txt          217 tes jalur integrasi (nama tes, --testdox)
+B-04  uji-kontrak-rekaman-pasangan-3fbc865.txt respons rekaman D-1/E-3 dan contoh kontrak E-4 lewat adapter E-5: 4 lulus
+      kontrak-rekaman/                         berkas uji dan 4 JSON. Untuk mengulang: salin
+                                               M13KontrakRekamanPasanganTest.php ke tests/Feature/ dan JSON ke
+                                               tests/Fixtures/m13/, lalu
+                                               vendor/bin/phpunit --testdox tests/Feature/M13KontrakRekamanPasanganTest.php
+B-05  uji-lokal-token-dan-pemasok-gagal-3fbc865.txt dan uji_lokal.sh
+                                               token D-3 401; E-3 dan D-1 mati -> 503, log WARNING, X-Request-Id
+B-18  diagram-integrasi-e5-m13.png dan .dot    draf diagram integrasi alur 3 sisi E-5, dari kode dev 3fbc865
+
+Sumber JSON di kontrak-rekaman/:
+  d1-202604-B06a.json                          D-1 main 8ecac02, bukti/minggu13/B-06a
+  e3-202604-planning-references.json           E-3 branch docs/bukti-minggu-13 893fe2c, DEMO-03B/server/10
+  e3-4002-planning-references-kosong.json      E-3 893fe2c, DEMO-03C/server_C1
+  e4-contoh-k04-01-deliverable-progress.json   E-4 main 2645940, docs/api/examples (contoh kontrak)
