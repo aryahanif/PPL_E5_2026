@@ -352,4 +352,25 @@ class HttpProjectDirectoryTest extends TestCase
         $this->assertCount(2, $this->directory()->activeForAccount('acc-pm'));
         Http::assertSent(fn (Request $r) => str_ends_with(parse_url($r->url(), PHP_URL_PATH), '/projects') && $r['status'] === 'UNDER_REVIEW');
     }
+
+    public function test_inactive_projects_of_an_account_are_listed_without_a_status_filter(): void
+    {
+        $other = '01924b1e-7f32-7a81-9b12-45e8a1234004';
+        $this->useLiveProjects([self::A => ['acc-pm'], self::B => ['acc-pm'], $other => ['acc-tw']]);
+        $this->fakeD1([
+            self::A => $this->d1Project(self::A),
+            self::B => $this->d1Project(self::B, 'DRAFT'),
+            $other => $this->d1Project($other, 'DRAFT'),
+        ]);
+        $this->asCaller();
+
+        $projects = $this->directory()->inactiveForAccount('acc-pm');
+
+        $this->assertSame([self::B], array_map(fn ($p) => $p->projectId, $projects));
+        $this->assertFalse($projects[0]->active);
+        $this->assertSame('DRAFT', $projects[0]->d1Status);
+        Http::assertSent(fn (Request $r) => str_ends_with(parse_url($r->url(), PHP_URL_PATH), '/projects') && ! isset($r['status']));
+        // Projects of other people are not read one by one.
+        Http::assertNotSent(fn (Request $r) => str_ends_with($r->url(), '/projects/'.$other));
+    }
 }

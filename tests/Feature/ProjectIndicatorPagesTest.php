@@ -8,12 +8,16 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Route;
 use Tests\TestCase;
 
-/** BL-12 on the projects page (screen 2): the PM sees the indicator, other roles do not. */
+/** BL-12 on the project table and the project detail: the PM sees the indicator, other roles do not. */
 class ProjectIndicatorPagesTest extends TestCase
 {
     use RefreshDatabase;
 
     protected $seed = true;
+
+    private const ON_TRACK = '/projects/019a0000-d101-7000-8000-000000000014';
+
+    private const DELAYED = '/projects/019a0000-d101-7000-8000-000000000016';
 
     protected function setUp(): void
     {
@@ -22,20 +26,24 @@ class ProjectIndicatorPagesTest extends TestCase
         $this->travelTo('2026-09-20 09:00:00');
     }
 
-    public function test_pm_sees_indicator_on_each_project_card(): void
+    public function test_pm_sees_indicator_in_the_table_and_its_sources_on_the_detail_page(): void
     {
         $this->post('/dev-login', ['accountId' => '019a0000-f101-7000-8000-000000000007']);
 
         $this->get('/projects')->assertOk()
-            ->assertSee('Indikator:', false)
+            ->assertSeeInOrder(['Proyek Contoh Sistem Informasi', 'ON_TRACK', 'Proyek Contoh Terlambat', 'DELAYED']);
+
+        $this->get(self::ON_TRACK)->assertOk()
             ->assertSee('Target: E-3 (mock)')
             ->assertSee('Progres: E-4 (mock)')
             ->assertSee('diperbarui 20 Sep 2026 16:00 WIB')
-            ->assertSeeInOrder(['Proyek Contoh Sistem Informasi', 'ON_TRACK', 'progres 48% dari target 45%'])
-            ->assertSeeInOrder(['Proyek Contoh Terlambat', 'DELAYED', 'progres 40% dari target 60%']);
+            ->assertSeeInOrder(['ON_TRACK', 'progres 48% dari target 45%']);
+
+        $this->get(self::DELAYED)->assertOk()
+            ->assertSeeInOrder(['DELAYED', 'progres 40% dari target 60%']);
     }
 
-    public function test_live_source_and_mock_source_are_labeled_on_project_cards(): void
+    public function test_live_source_and_mock_source_are_labeled_on_the_detail_page(): void
     {
         config([
             'e5.modes.e3' => 'live',
@@ -54,7 +62,7 @@ class ProjectIndicatorPagesTest extends TestCase
 
         $this->post('/dev-login', ['accountId' => '019a0000-f101-7000-8000-000000000007']);
 
-        $this->get('/projects')->assertOk()
+        $this->get(self::ON_TRACK)->assertOk()
             ->assertSee('Target: E-3 (live)')
             ->assertSee('Progres: E-4 (mock)')
             ->assertSee('diperbarui 20 Sep 2026 16:00 WIB');
@@ -74,6 +82,11 @@ class ProjectIndicatorPagesTest extends TestCase
         $this->post('/dev-login', ['accountId' => '019a0000-f101-7000-8000-000000000007']);
 
         $this->get('/projects')->assertOk()
+            ->assertSee('Belum lengkap')
+            ->assertDontSee('ON_TRACK')
+            ->assertDontSee('DELAYED');
+
+        $this->get(self::ON_TRACK)->assertOk()
             ->assertSee('Target E-3 tidak tersedia (503)')
             ->assertSee('Belum lengkap')
             ->assertDontSee('ON_TRACK')
@@ -94,6 +107,11 @@ class ProjectIndicatorPagesTest extends TestCase
         $this->post('/dev-login', ['accountId' => '019a0000-f101-7000-8000-000000000007']);
 
         $this->get('/projects')->assertOk()
+            ->assertSee('Belum lengkap')
+            ->assertDontSee('ON_TRACK')
+            ->assertDontSee('DELAYED');
+
+        $this->get(self::ON_TRACK)->assertOk()
             ->assertSee('Progres E-4 tidak tersedia (503)')
             ->assertSee('Belum lengkap')
             ->assertDontSee('ON_TRACK')
@@ -124,15 +142,25 @@ class ProjectIndicatorPagesTest extends TestCase
 
         $this->get('/projects')->assertOk()
             ->assertSee('Proyek Contoh Terlambat')
-            ->assertDontSee('Indikator:', false)
             ->assertDontSee('DELAYED')
             ->assertDontSee('ON_TRACK');
+
+        $this->get(self::DELAYED)->assertOk()
+            ->assertDontSee('Indikator')
+            ->assertDontSee('DELAYED');
     }
 
     public function test_tw_does_not_see_the_indicator(): void
     {
         $this->post('/dev-login', ['accountId' => '019a0000-f101-7000-8000-000000000091']);
 
-        $this->get('/projects')->assertOk()->assertDontSee('Indikator:', false);
+        $this->get('/projects')->assertOk()
+            ->assertSee('Proyek Contoh Terlambat')
+            ->assertDontSee('DELAYED')
+            ->assertDontSee('ON_TRACK');
+
+        $this->get(self::DELAYED)->assertOk()
+            ->assertDontSee('Indikator')
+            ->assertDontSee('DELAYED');
     }
 }

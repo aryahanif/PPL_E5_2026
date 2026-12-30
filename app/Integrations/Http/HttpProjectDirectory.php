@@ -90,13 +90,36 @@ class HttpProjectDirectory implements ProjectDirectory
         return array_values($found);
     }
 
-    /** @return list<string> Ids of the projects D-1 lists under a status, every page. */
-    private function candidateIds(string $status): array
+    /**
+     * D-1 has no "not active" filter, so the list is read without a status (= every project). Only
+     * the account's own projects are then read one by one, not every project D-1 knows.
+     */
+    public function inactiveForAccount(string $accountId): array
+    {
+        $found = [];
+
+        foreach ($this->candidateIds(null, $accountId) as $projectId) {
+            $project = $this->find($projectId);
+
+            if ($project && ! $project->active && $project->hasMember($accountId)) {
+                $found[$project->projectId] = $project;
+            }
+        }
+
+        return array_values($found);
+    }
+
+    /**
+     * @param  ?string  $status  null = every status
+     * @param  ?string  $memberId  keep only projects this account is a member of
+     * @return list<string> Ids of the projects D-1 lists, every page.
+     */
+    private function candidateIds(?string $status, ?string $memberId = null): array
     {
         $ids = [];
 
         for ($page = 1; $page <= self::MAX_PAGES; $page++) {
-            $response = $this->get('/projects', ['status' => $status, 'page' => $page, 'limit' => self::PAGE_SIZE]);
+            $response = $this->get('/projects', ($status === null ? [] : ['status' => $status]) + ['page' => $page, 'limit' => self::PAGE_SIZE]);
             $body = $response->json();
 
             if (! is_array($body) || ! array_key_exists('data', $body)) {
@@ -104,7 +127,11 @@ class HttpProjectDirectory implements ProjectDirectory
             }
 
             foreach ($body['data'] as $row) {
-                if (is_array($row) && is_string($row['projectId'] ?? null)) {
+                if (! is_array($row) || ! is_string($row['projectId'] ?? null)) {
+                    continue;
+                }
+
+                if ($memberId === null || in_array($memberId, $this->memberIds($row, $row['projectId']), true)) {
                     $ids[] = $row['projectId'];
                 }
             }

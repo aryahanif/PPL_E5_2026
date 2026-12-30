@@ -22,6 +22,7 @@ Route::post('/logout', [F1LoginController::class, 'destroy']);
 Route::middleware('auth:web')->group(function () {
     Route::redirect('/', '/projects');
     Route::get('/projects', [ProjectPageController::class, 'index']);
+    Route::get('/projects/{projectId}', [ProjectPageController::class, 'show']);
     Route::get('/projects/{projectId}/meetings', [ProjectPageController::class, 'meetings']);
     Route::get('/projects/{projectId}/audit', [AuditPageController::class, 'index']);
 

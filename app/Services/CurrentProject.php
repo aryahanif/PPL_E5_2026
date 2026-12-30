@@ -35,7 +35,13 @@ class CurrentProject
         }
 
         $session?->forget(self::SESSION_KEY);
-        $active = $this->directory->activeForAccount($account->accountId);
+
+        // The sidebar is also drawn on the 503 page: D-1 being down must not break that page too.
+        try {
+            $active = $this->directory->activeForAccount($account->accountId);
+        } catch (ApiException) {
+            return null;
+        }
 
         return count($active) === 1 ? $active[0] : null;
     }

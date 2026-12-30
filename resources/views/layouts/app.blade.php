@@ -145,6 +145,19 @@
         tr:last-child td { border-bottom:0; }
         tbody tr:hover td { background:var(--surface-2); }
         th { font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); font-weight:600; background:var(--surface-2); white-space:nowrap; }
+        /* Whole row clickable: the row's one link is stretched over it (no JavaScript). */
+        tr.row-link { position:relative; }
+        tr.row-link .stretched::after { content:""; position:absolute; inset:0; }
+        /* .stacked: on a phone every row becomes a block, each cell labelled by its data-label. */
+        @media (max-width:760px) {
+            table.stacked, .stacked tbody, .stacked tr, .stacked td { display:block; }
+            .stacked thead { display:none; }
+            .stacked tr { padding:12px 16px; border-bottom:1px solid var(--line); }
+            .stacked tr:last-child { border-bottom:0; }
+            .stacked td { padding:5px 0; border-bottom:0; }
+            .stacked td[data-label] { display:flex; justify-content:space-between; align-items:center; gap:16px; }
+            .stacked td[data-label]::before { content:attr(data-label); color:var(--muted); font-size:12px; font-weight:600; }
+        }
         .date-chip { display:flex; align-items:center; gap:12px; }
         .date-chip b { display:grid; place-items:center; width:46px; height:46px; border-radius:10px; background:var(--accent-soft); color:var(--accent); font-size:16px; line-height:1; text-align:center; }
         .date-chip b small { display:block; font-size:10px; font-weight:600; text-transform:uppercase; }
@@ -273,6 +286,8 @@
         $roleNames = ['PM' => 'Project Manager', 'TL' => 'Technical Lead', 'TW' => 'Technical Writer'];
         $pageProject = $project ?? null;
         $current = $currentProject->resolve($me, $pageProject);
+        // /projects and /projects/{projectId}; is('projects/*') would also match the pages below it.
+        $onProjects = preg_match('#^projects(/[^/]+)?$#', request()->path()) === 1;
     @endphp
     <input type="checkbox" id="nav-toggle" hidden>
     <div class="shell">
@@ -285,9 +300,9 @@
             <div>
                 <div class="nav-label">Menu</div>
                 <nav class="nav">
-                    <a href="/projects" @class(['active' => request()->is('projects')])><x-icon name="folder" /> Proyek</a>
+                    <a href="/projects" @class(['active' => $onProjects])><x-icon name="folder" /> Proyek</a>
                     @if ($current)
-                        <a href="/projects/{{ $current->projectId }}/meetings" @class(['active' => ! request()->is('projects', 'projects/*/moms', 'moms/*', 'meetings/*/mom/*', 'projects/*/action-items', 'action-items*', 'projects/*/risk-issues*', 'risk-issues/*', 'projects/*/change-requests*', 'change-requests/*', 'projects/*/audit')])><x-icon name="calendar" /> Rapat</a>
+                        <a href="/projects/{{ $current->projectId }}/meetings" @class(['active' => ! $onProjects && ! request()->is('projects/*/moms', 'moms/*', 'meetings/*/mom/*', 'projects/*/action-items', 'action-items*', 'projects/*/risk-issues*', 'risk-issues/*', 'projects/*/change-requests*', 'change-requests/*', 'projects/*/audit')])><x-icon name="calendar" /> Rapat</a>
                         <a href="/projects/{{ $current->projectId }}/moms" @class(['active' => request()->is('projects/*/moms', 'moms/*', 'meetings/*/mom/*')])><x-icon name="file" /> MoM</a>
                     @endif
                     {{-- Without a page project this stays the cross-project list. --}}

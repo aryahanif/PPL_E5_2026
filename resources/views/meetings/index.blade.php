@@ -15,16 +15,18 @@
 
     <section class="hero">
         <div>
-            <span class="tag"><i></i> ACTIVE · {{ $project->projectId }}</span>
+            <x-project-status :project="$project" /> <span class="muted mono">{{ $project->projectId }}</span>
             <h1 style="margin-top:10px">Rapat · {{ $project->name }}</h1>
             <p>Jadwal rapat mingguan proyek dan status MoM-nya.</p>
         </div>
         <div class="hero-side">
-            @can('create', App\Models\Meeting::class)
-                <form method="GET" action="/projects/{{ $project->projectId }}/meetings/create">
-                    <button type="submit" class="primary"><x-icon name="plus" size="16" /> Jadwalkan Rapat</button>
-                </form>
-            @endcan
+            @if ($project->active)
+                @can('create', App\Models\Meeting::class)
+                    <form method="GET" action="/projects/{{ $project->projectId }}/meetings/create">
+                        <button type="submit" class="primary"><x-icon name="plus" size="16" /> Jadwalkan Rapat</button>
+                    </form>
+                @endcan
+            @endif
         </div>
     </section>
 

@@ -38,4 +38,12 @@ class MockProjectDirectory implements ProjectDirectory
             fn (Project $p) => $p->active && $p->hasMember($accountId),
         ));
     }
+
+    public function inactiveForAccount(string $accountId): array
+    {
+        return array_values(array_filter(
+            $this->projects,
+            fn (Project $p) => ! $p->active && $p->hasMember($accountId),
+        ));
+    }
 }

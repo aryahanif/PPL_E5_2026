@@ -12,7 +12,12 @@
         ['#e2e8f0', '#334155'], // slate
     ];
     [$background, $colour] = $palette[crc32($name) % count($palette)];
-    $initials = collect(preg_split('/\s+/', trim($name)))->map(fn ($w) => mb_substr($w, 0, 1))->take(2)->implode('');
+    // Letters only, so "Amaliyah (Demo)" gives AD and not A(.
+    $initials = collect(preg_split('/\s+/', trim($name)))
+        ->map(fn ($word) => mb_substr(preg_replace('/[^\p{L}]+/u', '', $word), 0, 1))
+        ->filter()
+        ->take(2)
+        ->implode('') ?: '?';
 @endphp
 
 <span {{ $attributes->merge(['class' => 'avatar']) }} title="{{ $name }}"
